@@ -1,0 +1,895 @@
+{
+  "schema_version": 1,
+  "scope": "authorized_mixed_robustness_host_reference",
+  "interpretation_boundary": "Visible face presence and facial-expression classification only; no identity, mental-state, medical-state, or intent inference.",
+  "authorization": "Samples were supplied by the participant for this project validation.",
+  "runtime": {
+    "python": "3.10.12",
+    "opencv": "5.0.0",
+    "numpy": "2.2.6",
+    "platform": "Linux-6.18.35.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "peak_rss_kib": 268052
+  },
+  "configuration": {
+    "runs_per_sample": 3,
+    "detector_score_threshold": 0.6,
+    "detector_nms_threshold": 0.3,
+    "detector_top_k": 5000,
+    "no_face_semantics": "No YuNet detection passed the configured threshold; FER was not executed."
+  },
+  "models": {
+    "yunet": {
+      "filename": "face_detection_yunet_2023mar.onnx",
+      "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+      "size_bytes": 232589
+    },
+    "fer": {
+      "filename": "facial_expression_recognition_mobilefacenet_2022july.onnx",
+      "sha256": "4f61307602fc089ce20488a31d4e4614e3c9753a7d6c41578c854858b183e1a9",
+      "size_bytes": 4791892
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "b3-01",
+      "expected_visible_outcome": "happy",
+      "capture_condition": "no-glasses-frontal-smile",
+      "input": {
+        "sha256": "222348203a76eda402285c787b8d65f1a23df69fff092d11822d62f712eb3b94",
+        "size_bytes": 193242,
+        "decoded_width": 1280,
+        "decoded_height": 1707
+      },
+      "summary": {
+        "predicted_visible_outcome": "happy",
+        "matches_expected_outcome": true,
+        "identical_outcome_across_runs": true,
+        "detected_face_runs": 3,
+        "max_probability_delta_across_detected_runs": 0.0,
+        "max_bbox_delta_pixels_across_detected_runs": 0.0,
+        "max_landmark_delta_pixels_across_detected_runs": 0.0,
+        "timing_ms": {
+          "detector": {
+            "min": 56.269,
+            "median": 65.606,
+            "max": 100.699
+          },
+          "alignment": {
+            "min": 0.551,
+            "median": 0.611,
+            "max": 3.027
+          },
+          "fer": {
+            "min": 1.814,
+            "median": 1.89,
+            "max": 1.976
+          },
+          "total": {
+            "min": 58.982,
+            "median": 68.136,
+            "max": 105.63
+          }
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "status": "face_detected",
+          "face_count": 1,
+          "primary_face": {
+            "bbox_xywh": [
+              317.053,
+              649.9894,
+              534.7584,
+              597.2429
+            ],
+            "landmarks_xy": [
+              [
+                478.2056,
+                870.6058
+              ],
+              [
+                758.7104,
+                885.4193
+              ],
+              [
+                624.5977,
+                1050.355
+              ],
+              [
+                488.6803,
+                1161.2721
+              ],
+              [
+                716.1688,
+                1174.1696
+              ]
+            ],
+            "score": 0.77959967
+          },
+          "alignment_transform": [
+            [
+              0.1343545,
+              0.0081473,
+              -34.7481628
+            ],
+            [
+              -0.0081473,
+              0.1343545,
+              -61.26808665
+            ]
+          ],
+          "logits": {
+            "angry": -2.19397998,
+            "disgust": -0.01785168,
+            "fearful": -2.68789673,
+            "happy": 13.2373476,
+            "neutral": -2.08147526,
+            "sad": -1.46082377,
+            "surprised": -3.86918497
+          },
+          "probabilities": {
+            "angry": 2e-07,
+            "disgust": 1.75e-06,
+            "fearful": 1.2e-07,
+            "happy": 0.99999726,
+            "neutral": 2.2e-07,
+            "sad": 4.1e-07,
+            "surprised": 4e-08
+          },
+          "prediction": {
+            "label": "happy",
+            "probability": 0.99999726
+          },
+          "failure_reason": null,
+          "timing_ms": {
+            "detector": 100.699,
+            "alignment": 3.027,
+            "fer": 1.814,
+            "total": 105.63
+          }
+        },
+        {
+          "run": 2,
+          "status": "face_detected",
+          "face_count": 1,
+          "primary_face": {
+            "bbox_xywh": [
+              317.053,
+              649.9894,
+              534.7584,
+              597.2429
+            ],
+            "landmarks_xy": [
+              [
+                478.2056,
+                870.6058
+              ],
+              [
+                758.7104,
+                885.4193
+              ],
+              [
+                624.5977,
+                1050.355
+              ],
+              [
+                488.6803,
+                1161.2721
+              ],
+              [
+                716.1688,
+                1174.1696
+              ]
+            ],
+            "score": 0.77959967
+          },
+          "alignment_transform": [
+            [
+              0.1343545,
+              0.0081473,
+              -34.7481628
+            ],
+            [
+              -0.0081473,
+              0.1343545,
+              -61.26808665
+            ]
+          ],
+          "logits": {
+            "angry": -2.19397998,
+            "disgust": -0.01785168,
+            "fearful": -2.68789673,
+            "happy": 13.2373476,
+            "neutral": -2.08147526,
+            "sad": -1.46082377,
+            "surprised": -3.86918497
+          },
+          "probabilities": {
+            "angry": 2e-07,
+            "disgust": 1.75e-06,
+            "fearful": 1.2e-07,
+            "happy": 0.99999726,
+            "neutral": 2.2e-07,
+            "sad": 4.1e-07,
+            "surprised": 4e-08
+          },
+          "prediction": {
+            "label": "happy",
+            "probability": 0.99999726
+          },
+          "failure_reason": null,
+          "timing_ms": {
+            "detector": 65.606,
+            "alignment": 0.551,
+            "fer": 1.89,
+            "total": 68.136
+          }
+        },
+        {
+          "run": 3,
+          "status": "face_detected",
+          "face_count": 1,
+          "primary_face": {
+            "bbox_xywh": [
+              317.053,
+              649.9894,
+              534.7584,
+              597.2429
+            ],
+            "landmarks_xy": [
+              [
+                478.2056,
+                870.6058
+              ],
+              [
+                758.7104,
+                885.4193
+              ],
+              [
+                624.5977,
+                1050.355
+              ],
+              [
+                488.6803,
+                1161.2721
+              ],
+              [
+                716.1688,
+                1174.1696
+              ]
+            ],
+            "score": 0.77959967
+          },
+          "alignment_transform": [
+            [
+              0.1343545,
+              0.0081473,
+              -34.7481628
+            ],
+            [
+              -0.0081473,
+              0.1343545,
+              -61.26808665
+            ]
+          ],
+          "logits": {
+            "angry": -2.19397998,
+            "disgust": -0.01785168,
+            "fearful": -2.68789673,
+            "happy": 13.2373476,
+            "neutral": -2.08147526,
+            "sad": -1.46082377,
+            "surprised": -3.86918497
+          },
+          "probabilities": {
+            "angry": 2e-07,
+            "disgust": 1.75e-06,
+            "fearful": 1.2e-07,
+            "happy": 0.99999726,
+            "neutral": 2.2e-07,
+            "sad": 4.1e-07,
+            "surprised": 4e-08
+          },
+          "prediction": {
+            "label": "happy",
+            "probability": 0.99999726
+          },
+          "failure_reason": null,
+          "timing_ms": {
+            "detector": 56.269,
+            "alignment": 0.611,
+            "fer": 1.976,
+            "total": 58.982
+          }
+        }
+      ],
+      "private_artifacts": {
+        "annotated_preview": {
+          "filename": "b3-01_annotated.jpg",
+          "sha256": "c9ea58b8ad32349f2a567ea5345d2ef4aef7cc096b461bb847d26f95c83562ef",
+          "size_bytes": 274017
+        },
+        "aligned_face": {
+          "filename": "b3-01_aligned.jpg",
+          "sha256": "d2ed67a0436d4b1a664a536a25b7584318166ad5ae5974dc5e6ca5db9e102845",
+          "size_bytes": 6374
+        }
+      }
+    },
+    {
+      "sample_id": "b3-02",
+      "expected_visible_outcome": "happy",
+      "capture_condition": "no-glasses-left-oblique-smile",
+      "input": {
+        "sha256": "5d6142ee47cc06ff80b2804cc53abfd92ff49ad86a1b1f7f22f95acf70822af0",
+        "size_bytes": 171483,
+        "decoded_width": 1280,
+        "decoded_height": 1707
+      },
+      "summary": {
+        "predicted_visible_outcome": "happy",
+        "matches_expected_outcome": true,
+        "identical_outcome_across_runs": true,
+        "detected_face_runs": 3,
+        "max_probability_delta_across_detected_runs": 0.0,
+        "max_bbox_delta_pixels_across_detected_runs": 0.0,
+        "max_landmark_delta_pixels_across_detected_runs": 0.0,
+        "timing_ms": {
+          "detector": {
+            "min": 56.705,
+            "median": 60.193,
+            "max": 60.856
+          },
+          "alignment": {
+            "min": 0.491,
+            "median": 0.588,
+            "max": 0.622
+          },
+          "fer": {
+            "min": 2.098,
+            "median": 2.127,
+            "max": 2.245
+          },
+          "total": {
+            "min": 59.529,
+            "median": 62.877,
+            "max": 63.841
+          }
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "status": "face_detected",
+          "face_count": 1,
+          "primary_face": {
+            "bbox_xywh": [
+              389.4517,
+              654.7697,
+              440.309,
+              597.5834
+            ],
+            "landmarks_xy": [
+              [
+                430.7682,
+                862.4769
+              ],
+              [
+                638.9059,
+                859.3427
+              ],
+              [
+                483.1651,
+                1012.7369
+              ],
+              [
+                451.0756,
+                1116.8373
+              ],
+              [
+                629.4401,
+                1116.3229
+              ]
+            ],
+            "score": 0.76644146
+          },
+          "alignment_transform": [
+            [
+              0.16207336,
+              -0.00194132,
+              -27.40439337
+            ],
+            [
+              0.00194132,
+              0.16207336,
+              -90.14856478
+            ]
+          ],
+          "logits": {
+            "angry": -3.02110624,
+            "disgust": 0.71704745,
+            "fearful": -4.24462986,
+            "happy": 11.66430473,
+            "neutral": 0.09863368,
+            "sad": 0.11117172,
+            "surprised": -4.39249992
+          },
+          "probabilities": {
+            "angry": 4.2e-07,
+            "disgust": 1.761e-05,
+            "fearful": 1.2e-07,
+            "happy": 0.99996265,
+            "neutral": 9.49e-06,
+            "sad": 9.61e-06,
+            "surprised": 1.1e-07
+          },
+          "prediction": {
+            "label": "happy",
+            "probability": 0.99996265
+          },
+          "failure_reason": null,
+          "timing_ms": {
+            "detector": 60.856,
+            "alignment": 0.622,
+            "fer": 2.245,
+            "total": 63.841
+          }
+        },
+        {
+          "run": 2,
+          "status": "face_detected",
+          "face_count": 1,
+          "primary_face": {
+            "bbox_xywh": [
+              389.4517,
+              654.7697,
+              440.309,
+              597.5834
+            ],
+            "landmarks_xy": [
+              [
+                430.7682,
+                862.4769
+              ],
+              [
+                638.9059,
+                859.3427
+              ],
+              [
+                483.1651,
+                1012.7369
+              ],
+              [
+                451.0756,
+                1116.8373
+              ],
+              [
+                629.4401,
+                1116.3229
+              ]
+            ],
+            "score": 0.76644146
+          },
+          "alignment_transform": [
+            [
+              0.16207336,
+              -0.00194132,
+              -27.40439337
+            ],
+            [
+              0.00194132,
+              0.16207336,
+              -90.14856478
+            ]
+          ],
+          "logits": {
+            "angry": -3.02110624,
+            "disgust": 0.71704745,
+            "fearful": -4.24462986,
+            "happy": 11.66430473,
+            "neutral": 0.09863368,
+            "sad": 0.11117172,
+            "surprised": -4.39249992
+          },
+          "probabilities": {
+            "angry": 4.2e-07,
+            "disgust": 1.761e-05,
+            "fearful": 1.2e-07,
+            "happy": 0.99996265,
+            "neutral": 9.49e-06,
+            "sad": 9.61e-06,
+            "surprised": 1.1e-07
+          },
+          "prediction": {
+            "label": "happy",
+            "probability": 0.99996265
+          },
+          "failure_reason": null,
+          "timing_ms": {
+            "detector": 56.705,
+            "alignment": 0.588,
+            "fer": 2.127,
+            "total": 59.529
+          }
+        },
+        {
+          "run": 3,
+          "status": "face_detected",
+          "face_count": 1,
+          "primary_face": {
+            "bbox_xywh": [
+              389.4517,
+              654.7697,
+              440.309,
+              597.5834
+            ],
+            "landmarks_xy": [
+              [
+                430.7682,
+                862.4769
+              ],
+              [
+                638.9059,
+                859.3427
+              ],
+              [
+                483.1651,
+                1012.7369
+              ],
+              [
+                451.0756,
+                1116.8373
+              ],
+              [
+                629.4401,
+                1116.3229
+              ]
+            ],
+            "score": 0.76644146
+          },
+          "alignment_transform": [
+            [
+              0.16207336,
+              -0.00194132,
+              -27.40439337
+            ],
+            [
+              0.00194132,
+              0.16207336,
+              -90.14856478
+            ]
+          ],
+          "logits": {
+            "angry": -3.02110624,
+            "disgust": 0.71704745,
+            "fearful": -4.24462986,
+            "happy": 11.66430473,
+            "neutral": 0.09863368,
+            "sad": 0.11117172,
+            "surprised": -4.39249992
+          },
+          "probabilities": {
+            "angry": 4.2e-07,
+            "disgust": 1.761e-05,
+            "fearful": 1.2e-07,
+            "happy": 0.99996265,
+            "neutral": 9.49e-06,
+            "sad": 9.61e-06,
+            "surprised": 1.1e-07
+          },
+          "prediction": {
+            "label": "happy",
+            "probability": 0.99996265
+          },
+          "failure_reason": null,
+          "timing_ms": {
+            "detector": 60.193,
+            "alignment": 0.491,
+            "fer": 2.098,
+            "total": 62.877
+          }
+        }
+      ],
+      "private_artifacts": {
+        "annotated_preview": {
+          "filename": "b3-02_annotated.jpg",
+          "sha256": "81fd70c3201079086ea7bf8d04fa3236706c94bc6eb57caa09202b6055a790f7",
+          "size_bytes": 244259
+        },
+        "aligned_face": {
+          "filename": "b3-02_aligned.jpg",
+          "sha256": "0753972c8d3f1910cc48aec2384d736f439be5747432ac698afcdc2d647f7fb4",
+          "size_bytes": 5228
+        }
+      }
+    },
+    {
+      "sample_id": "b3-03",
+      "expected_visible_outcome": "happy",
+      "capture_condition": "no-glasses-right-oblique-smile",
+      "input": {
+        "sha256": "3b4a3f2dcbd7939af934c3422fe76cc67661b97c80986164712fdcdf18358c63",
+        "size_bytes": 169467,
+        "decoded_width": 1280,
+        "decoded_height": 1707
+      },
+      "summary": {
+        "predicted_visible_outcome": "happy",
+        "matches_expected_outcome": true,
+        "identical_outcome_across_runs": true,
+        "detected_face_runs": 3,
+        "max_probability_delta_across_detected_runs": 0.0,
+        "max_bbox_delta_pixels_across_detected_runs": 0.0,
+        "max_landmark_delta_pixels_across_detected_runs": 0.0,
+        "timing_ms": {
+          "detector": {
+            "min": 57.187,
+            "median": 58.491,
+            "max": 60.93
+          },
+          "alignment": {
+            "min": 0.465,
+            "median": 0.499,
+            "max": 0.591
+          },
+          "fer": {
+            "min": 2.046,
+            "median": 2.416,
+            "max": 2.698
+          },
+          "total": {
+            "min": 60.17,
+            "median": 61.146,
+            "max": 64.361
+          }
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "status": "face_detected",
+          "face_count": 1,
+          "primary_face": {
+            "bbox_xywh": [
+              563.7281,
+              654.6575,
+              489.4798,
+              591.2869
+            ],
+            "landmarks_xy": [
+              [
+                778.0027,
+                863.3461
+              ],
+              [
+                1001.2092,
+                856.7676
+              ],
+              [
+                946.7242,
+                1013.4796
+              ],
+              [
+                804.5414,
+                1139.3613
+              ],
+              [
+                990.6155,
+                1133.1238
+              ]
+            ],
+            "score": 0.79994714
+          },
+          "alignment_transform": [
+            [
+              0.15099676,
+              -0.00357363,
+              -76.92994125
+            ],
+            [
+              0.00357363,
+              0.15099676,
+              -82.51088683
+            ]
+          ],
+          "logits": {
+            "angry": -3.54038906,
+            "disgust": -1.00364804,
+            "fearful": -4.63207388,
+            "happy": 11.52566624,
+            "neutral": 1.10521483,
+            "sad": 2.08307171,
+            "surprised": -5.08305264
+          },
+          "probabilities": {
+            "angry": 2.9e-07,
+            "disgust": 3.62e-06,
+            "fearful": 1e-07,
+            "happy": 0.99988686,
+            "neutral": 2.981e-05,
+            "sad": 7.927e-05,
+            "surprised": 6e-08
+          },
+          "prediction": {
+            "label": "happy",
+            "probability": 0.99988686
+          },
+          "failure_reason": null,
+          "timing_ms": {
+            "detector": 57.187,
+            "alignment": 0.465,
+            "fer": 2.416,
+            "total": 60.17
+          }
+        },
+        {
+          "run": 2,
+          "status": "face_detected",
+          "face_count": 1,
+          "primary_face": {
+            "bbox_xywh": [
+              563.7281,
+              654.6575,
+              489.4798,
+              591.2869
+            ],
+            "landmarks_xy": [
+              [
+                778.0027,
+                863.3461
+              ],
+              [
+                1001.2092,
+                856.7676
+              ],
+              [
+                946.7242,
+                1013.4796
+              ],
+              [
+                804.5414,
+                1139.3613
+              ],
+              [
+                990.6155,
+                1133.1238
+              ]
+            ],
+            "score": 0.79994714
+          },
+          "alignment_transform": [
+            [
+              0.15099676,
+              -0.00357363,
+              -76.92994125
+            ],
+            [
+              0.00357363,
+              0.15099676,
+              -82.51088683
+            ]
+          ],
+          "logits": {
+            "angry": -3.54038906,
+            "disgust": -1.00364804,
+            "fearful": -4.63207388,
+            "happy": 11.52566624,
+            "neutral": 1.10521483,
+            "sad": 2.08307171,
+            "surprised": -5.08305264
+          },
+          "probabilities": {
+            "angry": 2.9e-07,
+            "disgust": 3.62e-06,
+            "fearful": 1e-07,
+            "happy": 0.99988686,
+            "neutral": 2.981e-05,
+            "sad": 7.927e-05,
+            "surprised": 6e-08
+          },
+          "prediction": {
+            "label": "happy",
+            "probability": 0.99988686
+          },
+          "failure_reason": null,
+          "timing_ms": {
+            "detector": 58.491,
+            "alignment": 0.499,
+            "fer": 2.046,
+            "total": 61.146
+          }
+        },
+        {
+          "run": 3,
+          "status": "face_detected",
+          "face_count": 1,
+          "primary_face": {
+            "bbox_xywh": [
+              563.7281,
+              654.6575,
+              489.4798,
+              591.2869
+            ],
+            "landmarks_xy": [
+              [
+                778.0027,
+                863.3461
+              ],
+              [
+                1001.2092,
+                856.7676
+              ],
+              [
+                946.7242,
+                1013.4796
+              ],
+              [
+                804.5414,
+                1139.3613
+              ],
+              [
+                990.6155,
+                1133.1238
+              ]
+            ],
+            "score": 0.79994714
+          },
+          "alignment_transform": [
+            [
+              0.15099676,
+              -0.00357363,
+              -76.92994125
+            ],
+            [
+              0.00357363,
+              0.15099676,
+              -82.51088683
+            ]
+          ],
+          "logits": {
+            "angry": -3.54038906,
+            "disgust": -1.00364804,
+            "fearful": -4.63207388,
+            "happy": 11.52566624,
+            "neutral": 1.10521483,
+            "sad": 2.08307171,
+            "surprised": -5.08305264
+          },
+          "probabilities": {
+            "angry": 2.9e-07,
+            "disgust": 3.62e-06,
+            "fearful": 1e-07,
+            "happy": 0.99988686,
+            "neutral": 2.981e-05,
+            "sad": 7.927e-05,
+            "surprised": 6e-08
+          },
+          "prediction": {
+            "label": "happy",
+            "probability": 0.99988686
+          },
+          "failure_reason": null,
+          "timing_ms": {
+            "detector": 60.93,
+            "alignment": 0.591,
+            "fer": 2.698,
+            "total": 64.361
+          }
+        }
+      ],
+      "private_artifacts": {
+        "annotated_preview": {
+          "filename": "b3-03_annotated.jpg",
+          "sha256": "d9dcc23661d5482f87bf8b8df8dab564c38e309286567bef13a84113219307a9",
+          "size_bytes": 244182
+        },
+        "aligned_face": {
+          "filename": "b3-03_aligned.jpg",
+          "sha256": "475df378f67014c676053ddb9f02230c166b757bb76628d1ecb6f9bb7d741203",
+          "size_bytes": 4797
+        }
+      }
+    }
+  ]
+}

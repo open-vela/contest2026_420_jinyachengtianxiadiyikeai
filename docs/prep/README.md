@@ -10,6 +10,7 @@ This directory contains the repository-local inputs for the `k1-bringup-check` P
 | `01-k1-source-matrix.md` | K1 boot, memory, UART, interrupt, timer, clock, reset, pinmux, and peripheral evidence |
 | `02-yolo-model-contract.md` | YOLO object-detection expansion route, asset requirements, validation rules, and unresolved fields |
 | `03-facial-expression-interaction-plan.md` | Current first-version face detection, expression classification, temporal filtering, and voice-interaction plan |
+| `04-companion-event-policy.md` | Frozen quality gates, multi-face median aggregation, temporal stability, cooldown, dialogue rules, and comparable GitHub projects |
 | `requirements-yolo-host.txt` | Exact Python host-environment dependency lock |
 
 ## Audit rule
