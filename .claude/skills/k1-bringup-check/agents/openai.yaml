@@ -1,0 +1,4 @@
+interface:
+  display_name: "K1 Bring-up Check"
+  short_description: "Validate K1 bring-up, drivers, and evidence"
+  default_prompt: "Use $k1-bringup-check to verify the current K1 bring-up stage and archive reproducible evidence."
