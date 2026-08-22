@@ -1,21 +1,24 @@
-model_id: yunet-face-opencv-zoo-2026may
+model_id: yunet-face-opencv-zoo-2023mar
 task: face-detection-and-five-landmark-localization
-status: pointer-verified-weight-not-downloaded
+status: weight-verified-host-load-pass
 upstream:
   repository: https://github.com/opencv/opencv_zoo
   revision: 47534e27c9851bb1128ccc0102f1145e27f23f98
-  path: models/face_detection_yunet/face_detection_yunet_2026may.onnx
+  path: models/face_detection_yunet/face_detection_yunet_2023mar.onnx
+distribution:
+  url: https://huggingface.co/opencv/face_detection_yunet/resolve/main/face_detection_yunet_2023mar.onnx
+  local_cache: /home/fx0xm/work/model-cache/weights/face_detection_yunet_2023mar.onnx
 license:
   identifier: MIT
   source_path: models/face_detection_yunet/LICENSE
 weight:
-  filename: face_detection_yunet_2026may.onnx
-  sha256_from_git_lfs_pointer: ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0
-  expected_size_bytes: 229738
-  downloaded_sha256: null
+  filename: face_detection_yunet_2023mar.onnx
+  sha256_from_git_lfs_pointer: 8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4
+  expected_size_bytes: 232589
+  downloaded_sha256: 8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4
 interface:
   input_color: BGR
-  input_shape: dynamic-height-and-width
+  input_shape: static-model-with-runtime-detector-size-320x320
   initial_host_size: [320, 320]
   score_threshold: 0.6
   nms_iou_threshold: 0.3
