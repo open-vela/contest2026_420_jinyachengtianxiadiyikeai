@@ -1,0 +1,34 @@
+model_id: mobilefacenet-fer-opencv-zoo-2022july
+task: facial-expression-classification
+status: pointer-verified-weight-not-downloaded
+upstream:
+  repository: https://github.com/opencv/opencv_zoo
+  revision: 47534e27c9851bb1128ccc0102f1145e27f23f98
+  path: models/facial_expression_recognition/facial_expression_recognition_mobilefacenet_2022july.onnx
+license:
+  identifier: Apache-2.0
+  declaration_path: models/facial_expression_recognition/README.md
+  repository_license_path: LICENSE
+weight:
+  filename: facial_expression_recognition_mobilefacenet_2022july.onnx
+  sha256_from_git_lfs_pointer: 4f61307602fc089ce20488a31d4e4614e3c9753a7d6c41578c854858b183e1a9
+  expected_size_bytes: 4791892
+  downloaded_sha256: null
+interface:
+  input_name: data
+  input_shape: [1, 3, 112, 112]
+  input_color: RGB
+  input_dtype: float32
+  normalization: pixel-divide-255-then-subtract-0.5-divide-0.5
+  alignment: five-landmark-similarity-transform
+  output_name: label
+  classes:
+    - angry
+    - disgust
+    - fearful
+    - happy
+    - neutral
+    - sad
+    - surprised
+target_runtime: unresolved
+

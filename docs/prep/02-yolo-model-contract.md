@@ -5,6 +5,8 @@
 > Model route: YOLOX Nano primary compliance candidate, YOLO11n comparison candidate, final selection open
 > Model asset status: not created
 
+> Route update: the first-version product path changed to YuNet face detection plus MobileFaceNet facial-expression classification. This YOLO contract is retained for later multi-person, long-range, and general-object extensions. The active first-version plan is `docs/prep/03-facial-expression-interaction-plan.md`.
+
 ## Frozen first-version interface
 
 | Field | First-version contract | Verification |
