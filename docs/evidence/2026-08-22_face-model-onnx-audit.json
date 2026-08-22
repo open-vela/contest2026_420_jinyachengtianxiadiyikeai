@@ -1,0 +1,474 @@
+{
+  "models": [
+    {
+      "checker": "PASS",
+      "filename": "face_detection_yunet_2023mar.onnx",
+      "graph": {
+        "domain_counts": {
+          "ai.onnx": 106
+        },
+        "dynamic_dimensions": [],
+        "inferred_value_info_count": 94,
+        "initializer_bytes": 212520,
+        "initializer_count": 112,
+        "initializer_elements": 53121,
+        "initializer_type_counts": {
+          "FLOAT": 109,
+          "INT64": 3
+        },
+        "inputs": [
+          {
+            "element_type": "FLOAT",
+            "name": "input",
+            "shape": [
+              1,
+              3,
+              640,
+              640
+            ]
+          }
+        ],
+        "largest_initializers": [
+          {
+            "bytes": 16384,
+            "element_type": "FLOAT",
+            "elements": 4096,
+            "name": "backbone.model3.conv1.conv1.weight",
+            "shape": [
+              64,
+              64,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 16384,
+            "element_type": "FLOAT",
+            "elements": 4096,
+            "name": "backbone.model3.conv2.conv1.weight",
+            "shape": [
+              64,
+              64,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 16384,
+            "element_type": "FLOAT",
+            "elements": 4096,
+            "name": "backbone.model4.conv1.conv1.weight",
+            "shape": [
+              64,
+              64,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 16384,
+            "element_type": "FLOAT",
+            "elements": 4096,
+            "name": "backbone.model4.conv2.conv1.weight",
+            "shape": [
+              64,
+              64,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 16384,
+            "element_type": "FLOAT",
+            "elements": 4096,
+            "name": "backbone.model5.conv1.conv1.weight",
+            "shape": [
+              64,
+              64,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 16384,
+            "element_type": "FLOAT",
+            "elements": 4096,
+            "name": "backbone.model5.conv2.conv1.weight",
+            "shape": [
+              64,
+              64,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 16384,
+            "element_type": "FLOAT",
+            "elements": 4096,
+            "name": "neck.lateral_convs.0.conv1.weight",
+            "shape": [
+              64,
+              64,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 16384,
+            "element_type": "FLOAT",
+            "elements": 4096,
+            "name": "neck.lateral_convs.1.conv1.weight",
+            "shape": [
+              64,
+              64,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 16384,
+            "element_type": "FLOAT",
+            "elements": 4096,
+            "name": "neck.lateral_convs.2.conv1.weight",
+            "shape": [
+              64,
+              64,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 8192,
+            "element_type": "FLOAT",
+            "elements": 2048,
+            "name": "backbone.model2.conv2.conv1.weight",
+            "shape": [
+              64,
+              32,
+              1,
+              1
+            ]
+          }
+        ],
+        "name": "torch-jit-export",
+        "node_count": 106,
+        "operator_counts": {
+          "Add": 2,
+          "Conv": 53,
+          "MaxPool": 4,
+          "Relu": 15,
+          "Reshape": 12,
+          "Resize": 2,
+          "Sigmoid": 6,
+          "Transpose": 12
+        },
+        "outputs": [
+          {
+            "element_type": "FLOAT",
+            "name": "cls_8",
+            "shape": [
+              1,
+              6400,
+              1
+            ]
+          },
+          {
+            "element_type": "FLOAT",
+            "name": "cls_16",
+            "shape": [
+              1,
+              1600,
+              1
+            ]
+          },
+          {
+            "element_type": "FLOAT",
+            "name": "cls_32",
+            "shape": [
+              1,
+              400,
+              1
+            ]
+          },
+          {
+            "element_type": "FLOAT",
+            "name": "obj_8",
+            "shape": [
+              1,
+              6400,
+              1
+            ]
+          },
+          {
+            "element_type": "FLOAT",
+            "name": "obj_16",
+            "shape": [
+              1,
+              1600,
+              1
+            ]
+          },
+          {
+            "element_type": "FLOAT",
+            "name": "obj_32",
+            "shape": [
+              1,
+              400,
+              1
+            ]
+          },
+          {
+            "element_type": "FLOAT",
+            "name": "bbox_8",
+            "shape": [
+              1,
+              6400,
+              4
+            ]
+          },
+          {
+            "element_type": "FLOAT",
+            "name": "bbox_16",
+            "shape": [
+              1,
+              1600,
+              4
+            ]
+          },
+          {
+            "element_type": "FLOAT",
+            "name": "bbox_32",
+            "shape": [
+              1,
+              400,
+              4
+            ]
+          },
+          {
+            "element_type": "FLOAT",
+            "name": "kps_8",
+            "shape": [
+              1,
+              6400,
+              10
+            ]
+          },
+          {
+            "element_type": "FLOAT",
+            "name": "kps_16",
+            "shape": [
+              1,
+              1600,
+              10
+            ]
+          },
+          {
+            "element_type": "FLOAT",
+            "name": "kps_32",
+            "shape": [
+              1,
+              400,
+              10
+            ]
+          }
+        ]
+      },
+      "ir_version": 6,
+      "opsets": [
+        {
+          "domain": "ai.onnx",
+          "version": 11
+        }
+      ],
+      "path": "/home/fx0xm/work/model-cache/weights/face_detection_yunet_2023mar.onnx",
+      "producer_name": "pytorch",
+      "producer_version": "1.7",
+      "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+      "size_bytes": 232589
+    },
+    {
+      "checker": "PASS",
+      "filename": "facial_expression_recognition_mobilefacenet_2022july.onnx",
+      "graph": {
+        "domain_counts": {
+          "ai.onnx": 97
+        },
+        "dynamic_dimensions": [],
+        "inferred_value_info_count": 96,
+        "initializer_bytes": 4775708,
+        "initializer_count": 135,
+        "initializer_elements": 1193927,
+        "initializer_type_counts": {
+          "FLOAT": 135
+        },
+        "inputs": [
+          {
+            "element_type": "FLOAT",
+            "name": "data",
+            "shape": [
+              1,
+              3,
+              112,
+              112
+            ]
+          }
+        ],
+        "largest_initializers": [
+          {
+            "bytes": 1048576,
+            "element_type": "FLOAT",
+            "elements": 262144,
+            "name": "681",
+            "shape": [
+              512,
+              512,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 262144,
+            "element_type": "FLOAT",
+            "elements": 65536,
+            "name": "637",
+            "shape": [
+              512,
+              128,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 262144,
+            "element_type": "FLOAT",
+            "elements": 65536,
+            "name": "645",
+            "shape": [
+              128,
+              512,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 262144,
+            "element_type": "FLOAT",
+            "elements": 65536,
+            "name": "673",
+            "shape": [
+              512,
+              128,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 131072,
+            "element_type": "FLOAT",
+            "elements": 32768,
+            "name": "561",
+            "shape": [
+              128,
+              256,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 131072,
+            "element_type": "FLOAT",
+            "elements": 32768,
+            "name": "565",
+            "shape": [
+              256,
+              128,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 131072,
+            "element_type": "FLOAT",
+            "elements": 32768,
+            "name": "573",
+            "shape": [
+              128,
+              256,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 131072,
+            "element_type": "FLOAT",
+            "elements": 32768,
+            "name": "577",
+            "shape": [
+              256,
+              128,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 131072,
+            "element_type": "FLOAT",
+            "elements": 32768,
+            "name": "585",
+            "shape": [
+              128,
+              256,
+              1,
+              1
+            ]
+          },
+          {
+            "bytes": 131072,
+            "element_type": "FLOAT",
+            "elements": 32768,
+            "name": "589",
+            "shape": [
+              256,
+              128,
+              1,
+              1
+            ]
+          }
+        ],
+        "name": "torch-jit-export",
+        "node_count": 97,
+        "operator_counts": {
+          "Add": 12,
+          "Conv": 50,
+          "Flatten": 1,
+          "Gemm": 1,
+          "PRelu": 33
+        },
+        "outputs": [
+          {
+            "element_type": "FLOAT",
+            "name": "label",
+            "shape": [
+              1,
+              7
+            ]
+          }
+        ]
+      },
+      "ir_version": 4,
+      "opsets": [
+        {
+          "domain": "ai.onnx",
+          "version": 9
+        }
+      ],
+      "path": "/home/fx0xm/work/model-cache/weights/facial_expression_recognition_mobilefacenet_2022july.onnx",
+      "producer_name": "pytorch",
+      "producer_version": "1.1",
+      "sha256": "4f61307602fc089ce20488a31d4e4614e3c9753a7d6c41578c854858b183e1a9",
+      "size_bytes": 4791892
+    }
+  ],
+  "onnx_version": "1.22.0",
+  "schema_version": 1
+}
