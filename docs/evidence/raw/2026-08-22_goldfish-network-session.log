@@ -1,0 +1,55 @@
+Goldfish headless network validation, 2026-08-22
+
+Launch command executed in Ubuntu 22.04:
+
+cd ~/work/openvela-contest
+./emulator.sh \
+  cmake_out/vela_goldfish-arm64-v8a-ap/ \
+  -no-window \
+  -no-audio
+
+The emulator used qemu-system-aarch64-headless and reached the genuine NSH
+prompt:
+
+NuttShell (NSH)
+goldfish-armv8a-ap>
+
+Commands and relevant output captured at the NSH prompt:
+
+goldfish-armv8a-ap> ifconfig eth0 10.0.2.15 gateway 10.0.2.2 netmask 255.255.255.0 dns 10.0.2.3
+goldfish-armv8a-ap> ifup eth0
+ifup eth0...OK
+goldfish-armv8a-ap> ifconfig eth0
+eth0    Link encap:Ethernet HWaddr 52:54:00:12:34:56 at RUNNING mtu 1500
+        inet addr:10.0.2.15 DRaddr:10.0.2.2 Mask:255.255.255.0
+
+goldfish-armv8a-ap> route
+nsh: route: command not found
+
+goldfish-armv8a-ap> ping 10.0.2.2
+10 packets transmitted, 10 received, 0% packet loss, time 10008 ms
+rtt min/avg/max/mdev = 0.900/1.490/4.500/1.019 ms
+
+goldfish-armv8a-ap> ping 8.8.8.8
+10 packets transmitted, 10 received, 0% packet loss, time 10009 ms
+rtt min/avg/max/mdev = 65.600/71.700/96.500/8.912 ms
+
+goldfish-armv8a-ap> nslookup openvela.com
+nsh: nslookup: getaddrinfo failed: 1
+
+The DNS query remained blocked until its internal timeout completed. Ctrl+C did
+not interrupt the request. Input intended for the QEMU multiplexer was then
+received by NSH as ordinary commands. The emulator subsequently terminated and
+returned to the Ubuntu prompt:
+
+./emulator.sh: line 128: 173615 User defined signal 1   ${EMULATOR_BIN} ${EMULATOR_MERGED_ARGS}
+fx0xm@jyc:~/work/openvela-contest$
+
+Post-run host process check:
+
+pkill -f qemu-system-aarch64-headless
+pgrep -af 'qemu|emulator'
+pgrep -af 'qemu-system-aarch64|emulator'
+
+Both pgrep commands returned no process entries.
+
