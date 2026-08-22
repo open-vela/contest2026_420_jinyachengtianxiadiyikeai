@@ -8,7 +8,7 @@
 
 ## Scope
 
-The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board-side modern object-detection demonstration. YOLOX Nano is the primary license-oriented candidate and YOLO11n is the higher-accuracy comparison candidate. Both remain subject to model-asset license and target-runtime gates. USB camera input is planned after the static-image baseline. K1 IME acceleration, MIPI CSI, ISP, and device-side Agent Skills are optional advanced work.
+The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board-side visible facial-expression and voice-companion demonstration. The first-version visual route uses YuNet face detection and an OpenCV Zoo MobileFaceNet facial-expression classifier, followed by temporal filtering and local voice responses. YOLO remains a later multi-person and general-object extension. USB camera input is planned after the static-image baseline. K1 IME acceleration, MIPI CSI, ISP, and device-side Agent Skills are optional advanced work.
 
 ## Repository identity
 
@@ -46,20 +46,21 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Boot ownership | Execution cluster, boot owner, privilege level, loader, image format, load address, and entry are not confirmed | Organizer guidance plus original boot log |
 | Board electrical data | Schematic, debug connector voltage, and 40-pin electrical mapping are unavailable | Official schematic or board design package |
 | Runtime memory | Advertised 8 GB has no physical-board evidence | Runtime DTB, U-Boot `bdinfo`, memory map, and tests |
-| Model assets | Trained weights, labels, licensed test images, and host reference output do not exist yet | Completed model package with licenses and SHA256 |
-| Model license | Official YOLO11 code and models use AGPL-3.0 while the contest repository requires Apache-2.0 | Organizer-approved exception, compatible separate license route, or Enterprise terms reviewed for submission |
+| Facial-expression model assets | Pinned YuNet and MobileFaceNet ONNX files, licensed test images, and host reference output do not exist yet | Completed model packages with source revision, model-specific licenses, input and output contracts, and SHA256 |
+| Target inference runtime | Host OpenCV can exercise the candidate models, while no verified openvela OpenCV DNN or equivalent ONNX backend has been demonstrated | ONNX operator inventory plus a reproducible openvela CPU, RVV, TFLM, or vendor-backend result |
 | Native validation | Official documentation excludes WSL as the final validation environment | Rebuild and rerun on native Ubuntu 22.04 before submission |
 | Simulator automatic network initialization | Goldfish recognizes `eth0`, but the interface remains down at startup and does not receive the configured static address automatically | Trace late VirtIO registration and the one-shot network initialization path |
 | Simulator DNS | Manual IPv4 configuration reaches the gateway and public IPv4, while `nslookup` times out through the current WSL and VPN DNS path | Add a bounded DNS test only if simulator name resolution becomes necessary |
 
 ## Stage decisions
 
-1. Keep final model selection open. Evaluate YOLOX Nano first as the Apache-2.0 code candidate, while separately verifying official weight terms. Keep YOLO11n as a comparison candidate whose formal use is blocked until its license route is compatible with the contest requirement.
-2. Freeze the first input at `320 x 320 RGB`, FP32, with one to three classes.
-3. Start with a fixed static image, then add USB UVC camera input.
-4. Export a fixed-shape graph and select the target runtime only after a complete operator audit.
-5. Keep IME, RVV optimization, MIPI CSI, ISP, and device-side Agent Skill as optional advanced work.
-6. Do not claim K1 runtime, 2 TOPS use, or board stability before physical evidence exists.
+1. Use YuNet for face boxes and five landmarks, then classify an aligned `112 x 112` face with the OpenCV Zoo MobileFaceNet facial-expression model.
+2. Treat outputs as visible-expression estimates. Do not infer mental-health, medical, identity, or intent claims.
+3. Start with one participant-authorized static image, then add host USB-camera input, temporal filtering, and local audio playback.
+4. Pin both model revisions, licenses, hashes, tensors, and ONNX operator inventories before adding formal assets to the repository.
+5. Keep YOLOX Nano and YOLO11n as later object-detection comparisons, subject to their separate license gates.
+6. Keep IME, RVV optimization, MIPI CSI, ISP, and device-side Agent Skill as optional advanced work.
+7. Do not claim K1 runtime, 2 TOPS use, or board stability before physical evidence exists.
 
 ## Evidence pointers
 
@@ -68,6 +69,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Skill validation | `docs/evidence/2026-08-22_k1-bringup-check-skill-validation.md` |
 | K1 source matrix | `docs/prep/01-k1-source-matrix.md` |
 | YOLO model contract | `docs/prep/02-yolo-model-contract.md` |
+| Facial-expression interaction plan | `docs/prep/03-facial-expression-interaction-plan.md` |
 | YOLO Python environment | `docs/evidence/2026-08-22_yolo-python-environment.md` |
 | CLA status check | `docs/evidence/2026-08-22_cla-status-check.md` |
 | Goldfish build and launch attempt | `docs/evidence/2026-08-22_goldfish-build-and-launch-attempt.md` |
@@ -76,13 +78,14 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 
 ## Next smallest actions
 
-1. Verify the redistribution terms for the selected YOLOX Nano release weights and preserve the official source URL and hash.
-2. Ask the organizer to confirm whether an AGPL-trained YOLO11 model can be used in the Apache-2.0 contest repository and firmware if YOLO11 remains under consideration.
-3. Choose the first detection classes and licensed data sources.
-4. Create the first model package skeleton and host reference-result format after the license route is approved.
-5. Obtain the board schematic and organizer answers for the K1 boot boundary.
-6. Record the first pull request `cla/signature` check when that pull request is created.
-7. Keep the verified Goldfish baseline pinned at clean-build evidence commit `a531f9c`; defer further simulator DNS work unless model or package retrieval inside NSH requires it.
+1. Pin OpenCV Zoo, YuNet, and facial-expression-model revisions and archive their model-specific license evidence.
+2. Create empty source records and model packages before downloading ONNX weights.
+3. Use a participant-authorized static face image to generate the first host reference result.
+4. Audit both ONNX graphs and determine whether an openvela target runtime supports their operators.
+5. Add host USB-camera input, temporal filtering, and local WAV playback after static-image validation.
+6. Obtain the board schematic and organizer answers for the K1 boot boundary.
+7. Record the first pull request `cla/signature` check when that pull request is created.
+8. Keep the verified Goldfish baseline pinned at clean-build evidence commit `a531f9c`; defer further simulator DNS work unless model or package retrieval inside NSH requires it.
 
 ## Verdict
 
