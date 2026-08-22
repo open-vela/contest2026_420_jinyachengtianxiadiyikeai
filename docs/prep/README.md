@@ -11,7 +11,9 @@ This directory contains the repository-local inputs for the `k1-bringup-check` P
 | `02-yolo-model-contract.md` | YOLO object-detection expansion route, asset requirements, validation rules, and unresolved fields |
 | `03-facial-expression-interaction-plan.md` | Current first-version face detection, expression classification, temporal filtering, and voice-interaction plan |
 | `04-companion-event-policy.md` | Frozen quality gates, multi-face median aggregation, temporal stability, cooldown, dialogue rules, and comparable GitHub projects |
+| `05-expression-self-training-plan.md` | Four-class MobileNetV3 Small training data, subject-isolated splits, metrics, export contract, and safety gates |
 | `requirements-yolo-host.txt` | Exact Python host-environment dependency lock |
+| `requirements-expression-train.txt` | CPU-only PyTorch and torchvision versions for expression-model training |
 
 ## Audit rule
 

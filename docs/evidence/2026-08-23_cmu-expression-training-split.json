@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "dataset": "CMU Face Images",
+  "doi": "10.24432/C5JC79",
+  "license": "CC BY 4.0",
+  "scope": "four-class visible facial-expression training baseline",
+  "seed": 20260822,
+  "total_images": 624,
+  "labels": [
+    "angry",
+    "happy",
+    "neutral",
+    "sad"
+  ],
+  "split_counts": {
+    "val": 94,
+    "train": 434,
+    "test": 96
+  },
+  "class_counts": {
+    "train": {
+      "angry": 107,
+      "happy": 108,
+      "neutral": 110,
+      "sad": 109
+    },
+    "val": {
+      "angry": 24,
+      "happy": 23,
+      "neutral": 24,
+      "sad": 23
+    },
+    "test": {
+      "angry": 24,
+      "happy": 24,
+      "neutral": 24,
+      "sad": 24
+    }
+  },
+  "subjects": {
+    "train": [
+      "at33",
+      "boland",
+      "cheyer",
+      "choon",
+      "danieln",
+      "glickman",
+      "karyadi",
+      "kawamura",
+      "kk49",
+      "megak",
+      "mitchell",
+      "night",
+      "phoebe",
+      "sz24"
+    ],
+    "val": [
+      "an2i",
+      "steffi",
+      "tammo"
+    ],
+    "test": [
+      "bpm",
+      "ch4f",
+      "saavik"
+    ]
+  },
+  "materialization": {
+    "hardlink": 624
+  },
+  "manifest_sha256": "5c2740127fabca0b829184121172249a8ac27200011c65f0fa5d7e21fa772512",
+  "limitations": [
+    "Only 20 people are represented.",
+    "Images are low resolution and were collected in the 1990s.",
+    "A passing internal test does not establish broad population generalization."
+  ]
+}
