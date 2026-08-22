@@ -22,4 +22,3 @@ interface:
   top_k: 5000
   output: face-box-score-and-five-landmarks
 target_runtime: unresolved
-
