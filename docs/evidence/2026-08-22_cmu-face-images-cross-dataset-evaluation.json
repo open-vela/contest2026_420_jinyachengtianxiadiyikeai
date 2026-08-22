@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "scope": "cmu_face_images_host_cross_dataset_evaluation",
+  "interpretation_boundary": "Visible expression label evaluation only. No identity, mental-state, medical-state, or intent inference.",
+  "dataset": {
+    "name": "CMU Face Images",
+    "repository": "UCI Machine Learning Repository",
+    "doi": "10.24432/C5JC79",
+    "url": "https://archive.ics.uci.edu/dataset/124/cmu+face+images",
+    "license": "CC BY 4.0",
+    "archive_sha256": "01a8b6cc58ac2f825f72abd6cf2b393df067c6529d96f7a90b22dede71b142cc",
+    "inventory_sha256": "fecfc68f6dbb5134a3c13ef61c44ad8f026b0ee547c66055d9846847c0caea1e",
+    "original_resolution_samples": 624
+  },
+  "runtime": {
+    "python": "3.10.12",
+    "opencv": "5.0.0",
+    "numpy": "2.2.6",
+    "platform": "Linux-6.18.35.2-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+  },
+  "configuration": {
+    "detector_score_threshold": 0.6,
+    "expression_threshold": 0.7,
+    "nms_threshold": 0.3,
+    "top_k": 5000,
+    "labels_present": [
+      "angry",
+      "happy",
+      "neutral",
+      "sad"
+    ],
+    "scale_selection": "original 128x120 images without _2 or _4 suffix"
+  },
+  "models": {
+    "yunet_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "fer_sha256": "4f61307602fc089ce20488a31d4e4614e3c9753a7d6c41578c854858b183e1a9"
+  },
+  "summary": {
+    "total": 624,
+    "detected": 519,
+    "accepted": 417,
+    "correct_top1_detected": 199,
+    "correct_accepted": 179,
+    "detection_rate": 0.831731,
+    "top1_accuracy_on_detected": 0.38343,
+    "coverage": 0.668269,
+    "selective_accuracy": 0.429257,
+    "confusion_top1": {
+      "angry": {
+        "angry": 0,
+        "disgust": 4,
+        "fearful": 0,
+        "happy": 23,
+        "neutral": 82,
+        "sad": 7,
+        "surprised": 6
+      },
+      "happy": {
+        "angry": 0,
+        "disgust": 0,
+        "fearful": 0,
+        "happy": 78,
+        "neutral": 50,
+        "sad": 5,
+        "surprised": 2
+      },
+      "neutral": {
+        "angry": 0,
+        "disgust": 1,
+        "fearful": 0,
+        "happy": 13,
+        "neutral": 114,
+        "sad": 3,
+        "surprised": 6
+      },
+      "sad": {
+        "angry": 0,
+        "disgust": 1,
+        "fearful": 1,
+        "happy": 12,
+        "neutral": 101,
+        "sad": 7,
+        "surprised": 3
+      }
+    },
+    "confusion_accepted": {
+      "angry": {
+        "angry": 0,
+        "disgust": 2,
+        "fearful": 0,
+        "happy": 16,
+        "neutral": 67,
+        "sad": 3,
+        "surprised": 2
+      },
+      "happy": {
+        "angry": 0,
+        "disgust": 0,
+        "fearful": 0,
+        "happy": 71,
+        "neutral": 36,
+        "sad": 1,
+        "surprised": 1
+      },
+      "neutral": {
+        "angry": 0,
+        "disgust": 0,
+        "fearful": 0,
+        "happy": 8,
+        "neutral": 103,
+        "sad": 1,
+        "surprised": 1
+      },
+      "sad": {
+        "angry": 0,
+        "disgust": 1,
+        "fearful": 0,
+        "happy": 11,
+        "neutral": 86,
+        "sad": 5,
+        "surprised": 2
+      }
+    },
+    "per_expected": {
+      "angry": {
+        "total": 155,
+        "detected": 122,
+        "accepted": 90,
+        "correct_accepted": 0,
+        "detection_rate": 0.787097,
+        "top1_accuracy_on_detected": 0.0,
+        "coverage": 0.580645,
+        "selective_accuracy": 0.0
+      },
+      "happy": {
+        "total": 155,
+        "detected": 135,
+        "accepted": 109,
+        "correct_accepted": 71,
+        "detection_rate": 0.870968,
+        "top1_accuracy_on_detected": 0.577778,
+        "coverage": 0.703226,
+        "selective_accuracy": 0.651376
+      },
+      "neutral": {
+        "total": 158,
+        "detected": 137,
+        "accepted": 113,
+        "correct_accepted": 103,
+        "detection_rate": 0.867089,
+        "top1_accuracy_on_detected": 0.832117,
+        "coverage": 0.71519,
+        "selective_accuracy": 0.911504
+      },
+      "sad": {
+        "total": 156,
+        "detected": 125,
+        "accepted": 105,
+        "correct_accepted": 5,
+        "detection_rate": 0.801282,
+        "top1_accuracy_on_detected": 0.056,
+        "coverage": 0.673077,
+        "selective_accuracy": 0.047619
+      }
+    },
+    "per_pose": {
+      "left": {
+        "total": 157,
+        "detected": 153,
+        "accepted": 132,
+        "correct_accepted": 51,
+        "detection_rate": 0.974522,
+        "coverage": 0.840764,
+        "selective_accuracy": 0.386364
+      },
+      "right": {
+        "total": 155,
+        "detected": 123,
+        "accepted": 87,
+        "correct_accepted": 32,
+        "detection_rate": 0.793548,
+        "coverage": 0.56129,
+        "selective_accuracy": 0.367816
+      },
+      "straight": {
+        "total": 156,
+        "detected": 156,
+        "accepted": 133,
+        "correct_accepted": 69,
+        "detection_rate": 1.0,
+        "coverage": 0.852564,
+        "selective_accuracy": 0.518797
+      },
+      "up": {
+        "total": 156,
+        "detected": 87,
+        "accepted": 65,
+        "correct_accepted": 27,
+        "detection_rate": 0.557692,
+        "coverage": 0.416667,
+        "selective_accuracy": 0.415385
+      }
+    },
+    "per_eyes": {
+      "open": {
+        "total": 313,
+        "detected": 283,
+        "accepted": 225,
+        "correct_accepted": 99,
+        "detection_rate": 0.904153,
+        "coverage": 0.71885,
+        "selective_accuracy": 0.44
+      },
+      "sunglasses": {
+        "total": 311,
+        "detected": 236,
+        "accepted": 192,
+        "correct_accepted": 80,
+        "detection_rate": 0.758842,
+        "coverage": 0.617363,
+        "selective_accuracy": 0.416667
+      }
+    },
+    "predicted_distribution": {
+      "disgust": 6,
+      "fearful": 1,
+      "happy": 126,
+      "neutral": 347,
+      "sad": 22,
+      "surprised": 17
+    },
+    "total_ms": {
+      "min": 0.525,
+      "median": 2.25,
+      "max": 5.588
+    }
+  },
+  "raw_result": {
+    "filename": "cmu-fer-raw-results.json",
+    "sha256": "39dc99b1b2c49b02c913ced5f6f1daacf213ce22a4d385a73e8aba7ea88ce21f",
+    "location": "external model cache, not committed"
+  }
+}

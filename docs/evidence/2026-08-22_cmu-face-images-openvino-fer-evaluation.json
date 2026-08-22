@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "scope": "cmu_face_images_openvino_fer_cross_dataset_evaluation",
+  "interpretation_boundary": "Visible expression label evaluation only. No identity, mental-state, medical-state, or intent inference.",
+  "dataset": {
+    "name": "CMU Face Images",
+    "repository": "UCI Machine Learning Repository",
+    "doi": "10.24432/C5JC79",
+    "url": "https://archive.ics.uci.edu/dataset/124/cmu+face+images",
+    "license": "CC BY 4.0",
+    "archive_sha256": "01a8b6cc58ac2f825f72abd6cf2b393df067c6529d96f7a90b22dede71b142cc",
+    "inventory_sha256": "fecfc68f6dbb5134a3c13ef61c44ad8f026b0ee547c66055d9846847c0caea1e",
+    "original_resolution_samples": 624
+  },
+  "runtime": {
+    "python": "3.10.12",
+    "opencv": "5.0.0",
+    "numpy": "2.2.6",
+    "platform": "Linux-6.18.35.2-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+  },
+  "configuration": {
+    "detector_score_threshold": 0.6,
+    "expression_threshold": 0.7,
+    "nms_threshold": 0.3,
+    "top_k": 5000,
+    "labels_present": [
+      "angry",
+      "happy",
+      "neutral",
+      "sad"
+    ],
+    "classifier_labels": [
+      "neutral",
+      "happy",
+      "sad",
+      "surprised",
+      "angry"
+    ],
+    "color_order": "BGR",
+    "classifier_input": [
+      1,
+      3,
+      64,
+      64
+    ],
+    "scale_selection": "original 128x120 images without _2 or _4 suffix"
+  },
+  "models": {
+    "yunet_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "openvino_xml_sha256": "11768c788fdf242ac93fa749504674878e3c797a5dce5b1d874e387a6b88f1fc",
+    "openvino_bin_sha256": "faaef5507627692057ac3b4dcd465de23568d59677f0f71c36d06bb9947904da",
+    "source": "https://github.com/openvinotoolkit/open_model_zoo/tree/master/models/intel/emotions-recognition-retail-0003",
+    "license": "Apache-2.0"
+  },
+  "summary": {
+    "total": 624,
+    "detected": 519,
+    "accepted": 139,
+    "correct_top1_detected": 186,
+    "correct_accepted": 64,
+    "detection_rate": 0.831731,
+    "top1_accuracy_on_detected": 0.358382,
+    "coverage": 0.222756,
+    "selective_accuracy": 0.460432,
+    "confusion_top1": {
+      "angry": {
+        "angry": 17,
+        "disgust": 0,
+        "fearful": 0,
+        "happy": 12,
+        "neutral": 76,
+        "sad": 8,
+        "surprised": 9
+      },
+      "happy": {
+        "angry": 2,
+        "disgust": 0,
+        "fearful": 0,
+        "happy": 46,
+        "neutral": 70,
+        "sad": 4,
+        "surprised": 13
+      },
+      "neutral": {
+        "angry": 6,
+        "disgust": 0,
+        "fearful": 0,
+        "happy": 1,
+        "neutral": 112,
+        "sad": 4,
+        "surprised": 14
+      },
+      "sad": {
+        "angry": 11,
+        "disgust": 0,
+        "fearful": 0,
+        "happy": 5,
+        "neutral": 84,
+        "sad": 11,
+        "surprised": 14
+      }
+    },
+    "confusion_accepted": {
+      "angry": {
+        "angry": 2,
+        "disgust": 0,
+        "fearful": 0,
+        "happy": 6,
+        "neutral": 16,
+        "sad": 2,
+        "surprised": 4
+      },
+      "happy": {
+        "angry": 0,
+        "disgust": 0,
+        "fearful": 0,
+        "happy": 33,
+        "neutral": 10,
+        "sad": 0,
+        "surprised": 5
+      },
+      "neutral": {
+        "angry": 1,
+        "disgust": 0,
+        "fearful": 0,
+        "happy": 0,
+        "neutral": 28,
+        "sad": 0,
+        "surprised": 7
+      },
+      "sad": {
+        "angry": 0,
+        "disgust": 0,
+        "fearful": 0,
+        "happy": 2,
+        "neutral": 18,
+        "sad": 1,
+        "surprised": 4
+      }
+    },
+    "per_expected": {
+      "angry": {
+        "total": 155,
+        "detected": 122,
+        "accepted": 30,
+        "correct_accepted": 2,
+        "detection_rate": 0.787097,
+        "top1_accuracy_on_detected": 0.139344,
+        "coverage": 0.193548,
+        "selective_accuracy": 0.066667
+      },
+      "happy": {
+        "total": 155,
+        "detected": 135,
+        "accepted": 48,
+        "correct_accepted": 33,
+        "detection_rate": 0.870968,
+        "top1_accuracy_on_detected": 0.340741,
+        "coverage": 0.309677,
+        "selective_accuracy": 0.6875
+      },
+      "neutral": {
+        "total": 158,
+        "detected": 137,
+        "accepted": 36,
+        "correct_accepted": 28,
+        "detection_rate": 0.867089,
+        "top1_accuracy_on_detected": 0.817518,
+        "coverage": 0.227848,
+        "selective_accuracy": 0.777778
+      },
+      "sad": {
+        "total": 156,
+        "detected": 125,
+        "accepted": 25,
+        "correct_accepted": 1,
+        "detection_rate": 0.801282,
+        "top1_accuracy_on_detected": 0.088,
+        "coverage": 0.160256,
+        "selective_accuracy": 0.04
+      }
+    },
+    "per_pose": {
+      "left": {
+        "total": 157,
+        "detected": 153,
+        "accepted": 23,
+        "correct_accepted": 15,
+        "detection_rate": 0.974522,
+        "coverage": 0.146497,
+        "selective_accuracy": 0.652174
+      },
+      "right": {
+        "total": 155,
+        "detected": 123,
+        "accepted": 24,
+        "correct_accepted": 10,
+        "detection_rate": 0.793548,
+        "coverage": 0.154839,
+        "selective_accuracy": 0.416667
+      },
+      "straight": {
+        "total": 156,
+        "detected": 156,
+        "accepted": 63,
+        "correct_accepted": 37,
+        "detection_rate": 1.0,
+        "coverage": 0.403846,
+        "selective_accuracy": 0.587302
+      },
+      "up": {
+        "total": 156,
+        "detected": 87,
+        "accepted": 29,
+        "correct_accepted": 2,
+        "detection_rate": 0.557692,
+        "coverage": 0.185897,
+        "selective_accuracy": 0.068966
+      }
+    },
+    "per_eyes": {
+      "open": {
+        "total": 313,
+        "detected": 283,
+        "accepted": 76,
+        "correct_accepted": 36,
+        "detection_rate": 0.904153,
+        "coverage": 0.242812,
+        "selective_accuracy": 0.473684
+      },
+      "sunglasses": {
+        "total": 311,
+        "detected": 236,
+        "accepted": 63,
+        "correct_accepted": 28,
+        "detection_rate": 0.758842,
+        "coverage": 0.202572,
+        "selective_accuracy": 0.444444
+      }
+    },
+    "predicted_distribution": {
+      "angry": 36,
+      "happy": 64,
+      "neutral": 342,
+      "sad": 27,
+      "surprised": 50
+    },
+    "total_ms": {
+      "min": 0.531,
+      "median": 1.723,
+      "max": 8.707
+    }
+  },
+  "raw_result": {
+    "filename": "cmu-openvino-fer-raw-results.json",
+    "sha256": "3fedb0a00b669fa3160d5095f5a56a5c70b40d51d516ca4ac89707dd0c25db1f",
+    "location": "external model cache, not committed"
+  }
+}
