@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "team_id": "contest2026_420_jinyachengtianxiadiyikeai",
+  "github_login": "fxoxm",
+  "generator": "codex-collector@1.3.0",
+  "updated_at": "2026-08-22T07:11:44.862Z",
+  "sessions": [
+    {
+      "session_id": "01a027f3-c08b-72f2-908f-64b2744fcc4a",
+      "tool": "codex",
+      "started_at": "2026-08-22T05:31:29.118Z",
+      "last_event_at": "2026-08-22T05:57:29.420Z",
+      "event_count": 23,
+      "raw_event_count": 79,
+      "file_path": "logs/fxoxm/2026-08-22/codex__01a027f3-c08b-72f2-908f-64b2744fcc4a.jsonl",
+      "collection_mode": "cli",
+      "health": "ok"
+    },
+    {
+      "session_id": "01a02829-d013-78b1-92c5-699ad0da47c6",
+      "tool": "codex",
+      "started_at": "2026-08-22T06:30:24.180Z",
+      "last_event_at": "2026-08-22T06:33:06.735Z",
+      "event_count": 23,
+      "raw_event_count": 65,
+      "file_path": "logs/fxoxm/2026-08-22/codex__01a02829-d013-78b1-92c5-699ad0da47c6.jsonl",
+      "collection_mode": "cli",
+      "health": "ok"
+    },
+    {
+      "session_id": "01a0284d-f7c8-74c1-a1a3-e3b16d61e86c",
+      "tool": "codex",
+      "started_at": "2026-08-22T07:09:53.625Z",
+      "last_event_at": "2026-08-22T07:11:44.862Z",
+      "event_count": 20,
+      "raw_event_count": 57,
+      "file_path": "logs/fxoxm/2026-08-22/codex__01a0284d-f7c8-74c1-a1a3-e3b16d61e86c.jsonl",
+      "collection_mode": "cli",
+      "health": "ok"
+    }
+  ]
+}
