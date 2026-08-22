@@ -27,8 +27,8 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 
 1. Ubuntu 22.04 development dependencies, Repo, Git LFS, CMake, Ninja, Python 3.10, bubblewrap, minicom, and picocom are available.
 2. The openvela workspace has 249 manifest projects. A fresh `repo manifest -r` export reproduced the archived pinned-manifest SHA256 `22bc7e281120327b792721eef0635a2b9a3def75c1db49fddde4eda299b2e361`. The active entry file `.repo/manifest.xml` has SHA256 `59c8e23b5002f610fb42617908b44c4bd069a575473223b45480b009fe2199df`; this file selects manifest sources and is not the revision-pinned export.
-3. The official Goldfish ARM64 CMake baseline built successfully in WSL2. The latest emulator launch on 2026-08-22 stopped before NSH because `libpulse.so.0` was missing, so a reproducible NSH run remains open.
-4. Darknet sources were compiled into `apps/libapps.a`; after installing `libunwind-dev`, the complete simulator image linked successfully. Runtime execution remains unverified until a genuine NSH transcript is archived.
+3. The official Goldfish ARM64 CMake baseline built successfully in WSL2. After installing `libpulse0`, a recorded retry entered the genuine `goldfish-armv8a-ap>` NSH prompt and completed the minimum command set.
+4. Darknet sources were compiled into `apps/libapps.a`; after installing `libunwind-dev`, the complete simulator image linked successfully. Goldfish runtime execution is now verified, while Darknet model inference remains unverified.
 5. No Darknet or YOLO NSH command exists yet. Model loading and static-image inference have not been demonstrated.
 6. The official `sim:tflm` build currently fails in the libc++ and `gnu++20` path. TFLM remains a secondary route.
 7. The AI Coding collector, Codex Stop Hook, official validator, and manual log-review workflow have passed.
@@ -48,7 +48,8 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Model assets | Trained weights, labels, licensed test images, and host reference output do not exist yet | Completed model package with licenses and SHA256 |
 | Model license | Official YOLO11 code and models use AGPL-3.0 while the contest repository requires Apache-2.0 | Organizer-approved exception, compatible separate license route, or Enterprise terms reviewed for submission |
 | Native validation | Official documentation excludes WSL as the final validation environment | Rebuild and rerun on native Ubuntu 22.04 before submission |
-| Simulator launch | Goldfish emulator currently stops because `libpulse.so.0` is missing | Install the Ubuntu runtime dependency, relaunch, and archive the genuine NSH transcript |
+| Simulator build provenance | The running image reports `dd92bcf4257-dirty`, while the current NuttX tree is clean | Clean rebuild, rerun, and compare the embedded version plus artifact hashes |
+| Simulator network | Goldfish `eth0` exists but is down and has no address | Bring up the interface and archive address, route, DNS, and ping evidence |
 
 ## Stage decisions
 
@@ -80,7 +81,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 4. Create the first model package skeleton and host reference-result format after the license route is approved.
 5. Obtain the board schematic and organizer answers for the K1 boot boundary.
 6. Record the first pull request `cla/signature` check when that pull request is created.
-7. Close the Goldfish `libpulse.so.0` dependency and capture a genuine NSH transcript. Do not use host Bash output as simulator evidence.
+7. Clean-rebuild Goldfish to investigate the embedded `dirty` suffix, then validate simulator networking.
 
 ## Verdict
 

@@ -1,0 +1,411 @@
+Script started on 2026-08-22 17:09:27+08:00 [TERM="xterm-256color" TTY="/dev/pts/2" COLUMNS="103" LINES="56"]
+[?2004h]0;fx0xm@jyc: ~/work/openvela-contest/contest2026_420_jinyachengtianxiadiyikeai[01;32mfx0xm@jyc[00m:[01;34m~/work/openvela-contest/contest2026_420_jinyachengtianxiadiyikeai[00m$ [7mcd ~/work/openvela-contest[27m 
+[7m./emulator.sh cmake_out/vela_goldfish-arm64-v8a-ap/[27m[A[A]0;fx0xm@jyc: ~/work/openvela-contest/contest2026_420_jinyachengtianxiadiyikeai[01;32mfx0xm@jyc[00m:[01;34m~/work/openvela-contest/contest2026_420_jinyachengtianxiadiyikeai[00m$ cd ~/work/openvela-contest 
+./emulator.sh cmake_out/vela_goldfish-arm64-v8a-ap/
+[?2004lRUN /home/fx0xm/work/openvela-contest/prebuilts/emulator/linux-x86_64/emulator -show-kernel -verbose -qemu -device virtio-snd,bus=virtio-mmio-bus.2 -allow-host-audio
+INFO    | Android emulator version 32.1.15.0 (build_id 20251216) (CL:N/A)
+INFO    | Storing crashdata in: /tmp/android-fx0xm/emu-crash.db, detection is enabled
+INFO    | Duplicate loglines will be removed, if you wish to see each indiviudal line launch with the -log-nofilter flag.
+VERBOSE | found Android build root: /home/fx0xm/work/openvela-contest
+VERBOSE | found Android build out:  cmake_out/vela_goldfish-arm64-v8a-ap/
+VERBOSE | Cannot find boot properties file: cmake_out/vela_goldfish-arm64-v8a-ap//boot.prop
+VERBOSE | Could not find SDK version in build.prop, default is: 10000
+VERBOSE | autoconfig: -skin xiaomi_smart_screen_10
+VERBOSE | autoconfig: -skindir /home/fx0xm/work/openvela-contest/prebuilts/emulator/skins/
+VERBOSE | autoconfig: -kernel cmake_out/vela_goldfish-arm64-v8a-ap//nuttx
+VERBOSE | Target arch = 'arm64'
+VERBOSE | autoconfig: -sysdir cmake_out/vela_goldfish-arm64-v8a-ap/
+VERBOSE | Using initial vela_system image: cmake_out/vela_goldfish-arm64-v8a-ap//vela_system.bin
+VERBOSE | autoconfig: -data cmake_out/vela_goldfish-arm64-v8a-ap//vela_data.bin
+VERBOSE | INFO: ignore sdcard for arm at api level >= 30
+VERBOSE | Increasing RAM size to 2048MB
+VERBOSE | VM heap size 0MB is below hardware specified minimum of 512MB,setting it to that value
+VERBOSE | System image is read only
+VERBOSE | autoconfig: -no-snapshot from AVD config.ini
+VERBOSE | Found 1 DNS servers:
+VERBOSE | 	10.255.255.254
+VERBOSE | trying to load skin file '/home/fx0xm/work/openvela-contest/prebuilts/emulator/skins//xiaomi_smart_screen_10/layout'
+WARNING | userdata partition is resized from 256 M to 10240 M
+ERROR   | resizing partition e2fsck failed with exit code 8
+WARNING | encryption is off
+VERBOSE | Creating empty ext4 cache partition: /tmp/android-fx0xm/emulator-6sK4EB
+Creating filesystem with parameters:
+    Size: 69206016
+    Block size: 4096
+    Blocks per group: 32768
+    Inodes per group: 4224
+    Inode size: 256
+    Journal blocks: 1024
+    Label: 
+    Blocks: 16896
+    Block groups: 1
+    Reserved block group size: 7
+Created filesystem with 11/4224 inodes and 1302/16896 blocks
+WARNING | Unknown Image type 3
+WARNING | Unknown Image type 5
+WARNING | Unknown Image type 4
+WARNING | Unknown Image type 1
+WARNING | Could not setup modem simulator config files, modem simulator disabled.
+VERBOSE | GPU emulation enabled using 'host' mode
+VERBOSE | Initializing hardware OpenGLES emulation support
+VERBOSE | create display 0
+VERBOSE | setDisplayPose 0 x 0 y 0 w 1280 h 800 dpi 0
+VERBOSE | Not in test environment. ICD (blank for default): []
+VERBOSE | Not in test environment. Using loader: /home/fx0xm/work/openvela-contest/prebuilts/emulator/linux-x86_64/qemu/linux-x86_64/lib64/vulkan/libvulkan.so
+WARNING | cannot add library /home/fx0xm/work/openvela-contest/prebuilts/emulator/linux-x86_64/qemu/linux-x86_64/lib64/vulkan/libvulkan.so: failed
+VERBOSE | Not in test environment. Using loader: /home/fx0xm/work/openvela-contest/prebuilts/emulator/linux-x86_64/lib64/vulkan/libvulkan.so
+INFO    | added library /home/fx0xm/work/openvela-contest/prebuilts/emulator/linux-x86_64/lib64/vulkan/libvulkan.so
+VERBOSE | has extension: VK_EXT_debug_report
+VERBOSE | has extension: VK_EXT_debug_utils
+VERBOSE | needed extension: VK_KHR_external_memory_capabilities found: 0
+VERBOSE | VK_KHR_external_memory_capabilities not found, bailing.
+VERBOSE | global loader has vkEnumerateInstanceVersion.
+VERBOSE | global loader has vkEnumerateInstanceVersion returning >= 1.1.
+VERBOSE | Creating instance, asking for version 1.1.0 ...
+ERROR   | Failed to create Vulkan instance.
+VERBOSE | Setting gl interop support for Vk to: 0
+INFO    | Setting vsync to 60 hz
+VERBOSE | Verified boot params were not found.
+VERBOSE | Found 1 DNS servers:
+VERBOSE | 	10.255.255.254
+INFO    | Content of hardware configuration file:
+INFO    | 	hw.cpu.arch = arm64
+INFO    | 	hw.cpu.ncore = 4
+INFO    | 	hw.ramSize = 2048
+INFO    | 	hw.screen = touch
+INFO    | 	hw.mainKeys = false
+INFO    | 	hw.trackBall = true
+INFO    | 	hw.keyboard = true
+INFO    | 	hw.keyboard.lid = false
+INFO    | 	hw.keyboard.charmap = qwerty2
+INFO    | 	hw.dPad = false
+INFO    | 	hw.rotaryInput = false
+INFO    | 	hw.gsmModem = true
+INFO    | 	hw.gps = true
+INFO    | 	hw.battery = true
+INFO    | 	hw.accelerometer = true
+INFO    | 	hw.accelerometer_uncalibrated = true
+INFO    | 	hw.gyroscope = true
+INFO    | 	hw.audioInput = true
+INFO    | 	hw.audioOutput = true
+INFO    | 	hw.sdCard = true
+INFO    | 	disk.cachePartition = false
+INFO    | 	disk.cachePartition.path = /tmp/android-fx0xm/emulator-6sK4EB
+INFO    | 	disk.cachePartition.size = 66m
+INFO    | 	test.quitAfterBootTimeOut = -1
+INFO    | 	test.delayAdbTillBootComplete = 0
+INFO    | 	test.monitorAdb = 0
+INFO    | 	hw.lcd.width = 1280
+INFO    | 	hw.lcd.height = 800
+INFO    | 	hw.lcd.depth = 16
+INFO    | 	hw.lcd.circular = false
+INFO    | 	hw.lcd.density = 420
+INFO    | 	hw.lcd.backlight = true
+INFO    | 	hw.lcd.vsync = 60
+INFO    | 	hw.lcd.shape = rect
+INFO    | 	hw.gltransport = pipe
+INFO    | 	hw.gltransport.asg.writeBufferSize = 1048576
+INFO    | 	hw.gltransport.asg.writeStepSize = 4096
+INFO    | 	hw.gltransport.asg.dataRingSize = 32768
+INFO    | 	hw.gltransport.drawFlushInterval = 800
+INFO    | 	hw.displayRegion.0.1.xOffset = -1
+INFO    | 	hw.displayRegion.0.1.yOffset = -1
+INFO    | 	hw.displayRegion.0.1.width = 0
+INFO    | 	hw.displayRegion.0.1.height = 0
+INFO    | 	hw.displayRegion.0.2.xOffset = -1
+INFO    | 	hw.displayRegion.0.2.yOffset = -1
+INFO    | 	hw.displayRegion.0.2.width = 0
+INFO    | 	hw.displayRegion.0.2.height = 0
+INFO    | 	hw.displayRegion.0.3.xOffset = -1
+INFO    | 	hw.displayRegion.0.3.yOffset = -1
+INFO    | 	hw.displayRegion.0.3.width = 0
+INFO    | 	hw.displayRegion.0.3.height = 0
+INFO    | 	hw.display1.width = 0
+INFO    | 	hw.display1.height = 0
+INFO    | 	hw.display1.density = 0
+INFO    | 	hw.display1.xOffset = -1
+INFO    | 	hw.display1.yOffset = -1
+INFO    | 	hw.display1.flag = 0
+INFO    | 	hw.display2.width = 0
+INFO    | 	hw.display2.height = 0
+INFO    | 	hw.display2.density = 0
+INFO    | 	hw.display2.xOffset = -1
+INFO    | 	hw.display2.yOffset = -1
+INFO    | 	hw.display2.flag = 0
+INFO    | 	hw.display3.width = 0
+INFO    | 	hw.display3.height = 0
+INFO    | 	hw.display3.density = 0
+INFO    | 	hw.display3.xOffset = -1
+INFO    | 	hw.display3.yOffset = -1
+INFO    | 	hw.display3.flag = 0
+INFO    | 	hw.multi_display_window = false
+INFO    | 	hw.gpu.enabled = true
+INFO    | 	hw.gpu.mode = host
+INFO    | 	hw.initialOrientation = portrait
+INFO    | 	hw.camera.back = webcam0
+INFO    | 	hw.camera.front = emulated
+INFO    | 	vm.heapSize = 512
+INFO    | 	hw.sensors.light = true
+INFO    | 	hw.sensors.pressure = true
+INFO    | 	hw.sensors.humidity = true
+INFO    | 	hw.sensors.proximity = true
+INFO    | 	hw.sensors.magnetic_field = true
+INFO    | 	hw.sensors.magnetic_field_uncalibrated = true
+INFO    | 	hw.sensors.gyroscope_uncalibrated = true
+INFO    | 	hw.sensors.orientation = true
+INFO    | 	hw.sensors.temperature = true
+INFO    | 	hw.sensors.rgbclight = false
+INFO    | 	hw.sensor.hinge = false
+INFO    | 	hw.sensor.hinge.count = 0
+INFO    | 	hw.sensor.hinge.type = 0
+INFO    | 	hw.sensor.hinge.sub_type = 0
+INFO    | 	hw.sensor.hinge.fold_to_displayRegion.0.1_at_posture = 1
+INFO    | 	hw.sensor.roll = false
+INFO    | 	hw.sensor.roll.count = 0
+INFO    | 	hw.sensor.roll.resize_to_displayRegion.0.1_at_posture = 6
+INFO    | 	hw.sensor.roll.resize_to_displayRegion.0.2_at_posture = 6
+INFO    | 	hw.sensor.roll.resize_to_displayRegion.0.3_at_posture = 6
+INFO    | 	hw.sensors.heart_rate = false
+INFO    | 	hw.sensors.wrist_tilt = false
+INFO    | 	hw.useext4 = true
+INFO    | 	hw.arc = false
+INFO    | 	hw.arc.autologin = false
+INFO    | 	hw.device.flavor = watch
+INFO    | 	kernel.path = cmake_out/vela_goldfish-arm64-v8a-ap//nuttx
+INFO    | 	kernel.newDeviceNaming = no
+INFO    | 	kernel.supportsYaffs2 = no
+INFO    | 	disk.systemPartition = true
+INFO    | 	disk.systemPartition.initPath = cmake_out/vela_goldfish-arm64-v8a-ap//vela_system.bin
+INFO    | 	disk.systemPartition.size = 0
+INFO    | 	disk.vendorPartition.size = 0
+INFO    | 	disk.dataPartition = true
+INFO    | 	disk.dataPartition.path = cmake_out/vela_goldfish-arm64-v8a-ap//vela_data.bin
+INFO    | 	disk.dataPartition.size = 10g
+INFO    | 	PlayStore.enabled = false
+INFO    | 	avd.name = <build>
+INFO    | 	avd.id = <build>
+INFO    | 	fastboot.forceColdBoot = true
+INFO    | 	android.avd.home = /home/fx0xm/.vela
+INFO    | .
+INFO    | QEMU options list:
+INFO    | 	 argv[00] = "/home/fx0xm/work/openvela-contest/prebuilts/emulator/linux-x86_64/qemu/linux-x86_64/qemu-system-aarch64"
+INFO    | 	 argv[01] = "-dns-server"
+INFO    | 	 argv[02] = "10.255.255.254"
+INFO    | 	 argv[03] = "-serial"
+INFO    | 	 argv[04] = "mon:stdio"
+INFO    | 	 argv[05] = "-device"
+INFO    | 	 argv[06] = "goldfish_pstore,addr=0xff018000,size=0x10000,file=cmake_out/vela_goldfish-arm64-v8a-ap/build.avd/data/misc/pstore/pstore.bin"
+INFO    | 	 argv[07] = "-cpu"
+INFO    | 	 argv[08] = "cortex-a57"
+INFO    | 	 argv[09] = "-machine"
+INFO    | 	 argv[10] = "type=virt,virtualization=on"
+INFO    | 	 argv[11] = "-m"
+INFO    | 	 argv[12] = "2048"
+INFO    | 	 argv[13] = "-lcd-density"
+INFO    | 	 argv[14] = "420"
+INFO    | 	 argv[15] = "-nodefaults"
+INFO    | 	 argv[16] = "-kernel"
+INFO    | 	 argv[17] = "cmake_out/vela_goldfish-arm64-v8a-ap//nuttx"
+INFO    | 	 argv[18] = "-drive"
+INFO    | 	 argv[19] = "index=0,id=userdata,if=none,format=raw,file=cmake_out/vela_goldfish-arm64-v8a-ap//vela_data.bin"
+INFO    | 	 argv[20] = "-device"
+INFO    | 	 argv[21] = "virtio-blk-device,bus=virtio-mmio-bus.1,drive=userdata"
+INFO    | 	 argv[22] = "-drive"
+INFO    | 	 argv[23] = "index=1,id=system,if=none,format=raw,file=cmake_out/vela_goldfish-arm64-v8a-ap//vela_system.bin,read-only"
+INFO    | 	 argv[24] = "-device"
+INFO    | 	 argv[25] = "virtio-blk-device,bus=virtio-mmio-bus.0,drive=system"
+INFO    | 	 argv[26] = "-netdev"
+INFO    | 	 argv[27] = "user,id=mynet"
+INFO    | 	 argv[28] = "-device"
+INFO    | 	 argv[29] = "virtio-net-device,netdev=mynet"
+INFO    | 	 argv[30] = "-device"
+INFO    | 	 argv[31] = "virtio-rng-device"
+INFO    | 	 argv[32] = "-show-cursor"
+INFO    | 	 argv[33] = "-L"
+INFO    | 	 argv[34] = "/home/fx0xm/work/openvela-contest/prebuilts/emulator/linux-x86_64/lib/pc-bios"
+INFO    | 	 argv[35] = "-soundhw"
+INFO    | 	 argv[36] = "virtio-snd-pci"
+INFO    | 	 argv[37] = "-device"
+INFO    | 	 argv[38] = "virtio-snd,bus=virtio-mmio-bus.2"
+INFO    | 	 argv[39] = "-allow-host-audio"
+INFO    | 	 argv[40] = "-append"
+INFO    | 	 argv[41] = "no_timer_check console=ttyAMA0,38400 keep_bootcon earlyprintk=ttyAMA0 cma=16M@0-4G loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem_size=0x10000 memmap=0x10000$0xff018000 printk.devkmsg=on qemu=1 androidboot.hardware=ranchu androidboot.serialno=EMULATOR32X1X15X0 qemu.gles=1 qemu.settings.system.screen_off_timeout=2147483647 qemu.vsync=60 qemu.gltransport=pipe qemu.gltransport.drawFlushInterval=800 qemu.opengles.version=196608 qemu.uirenderer=skiagl qemu.dalvik.vm.heapsize=512m qemu.camera_protocol_ver=1 qemu.camera_hq_edge_processing=0 android.qemud=1 qemu.avd_name=<build>"
+INFO    | 	 argv[42] = "-android-hw"
+INFO    | 	 argv[43] = "cmake_out/vela_goldfish-arm64-v8a-ap//hardware-qemu.ini"
+INFO    | Concatenated QEMU options: /home/fx0xm/work/openvela-contest/prebuilts/emulator/linux-x86_64/qemu/linux-x86_64/qemu-system-aarch64 -dns-server 10.255.255.254 -serial mon:stdio -device goldfish_pstore,addr=0xff018000,size=0x10000,file=cmake_out/vela_goldfish-arm64-v8a-ap/build.avd/data/misc/pstore/pstore.bin -cpu cortex-a57 -machine type=virt,virtualization=on -m 2048 -lcd-density 420 -nodefaults -kernel cmake_out/vela_goldfish-arm64-v8a-ap//nuttx -drive index=0,id=userdata,if=none,format=raw,file=cmake_out/vela_goldfish-arm64-v8a-ap//vela_data.bin -device virtio-blk-device,bus=virtio-mmio-bus.1,drive=userdata -drive index=1,id=system,if=none,format=raw,file=cmake_out/vela_goldfish-arm64-v8a-ap//vela_system.bin,read-only -device virtio-blk-device,bus=virtio-mmio-bus.0,drive=system -netdev user,id=mynet -device virtio-net-device,netdev=mynet -device virtio-rng-device -show-cursor -L /home/fx0xm/work/openvela-contest/prebuilts/emulator/linux-x86_64/lib/pc-bios -soundhw virtio-snd-pci -device virtio-snd,bus=virtio-mmio-bus.2 -allow-host-audio -append 'no_timer_check console=ttyAMA0,38400 keep_bootcon earlyprintk=ttyAMA0 cma=16M@0-4G loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem_size=0x10000 memmap=0x10000$0xff018000 printk.devkmsg=on qemu=1 androidboot.hardware=ranchu androidboot.serialno=EMULATOR32X1X15X0 qemu.gles=1 qemu.settings.system.screen_off_timeout=2147483647 qemu.vsync=60 qemu.gltransport=pipe qemu.gltransport.drawFlushInterval=800 qemu.opengles.version=196608 qemu.uirenderer=skiagl qemu.dalvik.vm.heapsize=512m qemu.camera_protocol_ver=1 qemu.camera_hq_edge_processing=0 android.qemud=1 qemu.avd_name=<build>' -android-hw cmake_out/vela_goldfish-arm64-v8a-ap//hardware-qemu.ini
+VERBOSE | Android qemu version 32.1.15.0 (build_id 20251216) (CL:N/A)
+VERBOSE | Starting QEMU main loop
+Warning: Allowing host microphone input.
+ProbeKVM: This user doesn't have permissions to use KVM (/dev/kvm).
+The KVM line in /etc/group is: [kvm:x:109:]
+
+If the current user has KVM permissions,
+the KVM line in /etc/group should end with ":" followed by your username.
+
+If we see LINE_NOT_FOUND, the kvm group may need to be created along with permissions:
+    sudo groupadd -r kvm
+    # Then ensure /lib/udev/rules.d/50-udev-default.rules contains something like:
+    # KERNEL=="kvm", GROUP="kvm", MODE="0660"
+    # and then run:
+    sudo gpasswd -a $USER kvm
+
+If we see kvm:... but no username at the end, running the following command may allow KVM access:
+    sudo gpasswd -a $USER kvm
+
+You may need to log out and back in for changes to take effect.
+
+VERBOSE | registered 'boot-properties' qemud service
+VERBOSE | Adding boot property: 'ro.product.device.screenshape' = 'rect'
+VERBOSE | Adding boot property: 'ro.product.device.devicetype' = 'watch'
+VERBOSE | Adding boot property: 'ro.opengles.version' = '196608'
+VERBOSE | Adding boot property: 'qemu.sf.fake_camera' = 'front'
+VERBOSE | Adding boot property: 'dalvik.vm.heapsize' = '512m'
+VERBOSE | Adding boot property: 'qemu.hw.mainkeys' = '0'
+VERBOSE | Adding boot property: 'qemu.sf.lcd_density' = '420'
+VERBOSE | control console listening on port 5554, ADB on port 5555
+VERBOSE | goldfish_events.have-dpad: false
+VERBOSE | goldfish_events.have-trackball: true
+VERBOSE | goldfish_events.have-camera: true
+VERBOSE | goldfish_events.have-keyboard: true
+VERBOSE | goldfish_events.have-lidswitch: false
+VERBOSE | goldfish_events.have-tabletmode: false
+VERBOSE | goldfish_events.have-touch: true
+VERBOSE | goldfish_events.have-multitouch: false
+VERBOSE | INFO: ignore sdcard for arm at api level >= 30
+VERBOSE | setting up http proxy: proxy=127.0.0.1 port=7890
+VERBOSE | Adding boot property: 'qemu.timezone' = 'Asia/Shanghai'
+VERBOSE | android_hw_fingerprint_init: fingerprint qemud listen service initialized
+WARNING | *** No gRPC protection active, consider launching with the -grpc-use-jwt flag.***
+INFO    | Started GRPC server at 127.0.0.1:8554, security: Local, auth: none
+INFO    | Advertising in: /run/user/1000/avd/running/pid_171997.ini
+VERBOSE | emulator_window_fb_rotate
+INFO    | Setting display: 0 configuration to: 1280x800, dpi: 420x420 
+VERBOSE |  no root specified: 
+VERBOSE |  no root specified: 
+VERBOSE | Path:/usr/bin/adb protocol version: 41
+VERBOSE | Found: 1 adb executables
+VERBOSE | Adb: /usr/bin/adb
+VERBOSE | Path:/usr/bin/adb protocol version: 41
+ERROR   | Unable to connect to adb daemon on port: 5037
+VERBOSE | Window was not fully visible: monitor=[0,0,2560,1440] window=[592,71,1451,1416]
+VERBOSE | Window repositioned to [554,12]
+VERBOSE | emulator window was out of view and was recentered
+nsh: mount: mount failed: 19
+kvdbd [9:100]
+servicemanager [10:100]
+adbd [11:100]
+mediad [12:100]
+telnetd [13:100]
+
+NuttShell (NSH)
+goldfish-armv8a-ap> [Khelp
+help usage:  help [-v] [<cmd>]
+
+    .              dd             ifconfig       poweroff       timedatectl    
+    [              df             ifdown         quit           true           
+    ?              dmesg          ifup           printf         truncate       
+    alias          echo           kill           ps             uname          
+    unalias        env            pkill          put            umount         
+    arp            exec           ls             pwd            unset          
+    basename       exit           mkdir          reboot         uptime         
+    break          expr           mkfifo         rm             usleep         
+    cat            false          mkrd           rmdir          watch          
+    cd             fdinfo         mount          set            wget           
+    cp             free           mv             sleep          xd             
+    cmp            get            nfsmount       source         wait           
+    dirname        help           nslookup       test           
+    date           hexdump        pidof          time           
+
+Builtin Apps:
+    iperf                 getprime              PromiseServer         
+    adbd                  wapi                  TestServerDumpsys     
+    batterydump           fb                    PromiseClientCpc      
+    renew                 ftpd_start            PromiseServerCpc      
+    fdtdump               hello                 TestClientCpc         
+    nsh                   lvgldemo              TestServerCpc         
+    sh                    pipe                  TestServerCpcLibuv    
+    nxlooper              servicemanager        TestServerLibuv       
+    nxplayer              curl                  exitprop              
+    nxrecorder            mediad                kvdbd                 
+    ping                  mediatool             setprop               
+    setlogmask            vapp_c                getprop               
+    telnet                vapp                  ftpd_stop             
+    telnetd               TestClient            ffmpeg                
+    uorb_listener         TestServer            ffprobe               
+    cxxtest               TestServerEpoll       
+    ostest                PromiseClient         
+goldfish-armv8a-ap> [Kuname -a
+NuttX  0.0.0 dd92bcf4257-dirty Aug 22 2026 10:16:44 arm64 ap
+goldfish-armv8a-ap> [Kps
+  PID GROUP PRI POLICY   TYPE    NPX STATE    EVENT     SIGMASK             STACK    USED FILLED COMMAND
+    0     0   0 FIFO     Kthread   - Ready              0000000000000000  0007984 0002120  26.5%  CPU0 IDLE
+    1     0 192 RR       Kthread   - Waiting  Semaphore 0000000000000000  0007920 0001152  14.5%  hpwork 0x417e8e40 0x417e8ec0
+    2     0 100 RR       Kthread   - Waiting  Semaphore 0000000000000000  0007920 0001152  14.5%  lpwork 0x417e8d80 0x417e8e00
+    4     0 100 RR       Kthread   - Ready              0000000000000000  0007920 0001264  15.9%  goldfish_gpu_fb_thread 0x41a09ca0
+    5     0 100 RR       Kthread   - Waiting  Semaphore 0000000000000000  0007920 0001680  21.2%  goldfish_gnss_thread 0x41a25070
+    6     0 100 RR       Kthread   - Waiting  Semaphore 0000000000000000  0007920 0001760  22.2%  goldfish_sensor_thread 0x41a758f0
+    7     7 100 RR       Task      - Running            0000000000000000  0007952 0004368  54.9%  nsh_main
+    9     9 100 RR       Task      - Waiting  Semaphore 0000000000000000  0007952 0003944  49.5%  kvdbd
+   10    10 100 RR       Task      - Waiting  Semaphore 0000000000000000  0007952 0003208  40.3%  servicemanager
+   11    11 100 RR       Task      - Waiting  Semaphore 0000000000000000  0007952 0002016  25.3%  adbd
+   12    12 245 RR       Task      - Waiting  Semaphore 0000000000000000  0081680 0008536  10.4%  mediad
+   13    13 100 RR       Task      - Waiting  Semaphore 0000000000020000  0007952 0002256  28.3%  telnetd
+goldfish-armv8a-ap> [Kfree
+      total       used       free    maxused    maxfree  nused  nfree name
+      65536       1152      64384       1072      64384      2      1 binder_heap_10
+  105271488    5274864   99996624    5318544   99925152    264    100 Umem
+goldfish-armv8a-ap> [Kmount
+  /bin type binfs
+  /data type fatfs
+  /etc type romfs
+  /host type hostfs
+  /proc type procfs
+  /system type romfs
+  /tmp type tmpfs
+goldfish-armv8a-ap> [Kdate
+Sat, Aug 22 09:09:45 2026
+goldfish-armv8a-ap> [Kuptime
+09:09:52 up  0:00, load average: 0.00, 0.00, 0.00
+goldfish-armv8a-ap> [Kifconfig
+lo	Link encap:Local Loopback at RUNNING mtu 1518
+	inet addr:127.0.0.1 DRaddr:127.0.0.1 Mask:255.0.0.0
+	inet6 addr: ::1/128
+	inet6 DRaddr: ::1
+
+	RX: Received Fragment Errors   Bytes   
+	    00000000 00000000 00000000 0               
+	    IPv4     IPv6     ARP      Dropped 
+	    00000000 00000000 00000000 00000000
+	TX: Queued   Sent     Errors   Timeouts Bytes   
+	    00000000 00000000 00000000 00000000 0                
+	Total Errors: 00000000
+
+eth0	Link encap:Ethernet HWaddr 52:54:00:12:34:56 at DOWN mtu 1500
+	inet addr:0.0.0.0 DRaddr:0.0.0.0 Mask:0.0.0.0
+	inet6 addr: ::/0
+	inet6 DRaddr: ::
+
+	RX: Received Fragment Errors   Bytes   
+	    00000000 00000000 00000000 0               
+	    IPv4     IPv6     ARP      Dropped 
+	    00000000 00000000 00000000 00000000
+	TX: Queued   Sent     Errors   Timeouts Bytes   
+	    00000000 00000000 00000000 00000000 0                
+	Total Errors: 00000000
+
+             IPv4  IPv6   TCP   UDP  ICMP  ICMPv6
+Received     0000  0000  0000  0000  0000  0000
+Dropped      0000  0000  0000  0000  0000  0000
+  IPv4        VHL: 0000   Frg: 0000
+  IPv6        VHL: 0000
+  Checksum   0000  ----  0000  0000  0000  ----
+  TCP         ACK: 0000   SYN: 0000
+              RST: 0000  0000
+              HDR: 0000
+  Type       0000  0000  ----  ----  0000  0000
+Sent         0000  0000  0000  0000  0000  0000
+  Rexmit     ----  ----  0000  ----  ----  ----
+goldfish-armv8a-ap> [Kexit
+INFO    | Wait for emulator (pid 171997) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+WARNING | Discarding the changed state (command-line flag).
+[?2004h]0;fx0xm@jyc: ~/work/openvela-contest[01;32mfx0xm@jyc[00m:[01;34m~/work/openvela-contest[00m$ 
