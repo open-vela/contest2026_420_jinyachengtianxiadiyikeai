@@ -1,6 +1,6 @@
 # VelaK1 EdgeVision current PREP status
 
-> Audit date: 2026-08-22
+> Audit date: 2026-08-23
 > Project: VelaK1 EdgeVision
 > Board: SpacemiT K1 MUSE Pi Pro
 > Stage: PREP
@@ -8,7 +8,7 @@
 
 ## Scope
 
-The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board-side visible facial-expression and voice-companion demonstration. The first-version visual route uses YuNet face detection and an OpenCV Zoo MobileFaceNet facial-expression classifier, followed by temporal filtering and local voice responses. YOLO remains a later multi-person and general-object extension. USB camera input is planned after the static-image baseline. K1 IME acceleration, MIPI CSI, ISP, and device-side Agent Skills are optional advanced work.
+The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board-side visible facial-expression and voice-companion demonstration. The first-version visual route uses YuNet face detection and a self-trained four-class MobileNetV3 Small classifier, followed by temporal filtering and local voice responses. The OpenCV Zoo MobileFaceNet model remains a host reference only after failing independent-dataset checks. YOLO remains a later multi-person and general-object extension. USB camera input is planned after the static-image baseline. K1 IME acceleration, MIPI CSI, ISP, and device-side Agent Skills are optional advanced work.
 
 ## Repository identity
 
@@ -43,6 +43,9 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 16. A second order-independent batch covered 16 images: four dark no-face scenes and twelve visible-face scenes. At YuNet threshold 0.6, all no-face scenes were rejected, nine visible faces passed detection and neutral classification, and three difficult faces were conservatively rejected. A threshold sweep showed unsafe recovered classifications below 0.6, so the baseline threshold remains 0.6.
 17. A third participant-authorized batch covered no-glasses frontal, left-oblique, and right-oblique smiles. All nine repeated runs produced `happy`, with FER top probabilities from 0.999887 to 0.999997.
 18. The host companion policy now enforces face quality, FER confidence, three-frame stability, class cooldowns, neutral idle chat, and multi-face per-class median aggregation. Nine deterministic unit tests pass.
+19. Two third-party pretrained FER models were checked on the 624-image CMU Face Images set. OpenCV Zoo MobileFaceNet reached 38.34% top-1 accuracy on detected faces, while Intel `emotions-recognition-retail-0003` reached 35.84%. Both are rejected as final classifiers for this project.
+20. CMU Face Images is fixed as the first self-training dataset under CC BY 4.0. All 624 valid images were arranged into a subject-disjoint split with seed `20260822`: 434 train, 94 validation, and 96 test images. The test split contains 24 images per class.
+21. The selected classifier is MobileNetV3 Small 1.0 with ImageNet initialization, `112 x 112 RGB` input, and four outputs in the fixed order `happy`, `angry`, `sad`, `neutral`. CPU PyTorch installation was attempted and interrupted by network failure after 59 MB; no completed PyTorch installation is claimed.
 
 ## Current blockers
 
@@ -52,7 +55,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Boot ownership | Execution cluster, boot owner, privilege level, loader, image format, load address, and entry are not confirmed | Organizer guidance plus original boot log |
 | Board electrical data | Schematic, debug connector voltage, and 40-pin electrical mapping are unavailable | Official schematic or board design package |
 | Runtime memory | Advertised 8 GB has no physical-board evidence | Runtime DTB, U-Boot `bdinfo`, memory map, and tests |
-| Facial-expression coverage | Static coverage now includes glasses, no-glasses smiles, bright frontal and oblique faces, warm close-ups, finger occlusion, low-light blur, closed eyes, and no-face scenes; difficult inputs exposed three safe detector rejections | Add multiple-person, corrupt-file, and live-camera temporal evidence |
+| Facial-expression training | A 624-image subject-disjoint CMU baseline is prepared, while only 20 identities and low-resolution historical images are represented | Install the CPU training runtime, train MobileNetV3 Small, then evaluate on the closed test split and private challenge set |
 | Target inference runtime | Host OpenCV can exercise the candidate models, while no verified openvela OpenCV DNN or equivalent ONNX backend has been demonstrated | ONNX operator inventory plus a reproducible openvela CPU, RVV, TFLM, or vendor-backend result |
 | Native validation | Official documentation excludes WSL as the final validation environment | Rebuild and rerun on native Ubuntu 22.04 before submission |
 | Simulator automatic network initialization | Goldfish recognizes `eth0`, but the interface remains down at startup and does not receive the configured static address automatically | Trace late VirtIO registration and the one-shot network initialization path |
@@ -60,7 +63,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 
 ## Stage decisions
 
-1. Use YuNet for face boxes and five landmarks, then classify an aligned `112 x 112` face with the OpenCV Zoo MobileFaceNet facial-expression model.
+1. Use YuNet for face boxes and five landmarks, then classify an aligned `112 x 112` face with a self-trained four-class MobileNetV3 Small model.
 2. Treat outputs as visible-expression estimates. Do not infer mental-health, medical, identity, or intent claims.
 3. Start with one participant-authorized static image, then add host USB-camera input, temporal filtering, and local audio playback.
 4. Pin both model revisions, licenses, hashes, tensors, and ONNX operator inventories before adding formal assets to the repository.
@@ -80,6 +83,9 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Mixed-condition robustness batch 2 | `docs/evidence/2026-08-22_face-expression-robustness-batch2.md` and `.json` |
 | No-glasses smile batch 3 | `docs/evidence/2026-08-22_face-expression-smile-batch3.md` and `.json` |
 | Companion event policy | `docs/prep/04-companion-event-policy.md` |
+| Self-training plan | `docs/prep/05-expression-self-training-plan.md` |
+| CMU training split | `docs/evidence/2026-08-23_cmu-expression-training-split.json` |
+| Pretrained FER CMU checks | `docs/evidence/2026-08-22_cmu-face-images-cross-dataset-evaluation.json` and `docs/evidence/2026-08-22_cmu-face-images-openvino-fer-evaluation.json` |
 | YOLO Python environment | `docs/evidence/2026-08-22_yolo-python-environment.md` |
 | CLA status check | `docs/evidence/2026-08-22_cla-status-check.md` |
 | Goldfish build and launch attempt | `docs/evidence/2026-08-22_goldfish-build-and-launch-attempt.md` |
@@ -88,12 +94,14 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 
 ## Next smallest actions
 
-1. Add real multi-person and corrupt-file evidence, then connect the tested decision layer to a host USB-camera stream.
-2. Compare the audited operator sets with the selected openvela target runtime.
-3. Add minimum stable duration to the three-frame rule and verify event-to-WAV playback after live temporal tests pass.
-4. Obtain the board schematic and organizer answers for the K1 boot boundary.
-5. Record the first pull request `cla/signature` check when that pull request is created.
-6. Keep the verified Goldfish baseline pinned at clean-build evidence commit `a531f9c`; defer further simulator DNS work unless model or package retrieval inside NSH requires it.
+1. Complete the CPU PyTorch installation with resumable download, then train and export the four-class MobileNetV3 Small baseline.
+2. Run the closed CMU test split once after model and thresholds are frozen, then test the participant-authorized private challenge images.
+3. Add real multi-person and corrupt-file evidence, then connect the tested decision layer to a host USB-camera stream.
+4. Compare the audited operator sets with the selected openvela target runtime.
+5. Add minimum stable duration to the three-frame rule and verify event-to-WAV playback after live temporal tests pass.
+6. Obtain the board schematic and organizer answers for the K1 boot boundary.
+7. Record the first pull request `cla/signature` check when that pull request is created.
+8. Keep the verified Goldfish baseline pinned at clean-build evidence commit `a531f9c`; defer further simulator DNS work unless model or package retrieval inside NSH requires it.
 
 ## Verdict
 

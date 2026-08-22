@@ -1,0 +1,42 @@
+model_id: velak1-expression-mobilenetv3-small-v1
+task: aligned-face-visible-expression-classification
+status: training-data-prepared
+framework:
+  training: pytorch-torchvision
+  backbone: mobilenet_v3_small
+  width_multiplier: 1.0
+  initialization: imagenet-pretrained
+interface:
+  input_name: face_rgb
+  input_shape: [1, 3, 112, 112]
+  input_color: RGB
+  input_dtype: float32
+  output_name: expression_logits
+  output_shape: [1, 4]
+  labels:
+    - happy
+    - angry
+    - sad
+    - neutral
+preprocessing:
+  face_detector: yunet-face-opencv-zoo-2023mar
+  alignment: five-point-similarity-transform
+  resize: [112, 112]
+training:
+  dataset: cmu-face-images
+  total_images: 624
+  classes: 4
+  subject_disjoint_split: [14, 3, 3]
+  split_seed: 20260822
+  future_external_test_dataset: unresolved
+export:
+  first_format: onnx
+  opset: 13
+  dynamic_batch: false
+acceptance:
+  real_test_macro_f1_minimum: 0.75
+  per_class_recall_minimum: 0.65
+  spoken_class_selective_precision_minimum: 0.90
+  temporal_consensus_frames: 3
+  invalid_input_action: unknown-and-silent
+target_runtime: unresolved
