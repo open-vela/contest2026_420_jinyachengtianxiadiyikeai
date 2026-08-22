@@ -40,6 +40,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 13. YuNet 2023mar and MobileFaceNet FER FP32 weights were downloaded from the official OpenCV Hugging Face organization into the external model cache. Their SHA256 values match the pinned OpenCV Zoo Git LFS pointers, and both graphs passed an OpenCV 5 host-load smoke test.
 14. ONNX 1.22.0 structural checks and deterministic graph audits passed. YuNet contains 106 nodes across eight operator types with input `[1, 3, 640, 640]`; MobileFaceNet FER contains 97 nodes across five operator types with input `[1, 3, 112, 112]` and output `[1, 7]`.
 15. Three participant-authorized static images passed the complete YuNet, five-landmark alignment, and MobileFaceNet FER host pipeline. Expected labels `neutral`, `happy`, and `neutral` matched all outputs; boxes, landmarks, labels, and probabilities were identical across three repeats per image. Private images remain outside the repository.
+16. A second order-independent batch covered 16 images: four dark no-face scenes and twelve visible-face scenes. At YuNet threshold 0.6, all no-face scenes were rejected, nine visible faces passed detection and neutral classification, and three difficult faces were conservatively rejected. A threshold sweep showed unsafe recovered classifications below 0.6, so the baseline threshold remains 0.6.
 
 ## Current blockers
 
@@ -49,7 +50,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Boot ownership | Execution cluster, boot owner, privilege level, loader, image format, load address, and entry are not confirmed | Organizer guidance plus original boot log |
 | Board electrical data | Schematic, debug connector voltage, and 40-pin electrical mapping are unavailable | Official schematic or board design package |
 | Runtime memory | Advertised 8 GB has no physical-board evidence | Runtime DTB, U-Boot `bdinfo`, memory map, and tests |
-| Facial-expression coverage | The initial three authorized images cover glasses with and without a smile plus no glasses without a smile; they do not form an accuracy dataset | Add no-glasses smiling, side-face, low-light, blur, occlusion, multiple-person, and no-face controls |
+| Facial-expression coverage | Static coverage now includes glasses, bright frontal and oblique faces, warm close-ups, finger occlusion, low-light blur, closed eyes, and no-face scenes; difficult inputs exposed three safe detector rejections | Add no-glasses smiling, multiple-person, corrupt-file, explicit `unknown` decision, and live temporal controls |
 | Target inference runtime | Host OpenCV can exercise the candidate models, while no verified openvela OpenCV DNN or equivalent ONNX backend has been demonstrated | ONNX operator inventory plus a reproducible openvela CPU, RVV, TFLM, or vendor-backend result |
 | Native validation | Official documentation excludes WSL as the final validation environment | Rebuild and rerun on native Ubuntu 22.04 before submission |
 | Simulator automatic network initialization | Goldfish recognizes `eth0`, but the interface remains down at startup and does not receive the configured static address automatically | Trace late VirtIO registration and the one-shot network initialization path |
@@ -74,6 +75,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | YOLO model contract | `docs/prep/02-yolo-model-contract.md` |
 | Facial-expression interaction plan | `docs/prep/03-facial-expression-interaction-plan.md` |
 | Static-image face-expression reference | `docs/evidence/2026-08-22_face-expression-reference.md` and `.json` |
+| Mixed-condition robustness batch 2 | `docs/evidence/2026-08-22_face-expression-robustness-batch2.md` and `.json` |
 | YOLO Python environment | `docs/evidence/2026-08-22_yolo-python-environment.md` |
 | CLA status check | `docs/evidence/2026-08-22_cla-status-check.md` |
 | Goldfish build and launch attempt | `docs/evidence/2026-08-22_goldfish-build-and-launch-attempt.md` |
@@ -82,13 +84,13 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 
 ## Next smallest actions
 
-1. Expand the controlled static-image set with no-glasses smiling, side-face, low-light, blur, occlusion, multiple-person, and no-face cases.
+1. Add an explicit `unknown` decision layer using YuNet 0.6, FER probability at least 0.70, face-size checks, and multiple-candidate rejection.
 2. Compare the audited operator sets with the selected openvela target runtime.
-3. Add host USB-camera input and temporal filtering; enable local WAV playback only after stability and cooldown tests pass.
+3. Add no-glasses smiling, multiple-person, corrupt-file, and host USB-camera temporal tests; enable local WAV playback only after stability and cooldown tests pass.
 4. Obtain the board schematic and organizer answers for the K1 boot boundary.
 5. Record the first pull request `cla/signature` check when that pull request is created.
 6. Keep the verified Goldfish baseline pinned at clean-build evidence commit `a531f9c`; defer further simulator DNS work unless model or package retrieval inside NSH requires it.
 
 ## Verdict
 
-`BLOCKED` for advancing from PREP to BOOT. Host setup, the first model package, and the three-image static reference are usable, while the board boot contract and broader visual coverage remain open.
+`BLOCKED` for advancing from PREP to BOOT. Host setup and two static-image test batches are usable, while the board boot contract, explicit `unknown` policy, and live-camera temporal validation remain open.
