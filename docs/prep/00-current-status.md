@@ -37,6 +37,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 10. The isolated YOLO host environment at `/home/fx0xm/.venvs/velak1-yolo` passed import, `320 x 320 RGB` resize, YAML parsing, and prefix-isolation tests.
 11. The official openvela CLA status query returned `EMAIL_SIGNED` for the configured contest Git email.
 12. Goldfish manual network configuration reached QEMU gateway `10.0.2.2` and public IPv4 address `8.8.8.8` with zero packet loss. DNS resolution through the current WSL and VPN path remains unresolved.
+13. YuNet 2023mar and MobileFaceNet FER FP32 weights were downloaded from the official OpenCV Hugging Face organization into the external model cache. Their SHA256 values match the pinned OpenCV Zoo Git LFS pointers, and both graphs passed an OpenCV 5 host-load smoke test.
 
 ## Current blockers
 
@@ -46,7 +47,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Boot ownership | Execution cluster, boot owner, privilege level, loader, image format, load address, and entry are not confirmed | Organizer guidance plus original boot log |
 | Board electrical data | Schematic, debug connector voltage, and 40-pin electrical mapping are unavailable | Official schematic or board design package |
 | Runtime memory | Advertised 8 GB has no physical-board evidence | Runtime DTB, U-Boot `bdinfo`, memory map, and tests |
-| Facial-expression model assets | Pinned YuNet and MobileFaceNet ONNX files, licensed test images, and host reference output do not exist yet | Completed model packages with source revision, model-specific licenses, input and output contracts, and SHA256 |
+| Facial-expression reference input | Verified YuNet and MobileFaceNet weights exist in the external cache, while no participant-authorized face image or full two-stage reference output exists | Authorized static input, image SHA256, face and landmark output, seven probabilities, and three-run result |
 | Target inference runtime | Host OpenCV can exercise the candidate models, while no verified openvela OpenCV DNN or equivalent ONNX backend has been demonstrated | ONNX operator inventory plus a reproducible openvela CPU, RVV, TFLM, or vendor-backend result |
 | Native validation | Official documentation excludes WSL as the final validation environment | Rebuild and rerun on native Ubuntu 22.04 before submission |
 | Simulator automatic network initialization | Goldfish recognizes `eth0`, but the interface remains down at startup and does not receive the configured static address automatically | Trace late VirtIO registration and the one-shot network initialization path |
@@ -78,14 +79,12 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 
 ## Next smallest actions
 
-1. Pin OpenCV Zoo, YuNet, and facial-expression-model revisions and archive their model-specific license evidence.
-2. Create empty source records and model packages before downloading ONNX weights.
-3. Use a participant-authorized static face image to generate the first host reference result.
-4. Audit both ONNX graphs and determine whether an openvela target runtime supports their operators.
-5. Add host USB-camera input, temporal filtering, and local WAV playback after static-image validation.
-6. Obtain the board schematic and organizer answers for the K1 boot boundary.
-7. Record the first pull request `cla/signature` check when that pull request is created.
-8. Keep the verified Goldfish baseline pinned at clean-build evidence commit `a531f9c`; defer further simulator DNS work unless model or package retrieval inside NSH requires it.
+1. Audit both verified ONNX graphs and determine whether an openvela target runtime supports their operators.
+2. Use a participant-authorized static face image to generate the first host reference result.
+3. Add host USB-camera input, temporal filtering, and local WAV playback after static-image validation.
+4. Obtain the board schematic and organizer answers for the K1 boot boundary.
+5. Record the first pull request `cla/signature` check when that pull request is created.
+6. Keep the verified Goldfish baseline pinned at clean-build evidence commit `a531f9c`; defer further simulator DNS work unless model or package retrieval inside NSH requires it.
 
 ## Verdict
 

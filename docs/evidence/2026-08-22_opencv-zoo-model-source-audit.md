@@ -3,18 +3,19 @@
 ## Conclusion
 
 The official OpenCV Zoo source was pinned and the YuNet and MobileFaceNet FER
-model contracts were recorded without downloading model weights. The GitHub
-Git LFS endpoint refused object downloads because the upstream repository had
-exceeded its LFS budget. Source files, license declarations, LFS object hashes,
-and expected sizes remain available and were archived as metadata.
+model contracts were recorded. The GitHub Git LFS endpoint refused object
+downloads because the upstream repository had exceeded its LFS budget. The two
+FP32 ONNX files were then downloaded from the official OpenCV Hugging Face
+organization. Both downloaded SHA256 values match the pinned Git LFS object
+hashes, and both models passed an OpenCV 5 host-load smoke test.
 
 ## Scope and verdict
 
 * Stage: `PREP`
 * Scope: source, license declaration, and Git LFS pointer audit
 * Evidence level: `E2`
-* Verdict: `PARTIAL PASS`
-* Model execution: not performed
+* Verdict: `PASS` for source, weight integrity, and host loading
+* Face-expression inference: not yet performed because no authorized face image is available
 
 ## Pinned source
 
@@ -26,8 +27,8 @@ and expected sizes remain available and were archived as metadata.
 | Cache size without LFS objects | approximately `536 KiB` |
 | Sparse directories | `models/face_detection_yunet`, `models/facial_expression_recognition` |
 
-The cache is outside the personal contest repository and the WSL distribution
-is stored on the user's F drive. It is not a contest submission artifact.
+The caches are outside the personal contest repository and the WSL distribution
+is stored on the user's F drive. They are not contest submission artifacts.
 
 ## License evidence
 
@@ -76,13 +77,35 @@ This repository exceeded its LFS budget.
 ```
 
 The local repository was then configured with Git LFS smudge disabled. No ONNX
-weight or example image was downloaded during this audit.
+weight or example image was downloaded from GitHub during that attempt.
+
+## Official mirror download and integrity result
+
+| Model | Official distribution | Downloaded SHA256 | Result |
+| --- | --- | --- | --- |
+| YuNet 2023mar FP32 | `https://huggingface.co/opencv/face_detection_yunet` | `8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4` | matches pointer |
+| MobileFaceNet FER FP32 | `https://huggingface.co/opencv/facial_expression_recognition` | `4f61307602fc089ce20488a31d4e4614e3c9753a7d6c41578c854858b183e1a9` | matches pointer |
+
+The verified files are stored under `/home/fx0xm/work/model-cache/weights/`.
+
+## Host-load smoke test
+
+The existing isolated host environment used Python 3.10.12 and OpenCV 5.0.0.
+Observed result:
+
+```json
+{"blank_detect_return":1,"blank_face_count":0,"fer_layer_count":54,"fer_loaded":true,"fer_output_names":["label"],"opencv":"5.0.0","yunet_loaded":true}
+```
+
+YuNet loaded and returned zero faces for a synthetic black `320 x 320` image.
+The FER graph loaded with 54 layers and unconnected output name `label`. OpenCV
+printed a warning that target acceleration is not supported by its new graph
+engine. This does not invalidate the successful default CPU load test.
 
 ## Next action
 
-1. Locate the exact files in OpenCV's official Hugging Face distribution.
-2. Download into the external model cache, not directly into the contest repo.
-3. Verify size and SHA256 against the pointer metadata.
-4. Install only the host ONNX inspection dependency required for graph audit.
-5. Add formal third-party attribution before any verified weight is copied into
+1. Install only the host ONNX inspection dependency required for graph audit.
+2. Audit input, output, operators, initializers, and dynamic dimensions.
+3. Run a participant-authorized face image through the complete two-model path.
+4. Add formal third-party attribution before any verified weight is copied into
    the contest repository.

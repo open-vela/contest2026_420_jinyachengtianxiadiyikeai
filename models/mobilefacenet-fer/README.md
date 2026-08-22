@@ -1,8 +1,10 @@
 # MobileFaceNet facial-expression model package
 
 This package records the second-stage facial-expression classifier. The ONNX
-weight is intentionally absent until an official OpenCV distribution endpoint
-is used and the file matches the Git LFS object SHA256 in `model.yaml`.
+weight is stored in the external model cache and was downloaded from the
+official OpenCV Hugging Face organization. Its SHA256 matches the Git LFS object
+SHA256 in `model.yaml`. The weight is intentionally excluded from this
+repository until final third-party packaging is approved.
 
 The model estimates seven visible expression labels from an aligned face. Its
 output must not be presented as a verified mental state, medical assessment,
