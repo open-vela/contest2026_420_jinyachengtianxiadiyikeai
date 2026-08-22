@@ -38,6 +38,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 11. The official openvela CLA status query returned `EMAIL_SIGNED` for the configured contest Git email.
 12. Goldfish manual network configuration reached QEMU gateway `10.0.2.2` and public IPv4 address `8.8.8.8` with zero packet loss. DNS resolution through the current WSL and VPN path remains unresolved.
 13. YuNet 2023mar and MobileFaceNet FER FP32 weights were downloaded from the official OpenCV Hugging Face organization into the external model cache. Their SHA256 values match the pinned OpenCV Zoo Git LFS pointers, and both graphs passed an OpenCV 5 host-load smoke test.
+14. ONNX 1.22.0 structural checks and deterministic graph audits passed. YuNet contains 106 nodes across eight operator types with input `[1, 3, 640, 640]`; MobileFaceNet FER contains 97 nodes across five operator types with input `[1, 3, 112, 112]` and output `[1, 7]`.
 
 ## Current blockers
 
@@ -79,8 +80,8 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 
 ## Next smallest actions
 
-1. Audit both verified ONNX graphs and determine whether an openvela target runtime supports their operators.
-2. Use a participant-authorized static face image to generate the first host reference result.
+1. Use a participant-authorized static face image to generate the first host reference result.
+2. Compare the audited operator sets with the selected openvela target runtime.
 3. Add host USB-camera input, temporal filtering, and local WAV playback after static-image validation.
 4. Obtain the board schematic and organizer answers for the K1 boot boundary.
 5. Record the first pull request `cla/signature` check when that pull request is created.

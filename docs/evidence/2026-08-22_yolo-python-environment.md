@@ -93,14 +93,17 @@ Installed direct-purpose packages:
 | Pillow | 12.3.0 | Image loading and simple asset checks |
 | PyYAML | 6.0.3 | Training and model configuration records |
 | pytest | 9.1.1 | Host preprocessing and postprocessing regression tests |
+| ONNX | 1.22.0 | Static graph validation, shape inference, and operator inventory |
+| protobuf | 7.36.0 | ONNX protobuf dependency |
+| ml_dtypes | 0.6.0 | ONNX numeric type dependency |
 
-PyTorch, Ultralytics, CUDA Python packages, ONNX, and training frameworks remain deferred. YOLO11n is now the preferred technical candidate, while the AGPL-3.0 and Apache-2.0 compatibility question must be closed before installing the training framework or creating formal model assets.
+PyTorch, Ultralytics, CUDA Python packages, and training frameworks remain deferred. ONNX 1.22.0 was later added for read-only graph inspection after the application route changed to YuNet face detection plus MobileFaceNet facial-expression classification. The environment size increased from 274 MiB to 363 MiB.
 
 ## Artifacts and hashes
 
 | Artifact | Purpose | Size | SHA256 |
 | --- | --- | ---: | --- |
-| `docs/prep/requirements-yolo-host.txt` | Reproducible host dependency lock | 259 | `f0bb55c6dc5bf271e0621612bd63070c40b39d06bf23ce81eae1559b067aacab` |
+| `docs/prep/requirements-yolo-host.txt` | Reproducible host dependency lock after ONNX audit support | 306 | `a14951fab24118e1789bfd3c9e5cd1c9daf6f2e42aff7d14adbe31854b5a3237` |
 
 ## Verdict
 
@@ -109,7 +112,7 @@ PyTorch, Ultralytics, CUDA Python packages, ONNX, and training frameworks remain
 ## Open risks
 
 - Latest PyPI resolution is reproducible only while the exact lock file and compatible wheels remain available.
-- The environment has no installed training framework because the YOLO11 license route is open.
+- The environment has no installed training framework because the first task is reference inference and target-runtime auditing.
 - No model, dataset, licensed test image, or host inference result exists yet.
 - OpenCV 5 is new and must be covered by preprocessing regression tests before model results are frozen.
 
