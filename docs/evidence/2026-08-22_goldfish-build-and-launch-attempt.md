@@ -144,14 +144,87 @@ The headless run also showed that `poweroff` or the QEMU exit control path can
 return directly to Ubuntu without leaving the earlier WSLg remote-desktop
 window behind.
 
+## Clean rebuild and clean runtime validation
+
+A clean rebuild was performed to resolve the historical `-dirty` suffix in the
+runtime version string. The first cleanup removed only the target CMake output.
+The next configure step correctly refused to mix CMake with residual Make build
+state under `nuttx/`:
+
+```text
+Please distclean previous make build with `make distclean`
+build_exit=2
+```
+
+After `make -C nuttx distclean`, the incomplete CMake directory from the failed
+configure attempt still existed. A second build attempt correctly failed with:
+
+```text
+Error: could not find CMAKE_PROJECT_NAME in Cache
+build_exit=2
+```
+
+The final cleanup sequence removed both kinds of build state:
+
+```bash
+make -C nuttx distclean
+./build.sh \
+  vendor/openvela/boards/vela/configs/goldfish-arm64-v8a-ap/ \
+  --cmake distclean
+```
+
+The subsequent build completed all 3,950 reported steps in 2 minutes 9 seconds:
+
+```text
+#### build completed successfully (02:09 (mm:ss)) ####
+build_exit=0
+```
+
+Clean-build artifacts:
+
+| Artifact | SHA256 |
+| --- | --- |
+| `cmake_out/vela_goldfish-arm64-v8a-ap/nuttx.bin` | `6db92d088cb5210fa9356be2bbeb09646cee58f4e2cbbb550e1e1d74e95c4295` |
+| `cmake_out/vela_goldfish-arm64-v8a-ap/vela_ap.bin` | `f534036c31d246ec02de569c5d8717e06b89f7ab8b988bbc806adefc48b6008c` |
+| `cmake_out/vela_goldfish-arm64-v8a-ap/.config` | `f46bde188a4b6d75505e581383c2b619630445c55821bc9dda5b692d51451f47` |
+
+The configuration hash is unchanged from the earlier build. The rebuilt binary
+contains the clean version string:
+
+```text
+dd92bcf4257 Aug 22 2026 17:59:59
+```
+
+A recorded headless launch then reached NSH and reported:
+
+```text
+NuttX  0.0.0 dd92bcf4257 Aug 22 2026 17:59:59 arm64 ap
+```
+
+The runtime string no longer contains `-dirty`. `ifconfig` found loopback
+running and the VirtIO `eth0` device present. Automatic IPv4 initialization
+remained open because `eth0` was down at `0.0.0.0`. `poweroff` returned to the
+Ubuntu shell, and the host process check found no remaining QEMU or emulator
+process. The recorder reported command exit code 138 because the emulator
+terminates itself with the shutdown signal; the guest shutdown and process
+cleanup both completed.
+
+Clean-rebuild evidence files:
+
+| Evidence file | SHA256 | Purpose |
+| --- | --- | --- |
+| `docs/evidence/raw/2026-08-22_goldfish-clean-rebuild-attempt1-failed.log` | `21ba0f93d84ff693a0e66f7a63a0104aed78adf6d40d7f57000666859a4f9b92` | Residual Make state detection |
+| `docs/evidence/raw/2026-08-22_goldfish-clean-rebuild-attempt2-failed.log` | `9e2f0541236ead95a2b133c3175399442ffb17297857d038123a93b999813dee` | Incomplete CMake cache detection |
+| `docs/evidence/raw/2026-08-22_goldfish-clean-rebuild.log` | `72373975d9d60a439ceae1bb73ff63107c3dd2ebf70fa7c0d4768cb8c5555003` | Successful 3,950-step clean build |
+| `docs/evidence/raw/2026-08-22_goldfish-clean-runtime.log` | `b5b80461da09744c3209e458335825ec7cebbc0c2af4f9d4b924e0523f3e7ab1` | Clean runtime, interface state, and shutdown |
+
 ## Remaining follow-up
 
-1. Perform one clean rebuild from a clean NuttX tree and verify whether the runtime version loses the `dirty` suffix.
-2. Diagnose why automatic net initialization does not apply the configured
+1. Diagnose why automatic net initialization does not apply the configured
    static address after the late VirtIO network device registration.
-3. Diagnose DNS forwarding from guest `10.0.2.3` through QEMU to the WSL DNS
+2. Diagnose DNS forwarding from guest `10.0.2.3` through QEMU to the WSL DNS
    server `10.255.255.254`, and add a bounded DNS test.
-4. Investigate data-partition persistence only if later filesystem tests fail.
+3. Investigate data-partition persistence only if later filesystem tests fail.
 
 ## Evidence boundary
 

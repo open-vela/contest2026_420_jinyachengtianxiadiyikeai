@@ -1,0 +1,14 @@
+LIBCLANG_PATH set to: /home/fx0xm/work/openvela-contest/prebuilts/rust/linux/extra_libs
+including vendor/infineon/boards/aurix/build/vendorsetup.sh
+including vendor/infineon/boards/aurix_tc3/build/vendorsetup.sh
+including vendor/openvela/boards/build/vendorsetup.sh
+grep: dor/openvela/boards/vela/configs/goldfish-arm64-v8a-ap//defconfig: No such file or directory
+ lunch vendor/openvela/boards/vela/configs/goldfish-arm64-v8a-ap/ cmake_out/vela_goldfish-arm64-v8a-ap 
+The current build configuration lunched with: [32m[openvela]-[vela]-[goldfish-arm64-v8a-ap]![0m
+
+[32m#### BINARY directory is set: /home/fx0xm/work/openvela-contest/cmake_out/vela_goldfish-arm64-v8a-ap[0m
+
+  cmake --build /home/fx0xm/work/openvela-contest/cmake_out/vela_goldfish-arm64-v8a-ap -j8  --
+Error: could not find CMAKE_PROJECT_NAME in Cache
+Error: ############# build -j8 fail ##############
+Error: ############# build vendor/openvela/boards/vela/configs/goldfish-arm64-v8a-ap/ fail ##############

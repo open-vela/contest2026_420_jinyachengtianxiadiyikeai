@@ -1,0 +1,20 @@
+LIBCLANG_PATH set to: /home/fx0xm/work/openvela-contest/prebuilts/rust/linux/extra_libs
+including vendor/infineon/boards/aurix/build/vendorsetup.sh
+including vendor/infineon/boards/aurix_tc3/build/vendorsetup.sh
+including vendor/openvela/boards/build/vendorsetup.sh
+grep: dor/openvela/boards/vela/configs/goldfish-arm64-v8a-ap//defconfig: No such file or directory
+ lunch vendor/openvela/boards/vela/configs/goldfish-arm64-v8a-ap/ cmake_out/vela_goldfish-arm64-v8a-ap 
+The current build configuration lunched with: [32m[openvela]-[vela]-[goldfish-arm64-v8a-ap]![0m
+
+[32m#### BINARY directory is set: /home/fx0xm/work/openvela-contest/cmake_out/vela_goldfish-arm64-v8a-ap[0m
+
+Build CMake configuration:
+  cmake -B /home/fx0xm/work/openvela-contest/cmake_out/vela_goldfish-arm64-v8a-ap -S /home/fx0xm/work/openvela-contest/nuttx -DBOARD_CONFIG=../vendor/openvela/boards/vela/configs/goldfish-arm64-v8a-ap/ -DCUSTOM_MODULE_PATH=/home/fx0xm/work/openvela-contest/build/cmake -DEXTRA_FLAGS="-Wno-cpp -Wno-deprecated-declarations" -GNinja
+-- Found Python3: /usr/bin/python3.10 (found version "3.10.12") found components: Interpreter 
+CMake Error at CMakeLists.txt:114 (message):
+  Please distclean previous make build with `make distclean`
+
+
+-- Configuring incomplete, errors occurred!
+Error: ############# config  fail ##############
+Error: ############# build vendor/openvela/boards/vela/configs/goldfish-arm64-v8a-ap/ fail ##############
