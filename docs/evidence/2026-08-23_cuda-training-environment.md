@@ -26,9 +26,13 @@ PyTorch:            2.13.0+cu130
 torchvision:        0.28.0+cu130
 torch CUDA:         13.0
 cuDNN:              9.20
+ONNX Runtime GPU:   1.23.2
+ONNX CUDA runtime:  CUDA 12 packages with cuDNN 9
 ```
 
 `torch.cuda.is_available()` returned true. A CUDA tensor with shape `[32, 3, 112, 112]` was processed by a GPU `Conv2d(3, 16, 3)` layer for 100 synchronized iterations. The result shape was `[32, 16, 112, 112]`, and the measured loop time was 51.811 ms. This is an environment smoke test and does not represent model throughput.
+
+ONNX Runtime reports `CUDAExecutionProvider` and uses it as the active provider after its official CUDA and cuDNN Python dependencies are preloaded. A MobileNetV3 Small FP32 ONNX parity test passed at absolute tolerance `1e-4`. Detailed model timing and hashes are recorded in `docs/evidence/2026-08-23_expression-mobilenetv3-cuda-onnx-parity.json`.
 
 ## Storage
 

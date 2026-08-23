@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "scope": "v_expression_yunet_five_point_alignment",
+  "source_manifest_sha256": "3f903b377dcfee5825f973610e9a61a125be64b016312819e4610be401318af2",
+  "yunet_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+  "score_threshold": 0.6,
+  "input_rows": 508,
+  "aligned_rows": 496,
+  "failures": [
+    {
+      "prepared": "val/neutral/V000136_S002_L2_E01_C7.JPG",
+      "reason": "no face passed the YuNet threshold"
+    },
+    {
+      "prepared": "train/angry/V000147_S002_L2_E05_C7.JPG",
+      "reason": "no face passed the YuNet threshold"
+    },
+    {
+      "prepared": "train/sad/V000162_S002_L2_E03_C7.JPG",
+      "reason": "no face passed the YuNet threshold"
+    },
+    {
+      "prepared": "train/sad/V000188_S002_L2_E03_C7.JPG",
+      "reason": "no face passed the YuNet threshold"
+    },
+    {
+      "prepared": "val/neutral/V000189_S002_L2_E01_C7.JPG",
+      "reason": "no face passed the YuNet threshold"
+    },
+    {
+      "prepared": "val/sad/V000194_S002_L2_E03_C7.JPG",
+      "reason": "no face passed the YuNet threshold"
+    },
+    {
+      "prepared": "test/happy/V000240_S002_L2_E02_C7.JPG",
+      "reason": "no face passed the YuNet threshold"
+    },
+    {
+      "prepared": "test/angry/V000240_S002_L2_E05_C7.JPG",
+      "reason": "no face passed the YuNet threshold"
+    },
+    {
+      "prepared": "train/angry/V000243_S002_L2_E05_C7.JPG",
+      "reason": "no face passed the YuNet threshold"
+    },
+    {
+      "prepared": "val/sad/V000256_S002_L2_E03_C7.JPG",
+      "reason": "no face passed the YuNet threshold"
+    },
+    {
+      "prepared": "train/sad/V000282_S002_L2_E03_C7.JPG",
+      "reason": "no face passed the YuNet threshold"
+    },
+    {
+      "prepared": "train/neutral/V000288_S002_L2_E01_C7.JPG",
+      "reason": "no face passed the YuNet threshold"
+    }
+  ],
+  "detected_face_count_histogram": {
+    "1": 282,
+    "2": 196,
+    "3": 17,
+    "4": 1
+  },
+  "output_size": [
+    224,
+    224
+  ],
+  "output_manifest_sha256": "c9f4ad9c60e2110bc171ce2aaafa5c1e5a82590937d9229292d823f8c4fd907e"
+}

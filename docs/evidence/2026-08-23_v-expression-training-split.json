@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "dataset": "V_Expression",
+  "version": 1,
+  "doi": "10.17632/9gr9cn3bbn.1",
+  "license": "CC BY 4.0",
+  "source_url": "https://data.mendeley.com/datasets/9gr9cn3bbn/1",
+  "download_url": "https://data.mendeley.com/public-api/zip/9gr9cn3bbn/download/1",
+  "archive_bytes": 1519336639,
+  "archive_sha256": "09132fc48f62fefca309a41ab52b4f5f9dc8189a2f802fc206edf304e14a18f4",
+  "manifest_sha256": "3f903b377dcfee5825f973610e9a61a125be64b016312819e4610be401318af2",
+  "seed": 20260823,
+  "expression_mapping": {
+    "E01": "neutral",
+    "E02": "happy",
+    "E03": "sad",
+    "E05": "angry"
+  },
+  "subject_counts": {
+    "test": 19,
+    "train": 89,
+    "val": 19
+  },
+  "image_counts": {
+    "test": 76,
+    "train": 356,
+    "val": 76
+  },
+  "class_counts": {
+    "train": {
+      "neutral": 89,
+      "happy": 89,
+      "sad": 89,
+      "angry": 89
+    },
+    "val": {
+      "neutral": 19,
+      "happy": 19,
+      "sad": 19,
+      "angry": 19
+    },
+    "test": {
+      "neutral": 19,
+      "happy": 19,
+      "sad": 19,
+      "angry": 19
+    }
+  },
+  "total_subjects": 127,
+  "total_images": 508,
+  "subject_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  }
+}

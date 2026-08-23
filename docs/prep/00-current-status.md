@@ -48,7 +48,9 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 21. The selected classifier is MobileNetV3 Small 1.0 with ImageNet initialization, `224 x 224 RGB` input, and four outputs in the fixed order `happy`, `angry`, `sad`, `neutral`.
 22. WSL2 exposes the NVIDIA GeForce RTX 4060 Laptop GPU with 8,188 MiB VRAM and CUDA capability 8.9. PyTorch 2.13.0+cu130 and torchvision 0.28.0+cu130 are installed in `/home/fx0xm/.venvs/velak1-yolo`; CUDA 13.0, cuDNN 9.20, tensor allocation, and a 100-iteration convolution smoke test passed.
 23. Two CMU MobileNetV3 Small training runs completed on CUDA. The best subject-disjoint validation macro F1 was 0.284311. The first run opened the test split once and reached macro F1 0.189151. A 32-image overfit diagnostic reached 100% training accuracy, so the training implementation works while CMU generalization is inadequate.
-24. V_Expression Version 1 is selected for the replacement baseline. Four expressions from 168 identities produce 672 images within the requested cap. The planned subject-disjoint split is 118 train, 25 validation, and 25 test identities.
+24. V_Expression Version 1 is selected for the replacement baseline. Its page claims 168 identities and 1,176 images, while the downloaded ZIP contains 127 complete identities and 889 images. Four selected expressions produce 508 images within the requested cap. The subject-disjoint split is 89 train, 19 validation, and 19 test identities. YuNet alignment produced all 508 required 224 by 224 face crops.
+25. Validation-only V_Expression training completed on the RTX 4060. The selected frozen-feature head reached macro F1 0.672877, with per-class recall from 0.473684 to 0.894737. The formal test split remains closed.
+26. ONNX Runtime GPU 1.23.2 now uses `CUDAExecutionProvider`. With TF32 disabled, PyTorch CUDA and ONNX Runtime CUDA produced the same class and a maximum absolute logit error of `4.887580871582031e-06`. Model-only median latency was 3.892 ms and 1.773 ms respectively over 100 runs.
 
 ## Current blockers
 
@@ -58,7 +60,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Boot ownership | Execution cluster, boot owner, privilege level, loader, image format, load address, and entry are not confirmed | Organizer guidance plus original boot log |
 | Board electrical data | Schematic, debug connector voltage, and 40-pin electrical mapping are unavailable | Official schematic or board design package |
 | Runtime memory | Advertised 8 GB has no physical-board evidence | Runtime DTB, U-Boot `bdinfo`, memory map, and tests |
-| Facial-expression training | The CMU baseline failed cross-person generalization; V_Expression has been selected but is not yet prepared or trained | Prepare the 672-image subject-disjoint V_Expression subset, run validation-only training, then open its test split once after freezing the model |
+| Facial-expression release | V_Expression cleared the validation selection gate, while confidence calibration, the one-time formal test, and participant-image challenge tests remain open | Freeze the selected checkpoint, calibrate thresholds only on validation data, open the formal test once, then run private challenge images without retraining on them |
 | Target inference runtime | Host OpenCV can exercise the candidate models, while no verified openvela OpenCV DNN or equivalent ONNX backend has been demonstrated | ONNX operator inventory plus a reproducible openvela CPU, RVV, TFLM, or vendor-backend result |
 | Native validation | Official documentation excludes WSL as the final validation environment | Rebuild and rerun on native Ubuntu 22.04 before submission |
 | Simulator automatic network initialization | Goldfish recognizes `eth0`, but the interface remains down at startup and does not receive the configured static address automatically | Trace late VirtIO registration and the one-shot network initialization path |
@@ -91,6 +93,8 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Pretrained FER CMU checks | `docs/evidence/2026-08-22_cmu-face-images-cross-dataset-evaluation.json` and `docs/evidence/2026-08-22_cmu-face-images-openvino-fer-evaluation.json` |
 | CUDA training environment | `docs/evidence/2026-08-23_cuda-training-environment.md` |
 | CMU MobileNetV3 training result | `docs/evidence/2026-08-23_expression-mobilenetv3-cmu-training.md` and two JSON records |
+| V_Expression preparation and validation | `docs/evidence/2026-08-23_v-expression-preparation-and-cuda-validation.md` and linked JSON records |
+| CUDA ONNX parity | `docs/evidence/2026-08-23_expression-mobilenetv3-cuda-onnx-parity.json` |
 | YOLO Python environment | `docs/evidence/2026-08-22_yolo-python-environment.md` |
 | CLA status check | `docs/evidence/2026-08-22_cla-status-check.md` |
 | Goldfish build and launch attempt | `docs/evidence/2026-08-22_goldfish-build-and-launch-attempt.md` |
@@ -99,9 +103,9 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 
 ## Next smallest actions
 
-1. Prepare the 672-image V_Expression four-class subject-disjoint split and archive its manifest and source hashes.
-2. Train and export the four-class MobileNetV3 Small replacement baseline with the verified RTX 4060 CUDA environment.
-3. Add real multi-person and corrupt-file evidence, then connect the tested decision layer to a host USB-camera stream.
+1. Freeze the selected V_Expression checkpoint and calibrate per-class confidence thresholds on the validation split without opening the test split.
+2. Run the 76-image formal test split once, archive its confusion matrix, and forbid further test-driven tuning.
+3. Run participant-authorized challenge images through the new model, then add real multi-person and corrupt-file evidence.
 4. Compare the audited operator sets with the selected openvela target runtime.
 5. Add minimum stable duration to the three-frame rule and verify event-to-WAV playback after live temporal tests pass.
 6. Obtain the board schematic and organizer answers for the K1 boot boundary.
