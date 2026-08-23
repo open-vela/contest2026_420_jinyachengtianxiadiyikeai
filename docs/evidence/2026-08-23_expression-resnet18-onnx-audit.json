@@ -1,0 +1,190 @@
+{
+  "models": [
+    {
+      "checker": "PASS",
+      "filename": "expression_resnet18.onnx",
+      "graph": {
+        "domain_counts": {
+          "ai.onnx": 49
+        },
+        "dynamic_dimensions": [],
+        "inferred_value_info_count": 48,
+        "initializer_bytes": 44695056,
+        "initializer_count": 42,
+        "initializer_elements": 11173764,
+        "initializer_type_counts": {
+          "FLOAT": 42
+        },
+        "inputs": [
+          {
+            "element_type": "FLOAT",
+            "name": "face_rgb",
+            "shape": [
+              1,
+              3,
+              224,
+              224
+            ]
+          }
+        ],
+        "largest_initializers": [
+          {
+            "bytes": 9437184,
+            "element_type": "FLOAT",
+            "elements": 2359296,
+            "name": "onnx::Conv_241",
+            "shape": [
+              512,
+              512,
+              3,
+              3
+            ]
+          },
+          {
+            "bytes": 9437184,
+            "element_type": "FLOAT",
+            "elements": 2359296,
+            "name": "onnx::Conv_247",
+            "shape": [
+              512,
+              512,
+              3,
+              3
+            ]
+          },
+          {
+            "bytes": 9437184,
+            "element_type": "FLOAT",
+            "elements": 2359296,
+            "name": "onnx::Conv_250",
+            "shape": [
+              512,
+              512,
+              3,
+              3
+            ]
+          },
+          {
+            "bytes": 4718592,
+            "element_type": "FLOAT",
+            "elements": 1179648,
+            "name": "onnx::Conv_238",
+            "shape": [
+              512,
+              256,
+              3,
+              3
+            ]
+          },
+          {
+            "bytes": 2359296,
+            "element_type": "FLOAT",
+            "elements": 589824,
+            "name": "onnx::Conv_226",
+            "shape": [
+              256,
+              256,
+              3,
+              3
+            ]
+          },
+          {
+            "bytes": 2359296,
+            "element_type": "FLOAT",
+            "elements": 589824,
+            "name": "onnx::Conv_232",
+            "shape": [
+              256,
+              256,
+              3,
+              3
+            ]
+          },
+          {
+            "bytes": 2359296,
+            "element_type": "FLOAT",
+            "elements": 589824,
+            "name": "onnx::Conv_235",
+            "shape": [
+              256,
+              256,
+              3,
+              3
+            ]
+          },
+          {
+            "bytes": 1179648,
+            "element_type": "FLOAT",
+            "elements": 294912,
+            "name": "onnx::Conv_223",
+            "shape": [
+              256,
+              128,
+              3,
+              3
+            ]
+          },
+          {
+            "bytes": 589824,
+            "element_type": "FLOAT",
+            "elements": 147456,
+            "name": "onnx::Conv_211",
+            "shape": [
+              128,
+              128,
+              3,
+              3
+            ]
+          },
+          {
+            "bytes": 589824,
+            "element_type": "FLOAT",
+            "elements": 147456,
+            "name": "onnx::Conv_217",
+            "shape": [
+              128,
+              128,
+              3,
+              3
+            ]
+          }
+        ],
+        "name": "main_graph",
+        "node_count": 49,
+        "operator_counts": {
+          "Add": 8,
+          "Conv": 20,
+          "Flatten": 1,
+          "Gemm": 1,
+          "GlobalAveragePool": 1,
+          "MaxPool": 1,
+          "Relu": 17
+        },
+        "outputs": [
+          {
+            "element_type": "FLOAT",
+            "name": "expression_logits",
+            "shape": [
+              1,
+              4
+            ]
+          }
+        ]
+      },
+      "ir_version": 7,
+      "opsets": [
+        {
+          "domain": "ai.onnx",
+          "version": 13
+        }
+      ],
+      "path": "/home/fx0xm/work/model-cache/runs/expression-resnet18-final-v1/expression_resnet18.onnx",
+      "producer_name": "pytorch",
+      "producer_version": "2.13.0",
+      "sha256": "6f2557451c00fdb6cb3a34ecb92c8917a1d8870adafb2ece93b85d2162b89448",
+      "size_bytes": 44704780
+    }
+  ],
+  "onnx_version": "1.22.0",
+  "schema_version": 1
+}

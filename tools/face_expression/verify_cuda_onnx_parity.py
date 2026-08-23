@@ -14,7 +14,7 @@ import onnxruntime as ort
 import torch
 from PIL import Image
 from torchvision import transforms
-from torchvision.models import mobilenet_v3_small
+from torchvision.models import mobilenet_v3_small, resnet18
 
 
 LABELS = ("happy", "angry", "sad", "neutral")
@@ -54,15 +54,24 @@ def preprocess(path: Path) -> torch.Tensor:
         return transform(image.convert("RGB")).unsqueeze(0)
 
 
-def load_model(checkpoint: Path, device: torch.device) -> torch.nn.Module:
+def load_model(checkpoint: Path, device: torch.device) -> tuple[torch.nn.Module, str]:
     payload = torch.load(checkpoint, map_location=device, weights_only=True)
     labels = tuple(payload.get("labels", ()))
     if labels != LABELS:
         raise RuntimeError(f"unexpected checkpoint labels: {labels}")
-    model = mobilenet_v3_small(weights=None)
-    model.classifier[3] = torch.nn.Linear(model.classifier[3].in_features, len(LABELS))
+    architecture = payload.get("architecture", "mobilenet_v3_small")
+    if architecture == "mobilenet_v3_small":
+        model = mobilenet_v3_small(weights=None)
+        model.classifier[3] = torch.nn.Linear(
+            model.classifier[3].in_features, len(LABELS)
+        )
+    elif architecture == "resnet18":
+        model = resnet18(weights=None)
+        model.fc = torch.nn.Linear(model.fc.in_features, len(LABELS))
+    else:
+        raise RuntimeError(f"unsupported checkpoint architecture: {architecture}")
     model.load_state_dict(payload["model"])
-    return model.to(device).eval()
+    return model.to(device).eval(), architecture
 
 
 def timing(values: list[float]) -> dict:
@@ -90,7 +99,7 @@ def main() -> int:
     torch.backends.cudnn.allow_tf32 = False
     tensor_cpu = preprocess(args.image)
     tensor_cuda = tensor_cpu.to(device)
-    model = load_model(args.checkpoint, device)
+    model, architecture = load_model(args.checkpoint, device)
     session = ort.InferenceSession(
         str(args.onnx),
         providers=[
@@ -128,7 +137,8 @@ def main() -> int:
     ort_prediction = int(np.argmax(ort_logits, axis=1)[0])
     payload = {
         "schema_version": 1,
-        "scope": "mobilenetv3_expression_cuda_onnx_parity",
+        "scope": "expression_cuda_onnx_parity",
+        "architecture": architecture,
         "device": torch.cuda.get_device_name(0),
         "torch": torch.__version__,
         "onnxruntime": ort.__version__,

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "scope": "v_expression_grouped_out_of_fold_threshold_calibration",
+  "architecture": "resnet18",
+  "labels": [
+    "happy",
+    "angry",
+    "sad",
+    "neutral"
+  ],
+  "sample_count": 432,
+  "unique_prediction_count": 432,
+  "target_selective_precision": 0.9,
+  "minimum_accepted_predictions": 20,
+  "comparison_sha256": "4b1360557ad83fe8231d99161dfc8ada60c86b611478795770d02cfcbbfdbb41",
+  "historical_test_used": false,
+  "mutfer_external_test_opened": false,
+  "thresholds": {
+    "happy": {
+      "enabled": true,
+      "threshold": 0.47147286,
+      "accepted_validation_predictions": 101,
+      "true_positive_validation_predictions": 98,
+      "selective_precision": 0.970297,
+      "reason": "validation-only selective threshold"
+    },
+    "angry": {
+      "enabled": true,
+      "threshold": 0.40166593,
+      "accepted_validation_predictions": 110,
+      "true_positive_validation_predictions": 103,
+      "selective_precision": 0.936364,
+      "reason": "validation-only selective threshold"
+    },
+    "sad": {
+      "enabled": true,
+      "threshold": 0.44231266,
+      "accepted_validation_predictions": 104,
+      "true_positive_validation_predictions": 94,
+      "selective_precision": 0.903846,
+      "reason": "validation-only selective threshold"
+    },
+    "neutral": {
+      "enabled": true,
+      "threshold": 0.7353003,
+      "accepted_validation_predictions": 81,
+      "true_positive_validation_predictions": 73,
+      "selective_precision": 0.901235,
+      "reason": "validation-only selective threshold"
+    }
+  },
+  "policy": {
+    "comparison": "accept when argmax confidence is greater than or equal to the class threshold",
+    "disabled_class_action": "unknown-and-silent",
+    "external_test_usage": "freeze this file and final model hashes before opening MUTFER2024 once"
+  }
+}
