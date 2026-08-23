@@ -1,6 +1,6 @@
 schema_version: 1
 name: expression-resnet18-v1
-status: frozen-before-mutfer-external-test
+status: external-test-failed
 architecture: resnet18
 initialization: ResNet18_Weights.IMAGENET1K_V1
 labels:
@@ -23,7 +23,7 @@ training:
   development_images: 432
   development_subjects: 108
   historical_test_used: false
-  mutfer_external_test_opened: false
+  mutfer_external_test_opened: true
   seed: 20260823
   head_epochs: 5
   finetune_epochs: 10
@@ -49,5 +49,8 @@ artifacts_external_cache:
     operators: [Add, Conv, Flatten, Gemm, GlobalAveragePool, MaxPool, Relu]
 release:
   expression_speech_enabled: false
-  external_test_required: true
+  external_test_completed: true
   external_test_adjustment_forbidden: true
+  external_test_result: failed
+  evidence: docs/evidence/2026-08-23_expression-resnet18-mutfer-formal-test.json
+  evidence_sha256: 4cfed112716b8ccd7b68028760799eb57d437fe22e13957f879fdeffd794744e
