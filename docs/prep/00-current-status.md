@@ -53,6 +53,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 26. ONNX Runtime GPU 1.23.2 now uses `CUDAExecutionProvider`. With TF32 disabled, PyTorch CUDA and ONNX Runtime CUDA produced the same class and a maximum absolute logit error of `4.887580871582031e-06`. Model-only median latency was 3.892 ms and 1.773 ms respectively over 100 runs.
 27. Validation-only per-class threshold calibration is frozen. Happy, angry, and sad reached selective precision 0.933333, 0.916667, and 1.0. Neutral did not clear the 0.90 target with at least three accepted predictions and is disabled for speech. The V_Expression test split remains closed at this commit.
 28. The frozen 76-image V_Expression test split was opened once. Raw macro F1 was 0.605493, while angry recall was 0.263158. Frozen selective precision was 0.777778 for happy, 0.714286 for angry, and 1.0 for sad with only one accepted sad sample. The result fails the speech-release gate, so all expression-specific speech remains disabled.
+29. A replacement protocol now excludes the opened 76-image test from all development. The new experiment uses 432 V_Expression development images and a closed 288-image MUTFER2024 external holdout, for 720 active images. MUTFER2024 is CC BY 4.0, balanced at 72 images per class, passes 288 hash and decode checks, and contains no exact SHA256 duplicate. Public identity metadata is unavailable, so identity isolation is not claimed.
 
 ## Current blockers
 
@@ -99,6 +100,8 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | CUDA ONNX parity | `docs/evidence/2026-08-23_expression-mobilenetv3-cuda-onnx-parity.json` |
 | Threshold calibration | `docs/evidence/2026-08-23_expression-threshold-calibration.md` and `models/expression-mobilenetv3-small/thresholds.json` |
 | Frozen formal test | `docs/evidence/2026-08-23_expression-formal-test.md` and `.json` |
+| Replacement protocol | `docs/prep/06-expression-replacement-protocol.md` |
+| MUTFER2024 source and closed-holdout audit | `docs/evidence/2026-08-23_mutfer2024-source-and-holdout-audit.md` and linked manifest JSON |
 | YOLO Python environment | `docs/evidence/2026-08-22_yolo-python-environment.md` |
 | CLA status check | `docs/evidence/2026-08-22_cla-status-check.md` |
 | Goldfish build and launch attempt | `docs/evidence/2026-08-22_goldfish-build-and-launch-attempt.md` |
@@ -108,14 +111,15 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 ## Next smallest actions
 
 1. Preserve the failed V_Expression checkpoint, thresholds, and formal test as an immutable baseline.
-2. Select a replacement development protocol that stays within the 500 to 800 image budget and reserves a new independent final holdout.
-3. Keep every expression-specific and neutral speech action disabled until a replacement model clears the frozen release gates.
-4. Continue camera, multi-person, corrupt-file, and temporal-policy work with speech output disconnected from model labels.
-4. Compare the audited operator sets with the selected openvela target runtime.
-5. Add minimum stable duration to the three-frame rule and verify event-to-WAV playback after live temporal tests pass.
-6. Obtain the board schematic and organizer answers for the K1 boot boundary.
-7. Record the first pull request `cla/signature` check when that pull request is created.
-8. Keep the verified Goldfish baseline pinned at clean-build evidence commit `a531f9c`; defer further simulator DNS work unless model or package retrieval inside NSH requires it.
+2. Run the fixed V_Expression development-only comparison for MobileNetV3 Small, ResNet18, and EfficientNet-B0 without reading MUTFER2024 model outputs.
+3. Freeze and commit the selected model, ONNX export, and new thresholds before opening the MUTFER2024 holdout once.
+4. Keep every expression-specific and neutral speech action disabled until a replacement model clears the frozen release gates.
+5. Continue camera, multi-person, corrupt-file, and temporal-policy work with speech output disconnected from model labels.
+6. Compare the audited operator sets with the selected openvela target runtime.
+7. Add minimum stable duration to the three-frame rule and verify event-to-WAV playback after live temporal tests pass.
+8. Obtain the board schematic and organizer answers for the K1 boot boundary.
+9. Record the first pull request `cla/signature` check when that pull request is created.
+10. Keep the verified Goldfish baseline pinned at clean-build evidence commit `a531f9c`; defer further simulator DNS work unless model or package retrieval inside NSH requires it.
 
 ## Verdict
 

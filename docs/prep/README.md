@@ -12,6 +12,7 @@ This directory contains the repository-local inputs for the `k1-bringup-check` P
 | `03-facial-expression-interaction-plan.md` | Current first-version face detection, expression classification, temporal filtering, and voice-interaction plan |
 | `04-companion-event-policy.md` | Frozen quality gates, multi-face median aggregation, temporal stability, cooldown, dialogue rules, and comparable GitHub projects |
 | `05-expression-self-training-plan.md` | Four-class MobileNetV3 Small training data, subject-isolated splits, metrics, export contract, and safety gates |
+| `06-expression-replacement-protocol.md` | Failed-baseline isolation, three-backbone comparison, and the closed MUTFER2024 external-test protocol |
 | `requirements-yolo-host.txt` | Exact Python host-environment dependency lock |
 | `requirements-expression-train.txt` | CUDA PyTorch and torchvision versions for expression-model training |
 | `requirements-expression-onnx-gpu.txt` | ONNX Runtime GPU and CUDA 12 runtime versions for host inference parity |
