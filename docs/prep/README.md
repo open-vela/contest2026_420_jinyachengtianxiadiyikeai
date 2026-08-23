@@ -13,6 +13,7 @@ This directory contains the repository-local inputs for the `k1-bringup-check` P
 | `04-companion-event-policy.md` | Frozen quality gates, multi-face median aggregation, temporal stability, cooldown, dialogue rules, and comparable GitHub projects |
 | `05-expression-self-training-plan.md` | Four-class MobileNetV3 Small training data, subject-isolated splits, metrics, export contract, and safety gates |
 | `06-expression-replacement-protocol.md` | Failed-baseline isolation, three-backbone comparison, frozen ResNet18 candidate, and the closed MUTFER2024 external-test protocol |
+| `07-expression-domain-generalization-cycle.md` | Third-cycle 656-image cross-domain development proposal and the gated new external-holdout candidate |
 | `requirements-yolo-host.txt` | Exact Python host-environment dependency lock |
 | `requirements-expression-train.txt` | CUDA PyTorch and torchvision versions for expression-model training |
 | `requirements-expression-onnx-gpu.txt` | ONNX Runtime GPU and CUDA 12 runtime versions for host inference parity |
