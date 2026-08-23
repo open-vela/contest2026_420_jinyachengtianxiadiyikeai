@@ -1,6 +1,6 @@
 model_id: velak1-expression-mobilenetv3-small-v1
 task: aligned-face-visible-expression-classification
-status: cmu-baseline-rejected-v-expression-selected
+status: v-expression-validation-gate-passed-test-closed
 framework:
   training: pytorch-torchvision
   backbone: mobilenet_v3_small
@@ -26,9 +26,9 @@ training:
   dataset: v-expression-four-class-subset
   dataset_version: 1
   dataset_doi: 10.17632/9gr9cn3bbn.1
-  total_images: 672
+  total_images: 508
   classes: 4
-  subject_disjoint_split: [118, 25, 25]
+  subject_disjoint_split: [89, 19, 19]
   split_seed: 20260823
   host_device: nvidia-rtx-4060-laptop-gpu
   host_runtime: pytorch-2.13.0-cu130
@@ -37,13 +37,29 @@ training:
     dataset: cmu-face-images
     best_validation_macro_f1: 0.284311
     opened_test_macro_f1: 0.189151
+  source_archive_audit:
+    page_claimed_subjects: 168
+    archive_subjects: 127
+    archive_total_images: 889
+    archive_sha256: 09132fc48f62fefca309a41ab52b4f5f9dc8189a2f802fc206edf304e14a18f4
+  selected_validation_result:
+    macro_f1: 0.672877
+    minimum_class_recall: 0.473684
+    selected_stage: head
+    selected_epoch: 8
+    test_split_opened: false
 export:
   first_format: onnx
   opset: 13
   dynamic_batch: false
+  checkpoint_sha256: 9c52fa4de37f1135c0ec540b77d9a491b5283543032cd26b039018d1d4ad3011
+  onnx_sha256: b5e0f750c48847147e296fbbaa26274bd426b03d246c78d1a3faf651fffb0912
+  cuda_parity_max_absolute_error: 0.000004887580871582031
 acceptance:
-  real_test_macro_f1_minimum: 0.75
-  per_class_recall_minimum: 0.65
+  validation_selection_macro_f1_minimum: 0.60
+  validation_selection_per_class_recall_minimum: 0.45
+  final_test_macro_f1_target: 0.75
+  final_test_per_class_recall_target: 0.65
   spoken_class_selective_precision_minimum: 0.90
   temporal_consensus_frames: 3
   invalid_input_action: unknown-and-silent

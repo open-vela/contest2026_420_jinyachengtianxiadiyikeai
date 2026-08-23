@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "scope": "v_expression_yunet_five_point_alignment",
+  "source_manifest_sha256": "3f903b377dcfee5825f973610e9a61a125be64b016312819e4610be401318af2",
+  "yunet_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+  "score_threshold": 0.45,
+  "input_rows": 508,
+  "aligned_rows": 508,
+  "failures": [],
+  "detected_face_count_histogram": {
+    "1": 42,
+    "2": 238,
+    "3": 202,
+    "4": 25,
+    "5": 1
+  },
+  "output_size": [
+    224,
+    224
+  ],
+  "output_manifest_sha256": "08a156ecae89d473fad5d1a9e64e9470be3e21fe35e9bca6f7dd1164f5c18243"
+}

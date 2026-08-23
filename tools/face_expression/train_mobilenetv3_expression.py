@@ -294,7 +294,7 @@ def main() -> int:
     export_onnx(model, onnx_path)
     evidence = {
         "schema_version": 1,
-        "scope": "cmu_four_class_mobilenetv3_small_training",
+        "scope": "four_class_mobilenetv3_small_training",
         "labels": list(LABELS),
         "seed": args.seed,
         "device": torch.cuda.get_device_name(0),
@@ -307,6 +307,7 @@ def main() -> int:
         "dataset_counts": {
             split: len(loader.dataset) for split, loader in loaders.items()
         },
+        "dataset_manifest_sha256": file_sha256(args.dataset / "manifest.csv"),
         "head_best": head_best,
         "finetune_best": fine_best,
         "overall_best": overall_best,

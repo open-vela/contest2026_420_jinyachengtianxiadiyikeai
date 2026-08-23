@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "scope": "mobilenetv3_expression_cuda_onnx_parity",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.13.0+cu130",
+  "onnxruntime": "1.23.2",
+  "available_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "active_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "warmup_runs": 20,
+  "measured_runs": 100,
+  "input": {
+    "sha256": "0834ae76f1ef39ae689c6d7ffa9ff6e47f500b714ac743b56d7c5a11d4a0a69e",
+    "shape": [
+      1,
+      3,
+      224,
+      224
+    ]
+  },
+  "artifacts": {
+    "checkpoint_sha256": "9c52fa4de37f1135c0ec540b77d9a491b5283543032cd26b039018d1d4ad3011",
+    "onnx_sha256": "b5e0f750c48847147e296fbbaa26274bd426b03d246c78d1a3faf651fffb0912"
+  },
+  "predictions": {
+    "pytorch_cuda": "happy",
+    "onnxruntime_cuda": "happy",
+    "identical": true
+  },
+  "numerical_parity": {
+    "max_absolute_error": 4.887580871582031e-06,
+    "mean_absolute_error": 4.187226295471191e-06,
+    "passes_atol_1e-4": true
+  },
+  "timing": {
+    "pytorch_cuda": {
+      "median_ms": 3.892014,
+      "p95_ms": 4.260763,
+      "min_ms": 3.254081,
+      "max_ms": 4.528134
+    },
+    "onnxruntime_cuda": {
+      "median_ms": 1.772784,
+      "p95_ms": 2.392091,
+      "min_ms": 1.638878,
+      "max_ms": 3.192259
+    },
+    "boundary": "Single-image model inference only; file decoding and preprocessing are excluded."
+  }
+}

@@ -13,7 +13,8 @@ This directory contains the repository-local inputs for the `k1-bringup-check` P
 | `04-companion-event-policy.md` | Frozen quality gates, multi-face median aggregation, temporal stability, cooldown, dialogue rules, and comparable GitHub projects |
 | `05-expression-self-training-plan.md` | Four-class MobileNetV3 Small training data, subject-isolated splits, metrics, export contract, and safety gates |
 | `requirements-yolo-host.txt` | Exact Python host-environment dependency lock |
-| `requirements-expression-train.txt` | CPU-only PyTorch and torchvision versions for expression-model training |
+| `requirements-expression-train.txt` | CUDA PyTorch and torchvision versions for expression-model training |
+| `requirements-expression-onnx-gpu.txt` | ONNX Runtime GPU and CUDA 12 runtime versions for host inference parity |
 
 ## Audit rule
 
