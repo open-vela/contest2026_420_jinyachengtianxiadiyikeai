@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "scope": "v_expression_frozen_model_one_time_test",
+  "split": "test",
+  "test_split_opened": true,
+  "test_opening_policy": "one formal evaluation after checkpoint and thresholds were frozen",
+  "labels": [
+    "happy",
+    "angry",
+    "sad",
+    "neutral"
+  ],
+  "test_sample_count": 76,
+  "dataset_manifest_sha256": "08a156ecae89d473fad5d1a9e64e9470be3e21fe35e9bca6f7dd1164f5c18243",
+  "checkpoint_sha256": "9c52fa4de37f1135c0ec540b77d9a491b5283543032cd26b039018d1d4ad3011",
+  "threshold_file_sha256": "df78a51305079efb4a516c60b18601f803988e3d10538dd9b4fb4eb3f6c4aa3d",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "raw_argmax": {
+    "accuracy": 0.631579,
+    "macro_f1": 0.605493,
+    "confusion": [
+      [
+        15,
+        2,
+        0,
+        2
+      ],
+      [
+        5,
+        5,
+        1,
+        8
+      ],
+      [
+        1,
+        0,
+        9,
+        9
+      ],
+      [
+        0,
+        0,
+        0,
+        19
+      ]
+    ],
+    "per_class": {
+      "happy": {
+        "precision": 0.714286,
+        "recall": 0.789474,
+        "f1": 0.75,
+        "support": 19
+      },
+      "angry": {
+        "precision": 0.714286,
+        "recall": 0.263158,
+        "f1": 0.384615,
+        "support": 19
+      },
+      "sad": {
+        "precision": 0.9,
+        "recall": 0.473684,
+        "f1": 0.62069,
+        "support": 19
+      },
+      "neutral": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.666667,
+        "support": 19
+      }
+    }
+  },
+  "selective": {
+    "per_class": {
+      "happy": {
+        "enabled": true,
+        "threshold": 0.59691268,
+        "accepted": 18,
+        "true_positive": 14,
+        "selective_precision": 0.777778
+      },
+      "angry": {
+        "enabled": true,
+        "threshold": 0.34760669,
+        "accepted": 7,
+        "true_positive": 5,
+        "selective_precision": 0.714286
+      },
+      "sad": {
+        "enabled": true,
+        "threshold": 0.63682181,
+        "accepted": 1,
+        "true_positive": 1,
+        "selective_precision": 1.0
+      },
+      "neutral": {
+        "enabled": false,
+        "threshold": null,
+        "accepted": 0,
+        "true_positive": 0,
+        "selective_precision": null
+      }
+    },
+    "accepted_total": 26,
+    "abstained_total": 50,
+    "coverage": 0.342105
+  },
+  "interpretation_boundary": "Visible expression classification on this controlled dataset only.",
+  "post_test_rule": "Do not tune the model or thresholds against this result."
+}

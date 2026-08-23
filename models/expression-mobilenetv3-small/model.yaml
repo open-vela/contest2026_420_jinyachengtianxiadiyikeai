@@ -1,6 +1,6 @@
 model_id: velak1-expression-mobilenetv3-small-v1
 task: aligned-face-visible-expression-classification
-status: v-expression-validation-gate-passed-test-closed
+status: v-expression-formal-test-failed-speech-disabled
 framework:
   training: pytorch-torchvision
   backbone: mobilenet_v3_small
@@ -74,5 +74,17 @@ calibrated_policy:
     angry: 0.34760669
     sad: 0.63682181
     neutral: disabled
-  test_split_opened: false
+  test_split_opened: true
+formal_test:
+  sample_count: 76
+  raw_accuracy: 0.631579
+  raw_macro_f1: 0.605493
+  minimum_class_recall: 0.263158
+  selective_coverage: 0.342105
+  happy_selective_precision: 0.777778
+  angry_selective_precision: 0.714286
+  sad_selective_precision: 1.0
+  sad_accepted_samples: 1
+  verdict: fail-for-speech-release
+  post_test_rule: immutable-historical-baseline
 target_runtime: unresolved
