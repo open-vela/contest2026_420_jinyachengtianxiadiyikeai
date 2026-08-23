@@ -46,7 +46,9 @@ The incomplete 208 MB V_Expression archive was deleted after the data-volume dec
 
 ## Runtime status
 
-The existing virtual environment is `/home/fx0xm/.venvs/velak1-yolo`. A CPU-only PyTorch installation was attempted from the official PyTorch package index. The 191.8 MB wheel download stopped at 59.0 MB after repeated TLS and read-timeout failures. PyTorch installation therefore remains open and no training result is claimed.
+The virtual environment is `/home/fx0xm/.venvs/velak1-yolo`. PyTorch 2.13.0+cu130 and torchvision 0.28.0+cu130 were installed from the official PyTorch CUDA 13.0 package index. WSL2 exposes the NVIDIA GeForce RTX 4060 Laptop GPU with 8,188 MiB VRAM and CUDA capability 8.9. `torch.cuda.is_available()` returned true. CUDA 13.0, cuDNN 9.20, GPU tensor allocation, and a 100-iteration `Conv2d` smoke test all passed.
+
+The earlier incomplete CPU-wheel attempt failed after 59 MB and was superseded by the verified CUDA environment. The CUDA torch wheel is cached at `F:\NB666\cache\pytorch` for recoverable reinstallation.
 
 ## Limitations
 

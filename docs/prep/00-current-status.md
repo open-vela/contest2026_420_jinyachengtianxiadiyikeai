@@ -45,7 +45,8 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 18. The host companion policy now enforces face quality, FER confidence, three-frame stability, class cooldowns, neutral idle chat, and multi-face per-class median aggregation. Nine deterministic unit tests pass.
 19. Two third-party pretrained FER models were checked on the 624-image CMU Face Images set. OpenCV Zoo MobileFaceNet reached 38.34% top-1 accuracy on detected faces, while Intel `emotions-recognition-retail-0003` reached 35.84%. Both are rejected as final classifiers for this project.
 20. CMU Face Images is fixed as the first self-training dataset under CC BY 4.0. All 624 valid images were arranged into a subject-disjoint split with seed `20260822`: 434 train, 94 validation, and 96 test images. The test split contains 24 images per class.
-21. The selected classifier is MobileNetV3 Small 1.0 with ImageNet initialization, `112 x 112 RGB` input, and four outputs in the fixed order `happy`, `angry`, `sad`, `neutral`. CPU PyTorch installation was attempted and interrupted by network failure after 59 MB; no completed PyTorch installation is claimed.
+21. The selected classifier is MobileNetV3 Small 1.0 with ImageNet initialization, `112 x 112 RGB` input, and four outputs in the fixed order `happy`, `angry`, `sad`, `neutral`.
+22. WSL2 exposes the NVIDIA GeForce RTX 4060 Laptop GPU with 8,188 MiB VRAM and CUDA capability 8.9. PyTorch 2.13.0+cu130 and torchvision 0.28.0+cu130 are installed in `/home/fx0xm/.venvs/velak1-yolo`; CUDA 13.0, cuDNN 9.20, tensor allocation, and a 100-iteration convolution smoke test passed.
 
 ## Current blockers
 
@@ -86,6 +87,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Self-training plan | `docs/prep/05-expression-self-training-plan.md` |
 | CMU training split | `docs/evidence/2026-08-23_cmu-expression-training-split.json` |
 | Pretrained FER CMU checks | `docs/evidence/2026-08-22_cmu-face-images-cross-dataset-evaluation.json` and `docs/evidence/2026-08-22_cmu-face-images-openvino-fer-evaluation.json` |
+| CUDA training environment | `docs/evidence/2026-08-23_cuda-training-environment.md` |
 | YOLO Python environment | `docs/evidence/2026-08-22_yolo-python-environment.md` |
 | CLA status check | `docs/evidence/2026-08-22_cla-status-check.md` |
 | Goldfish build and launch attempt | `docs/evidence/2026-08-22_goldfish-build-and-launch-attempt.md` |
@@ -94,7 +96,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 
 ## Next smallest actions
 
-1. Complete the CPU PyTorch installation with resumable download, then train and export the four-class MobileNetV3 Small baseline.
+1. Train and export the four-class MobileNetV3 Small baseline with the verified RTX 4060 CUDA environment.
 2. Run the closed CMU test split once after model and thresholds are frozen, then test the participant-authorized private challenge images.
 3. Add real multi-person and corrupt-file evidence, then connect the tested decision layer to a host USB-camera stream.
 4. Compare the audited operator sets with the selected openvela target runtime.
