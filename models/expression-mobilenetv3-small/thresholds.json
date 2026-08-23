@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "scope": "v_expression_validation_only_threshold_calibration",
+  "split": "val",
+  "test_split_opened": false,
+  "labels": [
+    "happy",
+    "angry",
+    "sad",
+    "neutral"
+  ],
+  "target_selective_precision": 0.9,
+  "minimum_accepted_validation_predictions": 3,
+  "validation_sample_count": 76,
+  "dataset_manifest_sha256": "08a156ecae89d473fad5d1a9e64e9470be3e21fe35e9bca6f7dd1164f5c18243",
+  "checkpoint_sha256": "9c52fa4de37f1135c0ec540b77d9a491b5283543032cd26b039018d1d4ad3011",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "thresholds": {
+    "happy": {
+      "enabled": true,
+      "threshold": 0.59691268,
+      "accepted_validation_predictions": 15,
+      "true_positive_validation_predictions": 14,
+      "selective_precision": 0.933333,
+      "reason": "validation-only selective threshold"
+    },
+    "angry": {
+      "enabled": true,
+      "threshold": 0.34760669,
+      "accepted_validation_predictions": 12,
+      "true_positive_validation_predictions": 11,
+      "selective_precision": 0.916667,
+      "reason": "validation-only selective threshold"
+    },
+    "sad": {
+      "enabled": true,
+      "threshold": 0.63682181,
+      "accepted_validation_predictions": 4,
+      "true_positive_validation_predictions": 4,
+      "selective_precision": 1.0,
+      "reason": "validation-only selective threshold"
+    },
+    "neutral": {
+      "enabled": false,
+      "threshold": null,
+      "accepted_validation_predictions": 0,
+      "true_positive_validation_predictions": 0,
+      "selective_precision": null,
+      "reason": "no threshold met target precision and minimum accepted count"
+    }
+  },
+  "policy": {
+    "comparison": "accept when argmax confidence is greater than or equal to the class threshold",
+    "disabled_class_action": "unknown-and-silent",
+    "test_usage": "freeze this file before opening the test split"
+  }
+}

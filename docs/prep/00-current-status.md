@@ -51,6 +51,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 24. V_Expression Version 1 is selected for the replacement baseline. Its page claims 168 identities and 1,176 images, while the downloaded ZIP contains 127 complete identities and 889 images. Four selected expressions produce 508 images within the requested cap. The subject-disjoint split is 89 train, 19 validation, and 19 test identities. YuNet alignment produced all 508 required 224 by 224 face crops.
 25. Validation-only V_Expression training completed on the RTX 4060. The selected frozen-feature head reached macro F1 0.672877, with per-class recall from 0.473684 to 0.894737. The formal test split remains closed.
 26. ONNX Runtime GPU 1.23.2 now uses `CUDAExecutionProvider`. With TF32 disabled, PyTorch CUDA and ONNX Runtime CUDA produced the same class and a maximum absolute logit error of `4.887580871582031e-06`. Model-only median latency was 3.892 ms and 1.773 ms respectively over 100 runs.
+27. Validation-only per-class threshold calibration is frozen. Happy, angry, and sad reached selective precision 0.933333, 0.916667, and 1.0. Neutral did not clear the 0.90 target with at least three accepted predictions and is disabled for speech. The V_Expression test split remains closed at this commit.
 
 ## Current blockers
 
@@ -103,8 +104,8 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 
 ## Next smallest actions
 
-1. Freeze the selected V_Expression checkpoint and calibrate per-class confidence thresholds on the validation split without opening the test split.
-2. Run the 76-image formal test split once, archive its confusion matrix, and forbid further test-driven tuning.
+1. Run the 76-image formal test split once with the committed checkpoint and thresholds, archive its confusion matrix, and forbid further test-driven tuning.
+2. Keep neutral idle chat disabled until an independent challenge set supports an acceptable selective threshold.
 3. Run participant-authorized challenge images through the new model, then add real multi-person and corrupt-file evidence.
 4. Compare the audited operator sets with the selected openvela target runtime.
 5. Add minimum stable duration to the three-frame rule and verify event-to-WAV playback after live temporal tests pass.

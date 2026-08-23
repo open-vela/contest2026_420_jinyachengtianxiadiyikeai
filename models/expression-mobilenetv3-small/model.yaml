@@ -63,4 +63,16 @@ acceptance:
   spoken_class_selective_precision_minimum: 0.90
   temporal_consensus_frames: 3
   invalid_input_action: unknown-and-silent
+calibrated_policy:
+  source_split: validation
+  target_selective_precision: 0.90
+  minimum_accepted_predictions: 3
+  thresholds_file: thresholds.json
+  thresholds_sha256: df78a51305079efb4a516c60b18601f803988e3d10538dd9b4fb4eb3f6c4aa3d
+  thresholds:
+    happy: 0.59691268
+    angry: 0.34760669
+    sad: 0.63682181
+    neutral: disabled
+  test_split_opened: false
 target_runtime: unresolved
