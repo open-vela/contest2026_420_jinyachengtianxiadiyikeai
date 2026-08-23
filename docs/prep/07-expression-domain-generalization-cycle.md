@@ -18,6 +18,8 @@
 
 该规模符合 500 到 800 张约束。旧 V_Expression test 76 张和 MUTFER 288 张正式测试结果只保留作历史评估，不能再作为第三轮发布证明。
 
+656 张开发清单已经逐文件生成并冻结。V_Expression 四类各 108 张；MUTFER 的 happy、angry、sad 和 neutral 分别为 59、52、52 和 61 张。采样时两个来源各占 0.5 总权重，每个来源内四类等权。训练继续保持关闭，等待新的独立最终留出集先完成固定。
+
 ## 2. 新外部留出集候选
 
 第一候选 “Emotion Detection Dataset” 已淘汰。官方元数据声明主体级 train、validation 和 test 划分，公开 API 实际只暴露一个按类别组织的目录。API 可见的 5,000 条记录混合 81 个 HEIC 原图和 4,919 个增强 JPG，没有主体编号和分区目录，并发现五组跨标签完全重复。页面声明无法从交付结构复核。
@@ -53,6 +55,8 @@ BookClub 的表情分区 `bc2e` 放在独立 Google Drive 链接中。当前网�
 4. 阈值只从开发集折外预测校准，新外部 80 张不得参与任何门限选择。
 5. 报告 V_Expression 域、MUTFER 域和混合域的分项指标，避免单一平均值掩盖失败类别。
 6. 若新外部测试仍失败，继续保持语音静默并原样保留结果。
+
+机器可读开发清单位于 `docs/evidence/2026-08-23_expression-cycle3-development-manifest.json`，规范化行哈希为 `db74985200426abfce2d7ed6d7fb2cec7df743cff9fbeda65fb0f9b8ba8176a1`。
 
 ## 5. 当前限制
 
