@@ -1,6 +1,6 @@
 model_id: velak1-expression-mobilenetv3-small-v1
 task: aligned-face-visible-expression-classification
-status: training-data-prepared
+status: cmu-baseline-rejected-v-expression-selected
 framework:
   training: pytorch-torchvision
   backbone: mobilenet_v3_small
@@ -8,7 +8,7 @@ framework:
   initialization: imagenet-pretrained
 interface:
   input_name: face_rgb
-  input_shape: [1, 3, 112, 112]
+  input_shape: [1, 3, 224, 224]
   input_color: RGB
   input_dtype: float32
   output_name: expression_logits
@@ -21,16 +21,22 @@ interface:
 preprocessing:
   face_detector: yunet-face-opencv-zoo-2023mar
   alignment: five-point-similarity-transform
-  resize: [112, 112]
+  resize: [224, 224]
 training:
-  dataset: cmu-face-images
-  total_images: 624
+  dataset: v-expression-four-class-subset
+  dataset_version: 1
+  dataset_doi: 10.17632/9gr9cn3bbn.1
+  total_images: 672
   classes: 4
-  subject_disjoint_split: [14, 3, 3]
-  split_seed: 20260822
+  subject_disjoint_split: [118, 25, 25]
+  split_seed: 20260823
   host_device: nvidia-rtx-4060-laptop-gpu
   host_runtime: pytorch-2.13.0-cu130
   future_external_test_dataset: unresolved
+  rejected_baseline:
+    dataset: cmu-face-images
+    best_validation_macro_f1: 0.284311
+    opened_test_macro_f1: 0.189151
 export:
   first_format: onnx
   opset: 13
