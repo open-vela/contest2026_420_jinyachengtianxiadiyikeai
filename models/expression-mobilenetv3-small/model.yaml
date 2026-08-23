@@ -28,6 +28,8 @@ training:
   classes: 4
   subject_disjoint_split: [14, 3, 3]
   split_seed: 20260822
+  host_device: nvidia-rtx-4060-laptop-gpu
+  host_runtime: pytorch-2.13.0-cu130
   future_external_test_dataset: unresolved
 export:
   first_format: onnx
