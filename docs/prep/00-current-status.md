@@ -54,6 +54,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 27. Validation-only per-class threshold calibration is frozen. Happy, angry, and sad reached selective precision 0.933333, 0.916667, and 1.0. Neutral did not clear the 0.90 target with at least three accepted predictions and is disabled for speech. The V_Expression test split remains closed at this commit.
 28. The frozen 76-image V_Expression test split was opened once. Raw macro F1 was 0.605493, while angry recall was 0.263158. Frozen selective precision was 0.777778 for happy, 0.714286 for angry, and 1.0 for sad with only one accepted sad sample. The result fails the speech-release gate, so all expression-specific speech remains disabled.
 29. A replacement protocol now excludes the opened 76-image test from all development. The new experiment uses 432 V_Expression development images and a closed 288-image MUTFER2024 external holdout, for 720 active images. MUTFER2024 is CC BY 4.0, balanced at 72 images per class, passes 288 hash and decode checks, and contains no exact SHA256 duplicate. Public identity metadata is unavailable, so identity isolation is not claimed.
+30. A three-fold identity-grouped comparison used the same 432 development images for MobileNetV3 Small, EfficientNet-B0, and ResNet18. Mean macro F1 was 0.665927, 0.796694, and 0.910135 respectively. ResNet18 won all three folds with low fold variation and is selected for the replacement candidate. The historical test and MUTFER2024 were not used.
 
 ## Current blockers
 
@@ -102,6 +103,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Frozen formal test | `docs/evidence/2026-08-23_expression-formal-test.md` and `.json` |
 | Replacement protocol | `docs/prep/06-expression-replacement-protocol.md` |
 | MUTFER2024 source and closed-holdout audit | `docs/evidence/2026-08-23_mutfer2024-source-and-holdout-audit.md` and linked manifest JSON |
+| Three-backbone grouped comparison | `docs/evidence/2026-08-23_expression-backbone-cv.md`, linked JSON, and raw log |
 | YOLO Python environment | `docs/evidence/2026-08-22_yolo-python-environment.md` |
 | CLA status check | `docs/evidence/2026-08-22_cla-status-check.md` |
 | Goldfish build and launch attempt | `docs/evidence/2026-08-22_goldfish-build-and-launch-attempt.md` |
@@ -111,8 +113,8 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 ## Next smallest actions
 
 1. Preserve the failed V_Expression checkpoint, thresholds, and formal test as an immutable baseline.
-2. Run the fixed V_Expression development-only comparison for MobileNetV3 Small, ResNet18, and EfficientNet-B0 without reading MUTFER2024 model outputs.
-3. Freeze and commit the selected model, ONNX export, and new thresholds before opening the MUTFER2024 holdout once.
+2. Train the selected ResNet18 replacement on all 432 development images using a fixed epoch budget derived from grouped cross-validation.
+3. Calibrate new selective thresholds from ResNet18 out-of-fold predictions, export ONNX, verify CUDA parity, and commit all artifacts before opening MUTFER2024 once.
 4. Keep every expression-specific and neutral speech action disabled until a replacement model clears the frozen release gates.
 5. Continue camera, multi-person, corrupt-file, and temporal-policy work with speech output disconnected from model labels.
 6. Compare the audited operator sets with the selected openvela target runtime.
