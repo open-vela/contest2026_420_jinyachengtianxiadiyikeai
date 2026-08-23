@@ -8,7 +8,7 @@
 
 ## Scope
 
-The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board-side visible facial-expression and voice-companion demonstration. The first-version visual route uses YuNet face detection and a self-trained four-class MobileNetV3 Small classifier, followed by temporal filtering and local voice responses. The OpenCV Zoo MobileFaceNet model remains a host reference only after failing independent-dataset checks. YOLO remains a later multi-person and general-object extension. USB camera input is planned after the static-image baseline. K1 IME acceleration, MIPI CSI, ISP, and device-side Agent Skills are optional advanced work.
+The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board-side visible facial-expression and voice-companion demonstration. The current replacement route uses YuNet face detection and a self-trained four-class ResNet18 classifier, followed by temporal filtering and local voice responses. The failed MobileNetV3 Small baseline remains immutable. The OpenCV Zoo MobileFaceNet model remains a host reference only after failing independent-dataset checks. YOLO remains a later multi-person and general-object extension. USB camera input is planned after the static-image baseline. K1 IME acceleration, MIPI CSI, ISP, and device-side Agent Skills are optional advanced work.
 
 ## Repository identity
 
@@ -55,6 +55,10 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 28. The frozen 76-image V_Expression test split was opened once. Raw macro F1 was 0.605493, while angry recall was 0.263158. Frozen selective precision was 0.777778 for happy, 0.714286 for angry, and 1.0 for sad with only one accepted sad sample. The result fails the speech-release gate, so all expression-specific speech remains disabled.
 29. A replacement protocol now excludes the opened 76-image test from all development. The new experiment uses 432 V_Expression development images and a closed 288-image MUTFER2024 external holdout, for 720 active images. MUTFER2024 is CC BY 4.0, balanced at 72 images per class, passes 288 hash and decode checks, and contains no exact SHA256 duplicate. Public identity metadata is unavailable, so identity isolation is not claimed.
 30. A three-fold identity-grouped comparison used the same 432 development images for MobileNetV3 Small, EfficientNet-B0, and ResNet18. Mean macro F1 was 0.665927, 0.796694, and 0.910135 respectively. ResNet18 won all three folds with low fold variation and is selected for the replacement candidate. The historical test and MUTFER2024 were not used.
+31. The final ResNet18 candidate was trained on all 432 development images. Its checkpoint and ONNX hashes are frozen, and ONNX checker passed a 49-node, seven-operator graph audit.
+32. All 432 unique ResNet18 out-of-fold predictions calibrated four enabled class thresholds. OOF selective precision was 0.970297 for happy, 0.936364 for angry, 0.903846 for sad, and 0.901235 for neutral. Neither historical test set nor MUTFER2024 was used.
+33. PyTorch CUDA and ONNX Runtime CUDA produced the same class with maximum absolute logit error `3.337860107421875e-06`. Median model-only latency was 1.936050 ms and 1.527084 ms respectively over 100 runs.
+34. MUTFER2024 preprocessing ran without expression inference. YuNet and frozen quality rules aligned 224 of 288 images; 25 heavily cropped, 32 multi-face, six no-face, and one landmark-out-of-frame image remain end-to-end failures in the formal denominator.
 
 ## Current blockers
 
@@ -64,7 +68,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Boot ownership | Execution cluster, boot owner, privilege level, loader, image format, load address, and entry are not confirmed | Organizer guidance plus original boot log |
 | Board electrical data | Schematic, debug connector voltage, and 40-pin electrical mapping are unavailable | Official schematic or board design package |
 | Runtime memory | Advertised 8 GB has no physical-board evidence | Runtime DTB, U-Boot `bdinfo`, memory map, and tests |
-| Facial-expression release | The V_Expression formal test failed angry recall and happy or angry selective precision targets | Preserve the failed baseline, define a new development protocol with a new independent final holdout, and keep expression-specific speech disabled |
+| Facial-expression release | The V_Expression formal test failed. The replacement ResNet18 candidate is frozen, while MUTFER2024 has not yet received expression inference | Run the frozen candidate exactly once on all 288 external rows, retain quality rejections in the denominator, and evaluate every release gate |
 | Target inference runtime | Host OpenCV can exercise the candidate models, while no verified openvela OpenCV DNN or equivalent ONNX backend has been demonstrated | ONNX operator inventory plus a reproducible openvela CPU, RVV, TFLM, or vendor-backend result |
 | Native validation | Official documentation excludes WSL as the final validation environment | Rebuild and rerun on native Ubuntu 22.04 before submission |
 | Simulator automatic network initialization | Goldfish recognizes `eth0`, but the interface remains down at startup and does not receive the configured static address automatically | Trace late VirtIO registration and the one-shot network initialization path |
@@ -72,7 +76,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 
 ## Stage decisions
 
-1. Use YuNet for face boxes and five landmarks, then classify an aligned `224 x 224` face with a self-trained four-class MobileNetV3 Small model.
+1. Use YuNet for face boxes and five landmarks, then classify an aligned `224 x 224` face with the frozen four-class ResNet18 replacement candidate. Keep the MobileNetV3 Small result as the immutable failed baseline.
 2. Treat outputs as visible-expression estimates. Do not infer mental-health, medical, identity, or intent claims.
 3. Start with one participant-authorized static image, then add host USB-camera input, temporal filtering, and local audio playback.
 4. Pin both model revisions, licenses, hashes, tensors, and ONNX operator inventories before adding formal assets to the repository.
@@ -104,6 +108,8 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Replacement protocol | `docs/prep/06-expression-replacement-protocol.md` |
 | MUTFER2024 source and closed-holdout audit | `docs/evidence/2026-08-23_mutfer2024-source-and-holdout-audit.md` and linked manifest JSON |
 | Three-backbone grouped comparison | `docs/evidence/2026-08-23_expression-backbone-cv.md`, linked JSON, and raw log |
+| Frozen ResNet18 replacement | `docs/evidence/2026-08-23_expression-resnet18-freeze.md` and linked JSON records |
+| MUTFER YuNet preprocessing | `docs/evidence/2026-08-23_mutfer2024-yunet-alignment.json` |
 | YOLO Python environment | `docs/evidence/2026-08-22_yolo-python-environment.md` |
 | CLA status check | `docs/evidence/2026-08-22_cla-status-check.md` |
 | Goldfish build and launch attempt | `docs/evidence/2026-08-22_goldfish-build-and-launch-attempt.md` |
@@ -113,9 +119,9 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 ## Next smallest actions
 
 1. Preserve the failed V_Expression checkpoint, thresholds, and formal test as an immutable baseline.
-2. Train the selected ResNet18 replacement on all 432 development images using a fixed epoch budget derived from grouped cross-validation.
-3. Calibrate new selective thresholds from ResNet18 out-of-fold predictions, export ONNX, verify CUDA parity, and commit all artifacts before opening MUTFER2024 once.
-4. Keep every expression-specific and neutral speech action disabled until a replacement model clears the frozen release gates.
+2. Commit the frozen ResNet18 contract, hashes, OOF thresholds, CUDA parity, ONNX audit, and YuNet-only MUTFER preprocessing evidence.
+3. After the freeze commit, run ResNet18 expression inference on the 288-row MUTFER holdout exactly once and archive raw, selective, and end-to-end metrics.
+4. Keep every expression-specific and neutral speech action disabled until the replacement model clears all frozen release gates.
 5. Continue camera, multi-person, corrupt-file, and temporal-policy work with speech output disconnected from model labels.
 6. Compare the audited operator sets with the selected openvela target runtime.
 7. Add minimum stable duration to the three-frame rule and verify event-to-WAV playback after live temporal tests pass.

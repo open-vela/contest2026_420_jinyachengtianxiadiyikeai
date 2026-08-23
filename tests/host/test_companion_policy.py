@@ -47,6 +47,13 @@ class CompanionPolicyTests(unittest.TestCase):
         self.assertEqual(result.rejected_face_count, 2)
         self.assertIsNone(result.event)
 
+    def test_slight_clipping_passes_and_heavy_clipping_is_silent(self):
+        slight = self.policy.evaluate([face(bbox=(-20, 80, 160, 180))], 0)
+        self.assertEqual(slight.state, "single_face")
+        heavy = self.policy.evaluate([face(bbox=(-40, 80, 160, 180))], 0.1)
+        self.assertEqual(heavy.state, "invalid_face")
+        self.assertIsNone(heavy.event)
+
     def test_three_equal_frames_are_required(self):
         self.assertIsNone(self.policy.evaluate([face()], 0).event)
         self.assertIsNone(self.policy.evaluate([face()], 0.1).event)

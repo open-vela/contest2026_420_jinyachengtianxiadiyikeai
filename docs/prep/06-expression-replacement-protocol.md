@@ -2,7 +2,7 @@
 
 > 冻结日期：2026-08-23
 > 当前阶段：PREP
-> 协议状态：模型开发可继续，新的外部最终测试集保持关闭
+> 协议状态：ResNet18 候选和预处理规则已冻结，新的外部表情推理仍保持关闭
 
 ## 1. 结论
 
@@ -32,6 +32,8 @@
 
 最终候选模型和所有类别门限提交到 Git 后，才允许运行一次 288 张 MUTFER2024 外部测试。外部测试结果无论成败都不得用于同一轮回调参数。
 
+最终 ResNet18 已使用 432 张开发图完成固定预算训练。检查点 SHA256 为 `7fcd1b331d6524a6a37cc1b435cb1bfd59b150de0d6ea23f2f653fd5b2efcd0c`，ONNX SHA256 为 `6f2557451c00fdb6cb3a34ecb92c8917a1d8870adafb2ece93b85d2162b89448`。四类门限来自 432 条唯一折外预测，门限文件 SHA256 为 `5e3a437df34d319b304d051ab5521499c9d42fdf030922d45aaa0fe344102eac`。
+
 ## 3. 新外部最终测试集
 
 数据源为 Tshibangu 和 Tapamo 发布的 MUTFER2024 Version 2：
@@ -60,6 +62,8 @@ MUTFER2024 当前公开文件名只包含类别和时间戳，没有人物编号
 3. 文件解码、尺寸、哈希和重复内容审计不属于模型结果查看，可以在测试打开前执行。
 4. 最终报告必须注明人物身份元数据缺失，不能声称完成了人物隔离外部测试。
 5. 当前 dHash 距离不大于 4 的近似图像对有 3 组。它们仅占全部两两组合的极小部分，但会轻微降低有效独立样本量，正式结果需同时披露。
+6. YuNet 预处理可以在正式推理前运行，但只能产生检测、几何质量和对齐结果，不得加载任何表情分类模型。
+7. 正式端到端指标的分母固定为 288。无人脸、多脸、裁剪过重或关键点异常样本均计作未识别，不能从分母删除。
 
 ## 5. 固定模型选择协议
 
@@ -71,7 +75,13 @@ MUTFER2024 当前公开文件名只包含类别和时间戳，没有人物编号
 6. 正式外部测试发布门槛继续使用 macro F1 至少 0.75、每类召回率至少 0.65、允许播报类别的选择性精确率至少 0.90。
 7. 任何类别未通过门槛时，对应语音动作保持关闭。
 
-## 6. 复现命令
+## 6. 冻结的预处理规则
+
+YuNet SHA256 为 `8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4`，检测阈值为 0.60。样本必须恰好含一张有效人脸，最短边至少 48 像素，面积至少占画面 2%，宽高比在 0.60 到 1.67，五点关键点均位于画面内，检测框可见面积比例至少为 0.85。
+
+在没有运行表情分类的前提下，288 张中有 224 张成功对齐，25 张裁剪过重，32 张多脸，6 张无人脸，1 张关键点越界。预处理证据 SHA256 为 `c2c5ec46d73724ca868d8b88a95c176369879b67ad059c0a678e51f690e22de5`。
+
+## 7. 复现命令
 
 ```bash
 cd ~/work/openvela-contest/contest2026_420_jinyachengtianxiadiyikeai
@@ -87,7 +97,20 @@ cd ~/work/openvela-contest/contest2026_420_jinyachengtianxiadiyikeai
 
 重复执行会复用哈希一致的文件。需要重新抽样时必须新建协议版本、修改种子并说明原因，不能在看过正式结果后静默替换图片。
 
-## 7. 来源
+冻结预处理命令：
+
+```bash
+/home/fx0xm/.venvs/velak1-yolo/bin/python \
+  tools/face_expression/align_mutfer_holdout.py \
+  --manifest docs/evidence/2026-08-23_mutfer2024-external-holdout-manifest.json \
+  --source-root /home/fx0xm/work/model-cache/public-datasets \
+  --yunet /home/fx0xm/work/model-cache/weights/face_detection_yunet_2023mar.onnx \
+  --output /home/fx0xm/work/model-cache/public-datasets/mutfer2024/external-final-test-aligned224-v1 \
+  --evidence docs/evidence/2026-08-23_mutfer2024-yunet-alignment.json \
+  --score-threshold 0.60
+```
+
+## 8. 来源
 
 * Tshibangu, Rogerant; Tapamo, Jules, 2025, “MUTFER2024”, Mendeley Data, Version 2, DOI `10.17632/vxtwysdsjw.2`, https://doi.org/10.17632/vxtwysdsjw.2
 * Howard et al., 2019, “Searching for MobileNetV3”, IEEE/CVF ICCV, DOI `10.1109/ICCV.2019.00140`, https://arxiv.org/pdf/1905.02244

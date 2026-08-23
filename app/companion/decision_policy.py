@@ -44,6 +44,7 @@ class PolicyConfig:
     minimum_face_area_ratio: float = 0.02
     minimum_aspect_ratio: float = 0.60
     maximum_aspect_ratio: float = 1.67
+    minimum_visible_face_ratio: float = 0.85
     neutral_idle_seconds: float = 30.0
     single_emotion_cooldown_seconds: float = 120.0
     happy_cooldown_seconds: float = 60.0
@@ -87,7 +88,9 @@ def _face_is_valid(face: FaceObservation, config: PolicyConfig) -> bool:
     aspect_ratio = width / height
     if not config.minimum_aspect_ratio <= aspect_ratio <= config.maximum_aspect_ratio:
         return False
-    if x < 0 or y < 0 or x + width > face.frame_width or y + height > face.frame_height:
+    visible_width = max(0.0, min(x + width, face.frame_width) - max(x, 0.0))
+    visible_height = max(0.0, min(y + height, face.frame_height) - max(y, 0.0))
+    if visible_width * visible_height / (width * height) < config.minimum_visible_face_ratio:
         return False
     values = [face.probabilities.get(label) for label in LABELS]
     if any(value is None or not math.isfinite(value) or value < 0 for value in values):
