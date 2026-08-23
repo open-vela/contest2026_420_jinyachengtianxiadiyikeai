@@ -52,6 +52,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 25. Validation-only V_Expression training completed on the RTX 4060. The selected frozen-feature head reached macro F1 0.672877, with per-class recall from 0.473684 to 0.894737. The formal test split remains closed.
 26. ONNX Runtime GPU 1.23.2 now uses `CUDAExecutionProvider`. With TF32 disabled, PyTorch CUDA and ONNX Runtime CUDA produced the same class and a maximum absolute logit error of `4.887580871582031e-06`. Model-only median latency was 3.892 ms and 1.773 ms respectively over 100 runs.
 27. Validation-only per-class threshold calibration is frozen. Happy, angry, and sad reached selective precision 0.933333, 0.916667, and 1.0. Neutral did not clear the 0.90 target with at least three accepted predictions and is disabled for speech. The V_Expression test split remains closed at this commit.
+28. The frozen 76-image V_Expression test split was opened once. Raw macro F1 was 0.605493, while angry recall was 0.263158. Frozen selective precision was 0.777778 for happy, 0.714286 for angry, and 1.0 for sad with only one accepted sad sample. The result fails the speech-release gate, so all expression-specific speech remains disabled.
 
 ## Current blockers
 
@@ -61,7 +62,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Boot ownership | Execution cluster, boot owner, privilege level, loader, image format, load address, and entry are not confirmed | Organizer guidance plus original boot log |
 | Board electrical data | Schematic, debug connector voltage, and 40-pin electrical mapping are unavailable | Official schematic or board design package |
 | Runtime memory | Advertised 8 GB has no physical-board evidence | Runtime DTB, U-Boot `bdinfo`, memory map, and tests |
-| Facial-expression release | V_Expression cleared the validation selection gate, while confidence calibration, the one-time formal test, and participant-image challenge tests remain open | Freeze the selected checkpoint, calibrate thresholds only on validation data, open the formal test once, then run private challenge images without retraining on them |
+| Facial-expression release | The V_Expression formal test failed angry recall and happy or angry selective precision targets | Preserve the failed baseline, define a new development protocol with a new independent final holdout, and keep expression-specific speech disabled |
 | Target inference runtime | Host OpenCV can exercise the candidate models, while no verified openvela OpenCV DNN or equivalent ONNX backend has been demonstrated | ONNX operator inventory plus a reproducible openvela CPU, RVV, TFLM, or vendor-backend result |
 | Native validation | Official documentation excludes WSL as the final validation environment | Rebuild and rerun on native Ubuntu 22.04 before submission |
 | Simulator automatic network initialization | Goldfish recognizes `eth0`, but the interface remains down at startup and does not receive the configured static address automatically | Trace late VirtIO registration and the one-shot network initialization path |
@@ -96,6 +97,8 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | CMU MobileNetV3 training result | `docs/evidence/2026-08-23_expression-mobilenetv3-cmu-training.md` and two JSON records |
 | V_Expression preparation and validation | `docs/evidence/2026-08-23_v-expression-preparation-and-cuda-validation.md` and linked JSON records |
 | CUDA ONNX parity | `docs/evidence/2026-08-23_expression-mobilenetv3-cuda-onnx-parity.json` |
+| Threshold calibration | `docs/evidence/2026-08-23_expression-threshold-calibration.md` and `models/expression-mobilenetv3-small/thresholds.json` |
+| Frozen formal test | `docs/evidence/2026-08-23_expression-formal-test.md` and `.json` |
 | YOLO Python environment | `docs/evidence/2026-08-22_yolo-python-environment.md` |
 | CLA status check | `docs/evidence/2026-08-22_cla-status-check.md` |
 | Goldfish build and launch attempt | `docs/evidence/2026-08-22_goldfish-build-and-launch-attempt.md` |
@@ -104,9 +107,10 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 
 ## Next smallest actions
 
-1. Run the 76-image formal test split once with the committed checkpoint and thresholds, archive its confusion matrix, and forbid further test-driven tuning.
-2. Keep neutral idle chat disabled until an independent challenge set supports an acceptable selective threshold.
-3. Run participant-authorized challenge images through the new model, then add real multi-person and corrupt-file evidence.
+1. Preserve the failed V_Expression checkpoint, thresholds, and formal test as an immutable baseline.
+2. Select a replacement development protocol that stays within the 500 to 800 image budget and reserves a new independent final holdout.
+3. Keep every expression-specific and neutral speech action disabled until a replacement model clears the frozen release gates.
+4. Continue camera, multi-person, corrupt-file, and temporal-policy work with speech output disconnected from model labels.
 4. Compare the audited operator sets with the selected openvela target runtime.
 5. Add minimum stable duration to the three-frame rule and verify event-to-WAV playback after live temporal tests pass.
 6. Obtain the board schematic and organizer answers for the K1 boot boundary.
