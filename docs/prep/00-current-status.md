@@ -60,6 +60,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 33. PyTorch CUDA and ONNX Runtime CUDA produced the same class with maximum absolute logit error `3.337860107421875e-06`. Median model-only latency was 1.936050 ms and 1.527084 ms respectively over 100 runs.
 34. MUTFER2024 preprocessing ran without expression inference. YuNet and frozen quality rules aligned 224 of 288 images; 25 heavily cropped, 32 multi-face, six no-face, and one landmark-out-of-frame image remain end-to-end failures in the formal denominator.
 35. After freeze commit `7276c68`, the 288-row MUTFER external test was opened once. End-to-end macro F1 was 0.394654 and all three release gates failed. The result is immutable, and every expression-specific or neutral speech action remains disabled.
+36. Three possible third-cycle holdouts were audited without FER inference. Emotion Detection Dataset was rejected because its delivered folder tree cannot verify the claimed participant split and its visible API records contain five cross-label exact duplicates. SM_Image_Dataset was rejected because all 392 payloads are undecodable `.ENCR` files with no published decryption procedure. BookClub Version 3 remains on HOLD until its external `bc2e` expression archive can be downloaded and audited reproducibly.
 
 ## Current blockers
 
@@ -112,6 +113,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Frozen ResNet18 replacement | `docs/evidence/2026-08-23_expression-resnet18-freeze.md` and linked JSON records |
 | MUTFER YuNet preprocessing | `docs/evidence/2026-08-23_mutfer2024-yunet-alignment.json` |
 | ResNet18 MUTFER formal test | `docs/evidence/2026-08-23_expression-resnet18-mutfer-formal-test.md` and `.json` |
+| Third-cycle holdout candidate audit | `docs/evidence/2026-08-23_expression-holdout-candidate-audit.md` and `.json` |
 | YOLO Python environment | `docs/evidence/2026-08-22_yolo-python-environment.md` |
 | CLA status check | `docs/evidence/2026-08-22_cla-status-check.md` |
 | Goldfish build and launch attempt | `docs/evidence/2026-08-22_goldfish-build-and-launch-attempt.md` |
@@ -122,7 +124,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 
 1. Preserve the failed V_Expression checkpoint, thresholds, and formal test as an immutable baseline.
 2. Preserve freeze commit `7276c68` and the failed MUTFER formal result without changing its model or thresholds.
-3. Design a new data cycle with cross-domain development material and a new independent closed final holdout before training another classifier.
+3. Reproduce and audit the BookClub `bc2e` archive, or select another subject-addressable and decodable CC BY dataset, before training another classifier.
 4. Keep every expression-specific and neutral speech action disabled until a future replacement model clears all frozen release gates.
 5. Continue camera, multi-person, corrupt-file, and temporal-policy work with speech output disconnected from model labels.
 6. Compare the audited operator sets with the selected openvela target runtime.

@@ -1,7 +1,7 @@
 # 表情模型第三轮跨域开发协议
 
 > 制定日期：2026-08-23
-> 状态：HOLD，等待新外部数据归档与许可核验
+> 状态：HOLD，两个候选已淘汰，BookClub 等待表情分区复现
 > 语音状态：全部表情类别与 neutral 主动闲聊关闭
 
 ## 1. 结论
@@ -20,30 +20,28 @@
 
 ## 2. 新外部留出集候选
 
-首选候选为 Abu Raihan 与 Syed Muntasin Fayaz 于 2026 年 8 月 19 日发布的 “Emotion Detection Dataset”，DOI `10.17632/3n57hnbh4z.1`。官方页面声明：
+第一候选 “Emotion Detection Dataset” 已淘汰。官方元数据声明主体级 train、validation 和 test 划分，公开 API 实际只暴露一个按类别组织的目录。API 可见的 5,000 条记录混合 81 个 HEIC 原图和 4,919 个增强 JPG，没有主体编号和分区目录，并发现五组跨标签完全重复。页面声明无法从交付结构复核。
 
-1. 原始集包含 2,050 张图片，来自 50 名参与者。
-2. 使用手机拍摄，覆盖变化光照、脸部方向和背景。
-3. 类别包含 anger、fear、happy、neutral 和 sad。
-4. 按参与者划分 train、validation 和 test，比例为 70%、15% 和 15%。
-5. 许可证标记为 CC BY 4.0。
+第二候选 “SM_Image_Dataset” 已淘汰。它的 392 个公开文件全部使用 `.ENCR`，没有公开解密步骤。抽查内容也不匹配常见图片魔数，训练与评测无法复现。
 
-本项目只需要 anger、happy、neutral 和 sad。若归档检查通过，计划从官方 test 分区固定抽取每类 20 张，共 80 张，使第三轮开发与最终测试总量为 736 张。
+当前条件候选为 BookClub artistic makeup and occlusions face data Version 3，DOI `10.17632/yfx9h649wz.3`。官方页面声明 21 名主体，目录使用 `S1` 至 `S21`，并给出 AN、HP、NE 和 SA 等表情后缀，许可证为 CC BY 4.0。该结构有条件支持主体级最终留出。
 
-候选当前保持 HOLD。发布日期很新，官方 API 在 2026 年 8 月 23 日核验时超时，尚未确认归档内部文件名、人物编号、分区文件、原始图与增强图边界、每类 test 数量和逐文件哈希。
+BookClub 的表情分区 `bc2e` 放在独立 Google Drive 链接中。当前网络没有取得该文件，Mendeley 公共 API 也没有返回表情分区文件。因此其归档大小、逐文件哈希、四类覆盖和直接下载可复现性仍未知。当前继续保持 HOLD，不下载约 5.19 GB 的主归档，也不运行表情推理。
+
+若 BookClub 门槛通过，计划从完全关闭的主体中固定选择 anger、happy、neutral 和 sad 各 20 张，共 80 张，使第三轮开发与最终测试总量为 736 张。
 
 ## 3. 采用前硬门槛
 
 以下项目全部通过后，才能下载并建立关闭留出集：
 
-1. 官方归档可以稳定下载，版本固定为 1。
+1. BookClub `bc2e` 表情归档可以稳定下载，数据版本固定为 3。
 2. 许可证文本与页面的 CC BY 4.0 一致，且原始图片来源确由发布者采集。
-3. test 分区确实按人物隔离，能够从文件结构或官方清单复核。
+3. 最终测试按完整人物隔离，能够从 `S1` 至 `S21` 目录和清单复核。
 4. 四个目标类别各至少有 20 张原始图片。
 5. 原始图片与增强图片可明确区分，最终测试只使用原始图片。
 6. 80 张候选图通过 SHA256、解码、完全重复和近似重复检查。
 7. 选择工具只读取文件名、分区、尺寸和哈希，不运行任何表情模型。
-8. 清单、种子、下载工具和哈希提交后，才允许一次性正式推理。
+8. 清单、关闭主体、种子、下载工具和哈希提交后，才允许一次性正式推理。
 
 任一门槛失败时放弃该候选，继续寻找许可证和人物分区同样清楚的来源。
 
@@ -62,6 +60,8 @@ MUTFER 公开文件名没有人物编号，因此 224 张 MUTFER 开发图无法
 
 ## 6. 来源
 
-* Raihan, Abu; Fayaz, Syed Muntasin, 2026, “Emotion Detection Dataset”, Mendeley Data, Version 1, DOI `10.17632/3n57hnbh4z.1`, https://data.mendeley.com/datasets/3n57hnbh4z/1
-* Tshibangu, Rogerant; Tapamo, Jules, 2025, “MUTFER2024: A new dataset for South African emotion recognition”, Data in Brief 60, article 111592, DOI `10.1016/j.dib.2025.111592`, https://pmc.ncbi.nlm.nih.gov/articles/PMC12136705/pdf/main.pdf
-* He, Kaiming; Zhang, Xiangyu; Ren, Shaoqing; Sun, Jian, 2016, “Deep Residual Learning for Image Recognition”, IEEE/CVF CVPR, https://arxiv.org/pdf/1512.03385
+1. Raihan, Abu; Fayaz, Syed Muntasin, 2026, “Emotion Detection Dataset”, Mendeley Data, Version 1, DOI `10.17632/3n57hnbh4z.1`, https://data.mendeley.com/datasets/3n57hnbh4z/1
+2. Panchal, Saima; Khan, Manish, 2024, “SM_Image_Dataset”, Mendeley Data, Version 2, DOI `10.17632/szv5dymjzj.2`, https://data.mendeley.com/datasets/szv5dymjzj/2
+3. Selitskiy, Stanislav; Selitskaya, Natalya; Koloeridi, Marina, 2021, “BookClub artistic makeup and occlusions face data”, Mendeley Data, Version 3, DOI `10.17632/yfx9h649wz.3`, https://data.mendeley.com/datasets/yfx9h649wz/3
+4. Tshibangu, Rogerant; Tapamo, Jules, 2025, “MUTFER2024: A new dataset for South African emotion recognition”, Data in Brief 60, article 111592, DOI `10.1016/j.dib.2025.111592`, https://pmc.ncbi.nlm.nih.gov/articles/PMC12136705/pdf/main.pdf
+5. He, Kaiming; Zhang, Xiangyu; Ren, Shaoqing; Sun, Jian, 2016, “Deep Residual Learning for Image Recognition”, IEEE/CVF CVPR, https://arxiv.org/pdf/1512.03385

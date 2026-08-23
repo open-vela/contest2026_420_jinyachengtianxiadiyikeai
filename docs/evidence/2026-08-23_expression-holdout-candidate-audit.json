@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "audit_scope": "metadata_and_payload_structure_only_no_fer_inference",
+  "generated_at": "2026-08-23T03:59:34.954794+00:00",
+  "datasets": [
+    {
+      "id": "3n57hnbh4z",
+      "version": 1,
+      "role": "rejected_final_holdout_candidate",
+      "snapshot_url": "https://data.mendeley.com/public-api/datasets/3n57hnbh4z/snapshot/1",
+      "folders_url": "https://data.mendeley.com/public-api/datasets/3n57hnbh4z/folders/1",
+      "name": "Emotion Detection Dataset",
+      "name_matches_expected": true,
+      "doi": "10.17632/3n57hnbh4z.1",
+      "publish_date": "2026-08-19T08:30:48.256Z",
+      "license": "CC BY 4.0",
+      "description_sha256": "292f1907bebd1c957dee0fab4193522f594d59b3cb027618fc343b142726f2b5",
+      "folder_count": 6,
+      "folders": [
+        {
+          "id": "e97f1c41-627a-44ab-9c55-84e4cf09107e",
+          "name": "Anger",
+          "parent_id": "e9b9ad42-09c4-4d8b-a255-a01ff82fbe49"
+        },
+        {
+          "id": "6e30b786-aedb-40a5-b68c-7841e87e7ea7",
+          "name": "Fear",
+          "parent_id": "e9b9ad42-09c4-4d8b-a255-a01ff82fbe49"
+        },
+        {
+          "id": "524e5d0c-518d-43ec-b327-3a81828e9754",
+          "name": "Happy",
+          "parent_id": "e9b9ad42-09c4-4d8b-a255-a01ff82fbe49"
+        },
+        {
+          "id": "445c0cdb-af37-421b-ae5b-888490bafafa",
+          "name": "Neutral",
+          "parent_id": "e9b9ad42-09c4-4d8b-a255-a01ff82fbe49"
+        },
+        {
+          "id": "b07cec71-31d1-42ea-a233-154cbdbf0712",
+          "name": "Sad",
+          "parent_id": "e9b9ad42-09c4-4d8b-a255-a01ff82fbe49"
+        },
+        {
+          "id": "e9b9ad42-09c4-4d8b-a255-a01ff82fbe49",
+          "name": "emotion_dataset",
+          "parent_id": null
+        }
+      ],
+      "files": {
+        "returned_file_count": 5000,
+        "unique_sha256_count": 4995,
+        "extensions": {
+          ".heic": 81,
+          ".jpg": 4919
+        },
+        "content_types": {
+          "application/octet-stream": 81,
+          "image/jpeg": 4919
+        },
+        "labels": {
+          "Anger": {
+            "returned_count": 1000,
+            "extensions": {
+              ".heic": 20,
+              ".jpg": 980
+            }
+          },
+          "Fear": {
+            "returned_count": 1000,
+            "extensions": {
+              ".heic": 10,
+              ".jpg": 990
+            }
+          },
+          "Happy": {
+            "returned_count": 1000,
+            "extensions": {
+              ".heic": 18,
+              ".jpg": 982
+            }
+          },
+          "Neutral": {
+            "returned_count": 1000,
+            "extensions": {
+              ".heic": 18,
+              ".jpg": 982
+            }
+          },
+          "Sad": {
+            "returned_count": 1000,
+            "extensions": {
+              ".heic": 15,
+              ".jpg": 985
+            }
+          }
+        },
+        "duplicate_group_count": 5,
+        "cross_label_duplicate_group_count": 5,
+        "duplicate_groups": [
+          [
+            {
+              "label": "Anger",
+              "filename": "20251012_115324.heic"
+            },
+            {
+              "label": "Sad",
+              "filename": "20251012_115324.heic"
+            }
+          ],
+          [
+            {
+              "label": "Anger",
+              "filename": "20251012_115326.heic"
+            },
+            {
+              "label": "Sad",
+              "filename": "20251012_115326.heic"
+            }
+          ],
+          [
+            {
+              "label": "Anger",
+              "filename": "20251012_115330.heic"
+            },
+            {
+              "label": "Sad",
+              "filename": "20251012_115330.heic"
+            }
+          ],
+          [
+            {
+              "label": "Neutral",
+              "filename": "20251012_111309.heic"
+            },
+            {
+              "label": "Sad",
+              "filename": "20251012_111309.heic"
+            }
+          ],
+          [
+            {
+              "label": "Neutral",
+              "filename": "20251012_111312.heic"
+            },
+            {
+              "label": "Sad",
+              "filename": "20251012_111312.heic"
+            }
+          ]
+        ],
+        "cross_label_duplicate_groups": [
+          [
+            {
+              "label": "Anger",
+              "filename": "20251012_115324.heic"
+            },
+            {
+              "label": "Sad",
+              "filename": "20251012_115324.heic"
+            }
+          ],
+          [
+            {
+              "label": "Anger",
+              "filename": "20251012_115326.heic"
+            },
+            {
+              "label": "Sad",
+              "filename": "20251012_115326.heic"
+            }
+          ],
+          [
+            {
+              "label": "Anger",
+              "filename": "20251012_115330.heic"
+            },
+            {
+              "label": "Sad",
+              "filename": "20251012_115330.heic"
+            }
+          ],
+          [
+            {
+              "label": "Neutral",
+              "filename": "20251012_111309.heic"
+            },
+            {
+              "label": "Sad",
+              "filename": "20251012_111309.heic"
+            }
+          ],
+          [
+            {
+              "label": "Neutral",
+              "filename": "20251012_111312.heic"
+            },
+            {
+              "label": "Sad",
+              "filename": "20251012_111312.heic"
+            }
+          ]
+        ]
+      },
+      "verdict": "REJECT",
+      "reasons": [
+        "Published metadata claims participant-level train, validation, and test splits, but the public folder tree exposes only one class-organized emotion_dataset tree.",
+        "The returned API view contains augmented JPG files mixed with HEIC originals and exposes no participant identifiers.",
+        "Cross-label exact SHA256 duplicates are present in the returned API view.",
+        "The files endpoint returned 1000 records for each class, so completeness cannot be established from the public response."
+      ],
+      "claimed_split_folders_present": false
+    },
+    {
+      "id": "szv5dymjzj",
+      "version": 2,
+      "role": "rejected_final_holdout_candidate",
+      "snapshot_url": "https://data.mendeley.com/public-api/datasets/szv5dymjzj/snapshot/2",
+      "folders_url": "https://data.mendeley.com/public-api/datasets/szv5dymjzj/folders/2",
+      "name": "SM_Image_Dataset",
+      "name_matches_expected": true,
+      "doi": "10.17632/szv5dymjzj.2",
+      "publish_date": "2024-01-29T13:13:22.060Z",
+      "license": "CC BY 4.0",
+      "description_sha256": "ee7f6c9d3e1ec195ee6f9cfd9ade4e7f8778558140e06b97d100dc3f2c948793",
+      "folder_count": 7,
+      "folders": [
+        {
+          "id": "3168a19c-f573-41cc-ba62-65be59450fc0",
+          "name": "Angry",
+          "parent_id": null
+        },
+        {
+          "id": "bd758b4b-56b4-47dd-85a8-ce3412c5c37f",
+          "name": "Disgust",
+          "parent_id": null
+        },
+        {
+          "id": "8ea652d8-6a41-4774-8077-7adc7ade6cfc",
+          "name": "Fear",
+          "parent_id": null
+        },
+        {
+          "id": "0d3ca223-5ea5-4033-91b1-cc04504f9440",
+          "name": "Happy",
+          "parent_id": null
+        },
+        {
+          "id": "c2c81370-0003-41ac-b371-847de2fb09be",
+          "name": "Neutral",
+          "parent_id": null
+        },
+        {
+          "id": "1e72f7fd-7bc2-425b-abe7-16bfd59d4aeb",
+          "name": "Sad",
+          "parent_id": null
+        },
+        {
+          "id": "53bc339f-b641-46d8-8c6b-078aa16e6c4a",
+          "name": "Surprised",
+          "parent_id": null
+        }
+      ],
+      "files": {
+        "returned_file_count": 392,
+        "unique_sha256_count": 389,
+        "extensions": {
+          ".encr": 392
+        },
+        "content_types": {
+          "application/octet-stream": 392
+        },
+        "labels": {
+          "Angry": {
+            "returned_count": 47,
+            "extensions": {
+              ".encr": 47
+            }
+          },
+          "Disgust": {
+            "returned_count": 45,
+            "extensions": {
+              ".encr": 45
+            }
+          },
+          "Fear": {
+            "returned_count": 53,
+            "extensions": {
+              ".encr": 53
+            }
+          },
+          "Happy": {
+            "returned_count": 64,
+            "extensions": {
+              ".encr": 64
+            }
+          },
+          "Neutral": {
+            "returned_count": 70,
+            "extensions": {
+              ".encr": 70
+            }
+          },
+          "Sad": {
+            "returned_count": 51,
+            "extensions": {
+              ".encr": 51
+            }
+          },
+          "Surprised": {
+            "returned_count": 62,
+            "extensions": {
+              ".encr": 62
+            }
+          }
+        },
+        "duplicate_group_count": 3,
+        "cross_label_duplicate_group_count": 0,
+        "duplicate_groups": [
+          [
+            {
+              "label": "Angry",
+              "filename": "01_Ang (46).ENCR"
+            },
+            {
+              "label": "Angry",
+              "filename": "01_Ang (47).ENCR"
+            }
+          ],
+          [
+            {
+              "label": "Fear",
+              "filename": "Fear(16).ENCR"
+            },
+            {
+              "label": "Fear",
+              "filename": "Fear(53).ENCR"
+            }
+          ],
+          [
+            {
+              "label": "Happy",
+              "filename": "Hap(46).ENCR"
+            },
+            {
+              "label": "Happy",
+              "filename": "Hap(47).ENCR"
+            }
+          ]
+        ],
+        "cross_label_duplicate_groups": []
+      },
+      "sample_probe": {
+        "filename": "01_Ang (10).ENCR",
+        "declared_size": 1488,
+        "content_type": "application/octet-stream",
+        "prefix_hex": "a0f7b47c52f28944947e7b31687bdb1a96c5c2a868f488548dade5c4c6d540cd",
+        "recognized_image_magic": false
+      },
+      "verdict": "REJECT",
+      "reasons": [
+        "Every returned payload uses the .ENCR suffix and application/octet-stream content type.",
+        "The probed payload does not begin with a recognized JPEG, PNG, GIF, or BMP signature.",
+        "No official decryption procedure or key is provided with the public dataset metadata."
+      ]
+    },
+    {
+      "id": "yfx9h649wz",
+      "version": 3,
+      "role": "conditional_final_holdout_candidate",
+      "snapshot_url": "https://data.mendeley.com/public-api/datasets/yfx9h649wz/snapshot/3",
+      "folders_url": "https://data.mendeley.com/public-api/datasets/yfx9h649wz/folders/3",
+      "name": "BookClub artistic makeup and occlusions face data",
+      "name_matches_expected": true,
+      "doi": "10.17632/yfx9h649wz.3",
+      "publish_date": "2021-02-16T11:58:42.940Z",
+      "license": "CC BY 4.0",
+      "description_sha256": "1ec82ce8cf570d9f6a807f812dc966ffb2f2ef772ca8d65dd5d536d702b79a4b",
+      "folder_count": 0,
+      "folders": [],
+      "files": {
+        "returned_file_count": 0,
+        "unique_sha256_count": 0,
+        "extensions": {},
+        "content_types": {},
+        "labels": {},
+        "duplicate_group_count": 0,
+        "cross_label_duplicate_group_count": 0,
+        "duplicate_groups": [],
+        "cross_label_duplicate_groups": []
+      },
+      "verdict": "HOLD",
+      "reasons": [
+        "The CC BY 4.0 metadata, subject directories, and emotion suffix definitions are suitable in principle.",
+        "The emotion partition is hosted through a separate Google Drive link and is not represented by the public Mendeley folder response.",
+        "Archive size, file hashes, per-subject class coverage, and direct reproducible download remain unverified."
+      ],
+      "external_emotion_partition": "https://drive.google.com/file/d/1_U8SypDurlHV4c8NvBvdATn9g6SShPjs/view?usp=sharing",
+      "example_code": "https://github.com/Selitskiy/IJCAI2021",
+      "example_code_head": "7b276d7b4a69aae974e9128099502f4e221ea9f9"
+    }
+  ]
+}
