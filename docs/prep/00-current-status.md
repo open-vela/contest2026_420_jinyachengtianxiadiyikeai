@@ -61,6 +61,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 34. MUTFER2024 preprocessing ran without expression inference. YuNet and frozen quality rules aligned 224 of 288 images; 25 heavily cropped, 32 multi-face, six no-face, and one landmark-out-of-frame image remain end-to-end failures in the formal denominator.
 35. After freeze commit `7276c68`, the 288-row MUTFER external test was opened once. End-to-end macro F1 was 0.394654 and all three release gates failed. The result is immutable, and every expression-specific or neutral speech action remains disabled.
 36. Three possible third-cycle holdouts were audited without FER inference. Emotion Detection Dataset was rejected because its delivered folder tree cannot verify the claimed participant split and its visible API records contain five cross-label exact duplicates. SM_Image_Dataset was rejected because all 392 payloads are undecodable `.ENCR` files with no published decryption procedure. BookClub Version 3 remains on HOLD until its external `bc2e` expression archive can be downloaded and audited reproducibly.
+37. The third-cycle development manifest now pins 656 verified aligned images: 432 from V_Expression and 224 from the opened MUTFER material. Every file hash matches its source evidence. Source-balanced and class-balanced sample weights are fixed, while training remains disabled until a new independent final holdout is closed.
 
 ## Current blockers
 
@@ -114,6 +115,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | MUTFER YuNet preprocessing | `docs/evidence/2026-08-23_mutfer2024-yunet-alignment.json` |
 | ResNet18 MUTFER formal test | `docs/evidence/2026-08-23_expression-resnet18-mutfer-formal-test.md` and `.json` |
 | Third-cycle holdout candidate audit | `docs/evidence/2026-08-23_expression-holdout-candidate-audit.md` and `.json` |
+| Third-cycle development manifest | `docs/evidence/2026-08-23_expression-cycle3-development-manifest.md` and `.json` |
 | YOLO Python environment | `docs/evidence/2026-08-22_yolo-python-environment.md` |
 | CLA status check | `docs/evidence/2026-08-22_cla-status-check.md` |
 | Goldfish build and launch attempt | `docs/evidence/2026-08-22_goldfish-build-and-launch-attempt.md` |
