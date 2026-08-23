@@ -2,7 +2,7 @@
 
 > 冻结日期：2026-08-23
 > 当前阶段：PREP
-> 协议状态：ResNet18 候选和预处理规则已冻结，新的外部表情推理仍保持关闭
+> 协议状态：一次性 MUTFER 外部测试已执行并失败，本轮结果永久冻结
 
 ## 1. 结论
 
@@ -116,3 +116,9 @@ cd ~/work/openvela-contest/contest2026_420_jinyachengtianxiadiyikeai
 * Howard et al., 2019, “Searching for MobileNetV3”, IEEE/CVF ICCV, DOI `10.1109/ICCV.2019.00140`, https://arxiv.org/pdf/1905.02244
 * He et al., 2016, “Deep Residual Learning for Image Recognition”, IEEE/CVF CVPR, DOI `10.1109/CVPR.2016.90`, https://arxiv.org/pdf/1512.03385
 * Tan and Le, 2019, “EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks”, ICML, PMLR 97, https://proceedings.mlr.press/v97/tan19a/tan19a.pdf
+
+## 9. 一次性外部测试结果
+
+冻结提交 `7276c68` 后，MUTFER2024 于 2026 年 8 月 23 日执行一次正式表情推理。224 张有效对齐图片的 macro F1 为 `0.446489`；将 64 张质量拒绝输入保留在 288 张分母后，端到端 macro F1 为 `0.394654`。四类端到端召回率均低于 0.65，冻结门限的跨域选择性精确率均低于 0.90，三个发布门槛全部失败。
+
+本轮模型、门限和结果不再调整。下一轮如继续训练，可把已打开的 MUTFER 当作开发资料，但必须另建全新的独立最终留出集。所有表情类别与 neutral 闲聊继续保持静默。

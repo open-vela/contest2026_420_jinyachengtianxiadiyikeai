@@ -59,6 +59,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 32. All 432 unique ResNet18 out-of-fold predictions calibrated four enabled class thresholds. OOF selective precision was 0.970297 for happy, 0.936364 for angry, 0.903846 for sad, and 0.901235 for neutral. Neither historical test set nor MUTFER2024 was used.
 33. PyTorch CUDA and ONNX Runtime CUDA produced the same class with maximum absolute logit error `3.337860107421875e-06`. Median model-only latency was 1.936050 ms and 1.527084 ms respectively over 100 runs.
 34. MUTFER2024 preprocessing ran without expression inference. YuNet and frozen quality rules aligned 224 of 288 images; 25 heavily cropped, 32 multi-face, six no-face, and one landmark-out-of-frame image remain end-to-end failures in the formal denominator.
+35. After freeze commit `7276c68`, the 288-row MUTFER external test was opened once. End-to-end macro F1 was 0.394654 and all three release gates failed. The result is immutable, and every expression-specific or neutral speech action remains disabled.
 
 ## Current blockers
 
@@ -68,7 +69,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Boot ownership | Execution cluster, boot owner, privilege level, loader, image format, load address, and entry are not confirmed | Organizer guidance plus original boot log |
 | Board electrical data | Schematic, debug connector voltage, and 40-pin electrical mapping are unavailable | Official schematic or board design package |
 | Runtime memory | Advertised 8 GB has no physical-board evidence | Runtime DTB, U-Boot `bdinfo`, memory map, and tests |
-| Facial-expression release | The V_Expression formal test failed. The replacement ResNet18 candidate is frozen, while MUTFER2024 has not yet received expression inference | Run the frozen candidate exactly once on all 288 external rows, retain quality rejections in the denominator, and evaluate every release gate |
+| Facial-expression release | Both the MobileNetV3 historical baseline and the ResNet18 MUTFER external test failed | Define a new development cycle with broader domains and a new independent closed holdout; keep all expression speech disabled |
 | Target inference runtime | Host OpenCV can exercise the candidate models, while no verified openvela OpenCV DNN or equivalent ONNX backend has been demonstrated | ONNX operator inventory plus a reproducible openvela CPU, RVV, TFLM, or vendor-backend result |
 | Native validation | Official documentation excludes WSL as the final validation environment | Rebuild and rerun on native Ubuntu 22.04 before submission |
 | Simulator automatic network initialization | Goldfish recognizes `eth0`, but the interface remains down at startup and does not receive the configured static address automatically | Trace late VirtIO registration and the one-shot network initialization path |
@@ -110,6 +111,7 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 | Three-backbone grouped comparison | `docs/evidence/2026-08-23_expression-backbone-cv.md`, linked JSON, and raw log |
 | Frozen ResNet18 replacement | `docs/evidence/2026-08-23_expression-resnet18-freeze.md` and linked JSON records |
 | MUTFER YuNet preprocessing | `docs/evidence/2026-08-23_mutfer2024-yunet-alignment.json` |
+| ResNet18 MUTFER formal test | `docs/evidence/2026-08-23_expression-resnet18-mutfer-formal-test.md` and `.json` |
 | YOLO Python environment | `docs/evidence/2026-08-22_yolo-python-environment.md` |
 | CLA status check | `docs/evidence/2026-08-22_cla-status-check.md` |
 | Goldfish build and launch attempt | `docs/evidence/2026-08-22_goldfish-build-and-launch-attempt.md` |
@@ -119,9 +121,9 @@ The project targets a new openvela hardware port for K1 MUSE Pi Pro plus a board
 ## Next smallest actions
 
 1. Preserve the failed V_Expression checkpoint, thresholds, and formal test as an immutable baseline.
-2. Commit the frozen ResNet18 contract, hashes, OOF thresholds, CUDA parity, ONNX audit, and YuNet-only MUTFER preprocessing evidence.
-3. After the freeze commit, run ResNet18 expression inference on the 288-row MUTFER holdout exactly once and archive raw, selective, and end-to-end metrics.
-4. Keep every expression-specific and neutral speech action disabled until the replacement model clears all frozen release gates.
+2. Preserve freeze commit `7276c68` and the failed MUTFER formal result without changing its model or thresholds.
+3. Design a new data cycle with cross-domain development material and a new independent closed final holdout before training another classifier.
+4. Keep every expression-specific and neutral speech action disabled until a future replacement model clears all frozen release gates.
 5. Continue camera, multi-person, corrupt-file, and temporal-policy work with speech output disconnected from model labels.
 6. Compare the audited operator sets with the selected openvela target runtime.
 7. Add minimum stable duration to the three-frame rule and verify event-to-WAV playback after live temporal tests pass.
